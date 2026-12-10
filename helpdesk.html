@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OrminOne multi-tenant enterprise management prototype">
+  <title>Helpdesk | OrminOne Super Admin</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-route="helpdesk">
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <div>
+        <div class="brand-name">OrminOne</div>
+        <div class="brand-sub">HRMS · ERP · Ops</div>
+      </div>
+    </div>
+    <div class="nav-scroll" id="navScroll"><div class="nav-group"><div class="nav-group-title">Overview</div><a class="nav-item " href="index.html"><span class="nav-icon">D</span><span>Dashboard</span></a></div><div class="nav-group"><div class="nav-group-title">People &amp; HR</div><a class="nav-item " href="employees.html"><span class="nav-icon">E</span><span>Employees</span></a><a class="nav-item " href="attendance.html"><span class="nav-icon">A</span><span>Attendance</span></a><a class="nav-item " href="leave.html"><span class="nav-icon">L</span><span>Leave</span></a><a class="nav-item " href="payroll.html"><span class="nav-icon">P</span><span>Payroll</span></a><a class="nav-item " href="performance.html"><span class="nav-icon">P</span><span>Performance</span></a><a class="nav-item " href="training.html"><span class="nav-icon">T</span><span>Training</span></a><a class="nav-item " href="recruitment.html"><span class="nav-icon">R</span><span>Recruitment</span></a></div><div class="nav-group"><div class="nav-group-title">Operations</div><a class="nav-item " href="live-tracking.html"><span class="nav-icon">L</span><span>Live Tracking</span></a><a class="nav-item " href="task.html"><span class="nav-icon">T</span><span>Task Management</span></a><a class="nav-item " href="inventory.html"><span class="nav-icon">I</span><span>Inventory</span></a><a class="nav-item " href="asset.html"><span class="nav-icon">A</span><span>Assets</span></a><a class="nav-item active" href="helpdesk.html"><span class="nav-icon">H</span><span>Helpdesk</span></a><a class="nav-item " href="meeting.html"><span class="nav-icon">M</span><span>Meetings</span></a></div><div class="nav-group"><div class="nav-group-title">Finance &amp; Admin</div><a class="nav-item " href="expense.html"><span class="nav-icon">E</span><span>Expenses</span></a><a class="nav-item " href="approval.html"><span class="nav-icon">A</span><span>Approvals</span></a><a class="nav-item " href="document.html"><span class="nav-icon">D</span><span>Documents</span></a><a class="nav-item " href="access.html"><span class="nav-icon">A</span><span>Access Control</span></a></div><div class="nav-group"><div class="nav-group-title">Growth &amp; Insights</div><a class="nav-item " href="notification.html"><span class="nav-icon">N</span><span>Notifications</span></a><a class="nav-item " href="reports.html"><span class="nav-icon">R</span><span>Reports &amp; Analytics</span></a><a class="nav-item " href="settings.html"><span class="nav-icon">S</span><span>Settings</span></a></div></div>
+    <div style="padding:14px;border-top:1px solid rgba(255,255,255,.06)">
+      <div style="display:flex;align-items:center;gap:10px;color:#94a3b8;font-size:12px">
+        <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e"></div>
+        All systems operational
+      </div>
+      <div style="margin-top:8px;font-size:10.5px;color:#475569">v1.0 · Multi-tenant SaaS</div>
+    </div>
+  </aside>
+  <header class="topbar">
+    <button class="t-icon-btn menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="t-org-selector" onclick="openModal('orgModal')" role="button" tabindex="0">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px" id="orgLogo">AC</div>
+      <div class="t-org-info">
+        <div class="t-org-name" id="orgName">Acme Corporation</div>
+        <div class="t-org-meta" id="orgMeta">Manufacturing · 5 branches</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="t-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search employees, records, modules..." id="globalSearch">
+    </div>
+    <div style="flex:1"></div>
+    <button class="t-icon-btn" title="Quick actions" onclick="openModal('quickModal')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="t-icon-btn" title="Notifications" onclick="navigate('notification')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <div class="t-user" onclick="openModal('profileModal')" role="button" tabindex="0">
+      <div class="t-avatar">RA</div>
+      <div>
+        <div class="t-user-name">Rahul Anand</div>
+        <div class="t-user-role">Super Admin</div>
+      </div>
+    </div>
+  </header>
+  <main class="content" id="content" data-static-rendered="true">
+  <div class="page-head">
+    <div><div class="page-title">Helpdesk & Complaints</div><div class="page-desc">Ticket management, SLA tracking, knowledge base & customer feedback</div></div>
+    <div class="page-actions"><button class="btn btn-ghost" onclick="toast('Opening KB...','')"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Knowledge Base</button>
+     <button class="btn btn-primary" onclick="toast('Ticket created','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New Ticket</button></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi warning"><div class="kpi-top"><div class="kpi-label">Open Tickets</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div></div>
+      <div class="kpi-value">18</div><div class="kpi-trend warning">3 critical</div></div>
+    <div class="kpi danger"><div class="kpi-top"><div class="kpi-label">SLA Breached</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div></div>
+      <div class="kpi-value">2</div><div class="kpi-trend down">Needs escalation</div></div>
+    <div class="kpi success"><div class="kpi-top"><div class="kpi-label">Resolved (7d)</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+      <div class="kpi-value">86</div><div class="kpi-trend up">94% resolution rate</div></div>
+    <div class="kpi accent"><div class="kpi-top"><div class="kpi-label">Avg Resolution</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>
+      <div class="kpi-value">4.2h</div><div class="kpi-trend up">▼ 18% vs last week</div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="setTab(this,'help')">All Tickets<span class="tab-count">18</span></div><div class="tab " onclick="setTab(this,'help')">Open<span class="tab-count">12</span></div><div class="tab " onclick="setTab(this,'help')">In Progress<span class="tab-count">4</span></div><div class="tab " onclick="setTab(this,'help')">Resolved<span class="tab-count">86</span></div><div class="tab " onclick="setTab(this,'help')">Escalated<span class="tab-count">2</span></div><div class="tab " onclick="setTab(this,'help')">Categories<span class="tab-count">8</span></div>
+  </div>
+
+  <div class="grid grid-23" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Tickets by Category</div></div>
+      <div class="card-body"><div class="chart-row" style="height:180px">
+    <div class="chart-bar" title="IT: 42">
+      <div class="chart-bar-val">42</div>
+      <div class="chart-bar-fill " style="height:92%"></div>
+      <div class="chart-bar-label">IT</div>
+    </div>
+    <div class="chart-bar" title="HR: 18">
+      <div class="chart-bar-val">18</div>
+      <div class="chart-bar-fill " style="height:41.714285714285715%"></div>
+      <div class="chart-bar-label">HR</div>
+    </div>
+    <div class="chart-bar" title="Facility: 24">
+      <div class="chart-bar-val">24</div>
+      <div class="chart-bar-fill " style="height:54.285714285714285%"></div>
+      <div class="chart-bar-label">Facility</div>
+    </div>
+    <div class="chart-bar" title="Payroll: 12">
+      <div class="chart-bar-val">12</div>
+      <div class="chart-bar-fill " style="height:29.142857142857142%"></div>
+      <div class="chart-bar-label">Payroll</div>
+    </div>
+    <div class="chart-bar" title="Access: 8">
+      <div class="chart-bar-val">8</div>
+      <div class="chart-bar-fill " style="height:20.76190476190476%"></div>
+      <div class="chart-bar-label">Access</div>
+    </div>
+    <div class="chart-bar" title="Other: 14">
+      <div class="chart-bar-val">14</div>
+      <div class="chart-bar-fill " style="height:33.33333333333333%"></div>
+      <div class="chart-bar-label">Other</div>
+    </div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">SLA Performance</div></div>
+      <div class="card-body" style="display:flex;flex-direction:column;align-items:center">
+        <div class="donut" style="width:160px;height:160px">
+    <svg width="160" height="160"><circle cx="80" cy="80" r="69" fill="none" stroke="#16a34a" stroke-width="22" stroke-dasharray="390.1858075758523 43.353978619539134" stroke-dashoffset="0"/><circle cx="80" cy="80" r="69" fill="none" stroke="#d97706" stroke-width="22" stroke-dasharray="32.51548396465436 401.0243022307371" stroke-dashoffset="-390.1858075758523"/><circle cx="80" cy="80" r="69" fill="none" stroke="#dc2626" stroke-width="22" stroke-dasharray="10.838494654884787 422.70129154050665" stroke-dashoffset="-422.7012915405067"/></svg>
+    <div class="donut-center"><div class="donut-val">80</div>
+    <div class="donut-label">Within SLA</div></div>
+  </div>
+        <div class="w-full mt-3 fs-12">
+          <div class="flex-between"><span class="text-2">Avg first response</span><span class="fw-7">22 min</span></div>
+          <div class="flex-between mt-2"><span class="text-2">CSAT score</span><span class="fw-7">4.6 / 5</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">Ticket Queue</div>
+      <div class="flex gap-2">
+        <select class="select"><option>All Priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+        <button class="btn btn-ghost btn-sm"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button>
+      </div>
+    </div>
+    <div class="card-body flush">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ticket ID</th><th>Subject</th><th>Raised By</th><th>Category</th><th>Priority</th><th>Assigned</th><th>SLA</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr>
+                <td class="cell-sub fw-6">TKT-2041</td>
+                <td class="fw-6">Laptop screen flickering</td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#6366f1">AS</div><span>Aarav Sharma</span></div></td>
+                <td><span class="tag-chip">IT</span></td>
+                <td><span class="badge warning">High</span></td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a;width:22px;height:22px;font-size:9px">MJ</div><span class="cell-sub">Meera</span></div></td>
+                <td><span class="badge success">OK</span></td>
+                <td><span class="badge info">In Progress</span></td>
+              </tr><tr>
+                <td class="cell-sub fw-6">TKT-2042</td>
+                <td class="fw-6">Salary not credited</td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#dc2626">AR</div><span>Ananya Reddy</span></div></td>
+                <td><span class="tag-chip">Payroll</span></td>
+                <td><span class="badge danger">Critical</span></td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#7c3aed;width:22px;height:22px;font-size:9px">RD</div><span class="cell-sub">Riya</span></div></td>
+                <td><span class="badge danger">Breached</span></td>
+                <td><span class="badge warning">Open</span></td>
+              </tr><tr>
+                <td class="cell-sub fw-6">TKT-2043</td>
+                <td class="fw-6">AC not working - 3rd floor</td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#0891b2">KR</div><span>Karthik Rao</span></div></td>
+                <td><span class="tag-chip">Facility</span></td>
+                <td><span class="badge info">Medium</span></td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#d97706;width:22px;height:22px;font-size:9px">SI</div><span class="cell-sub">Sneha</span></div></td>
+                <td><span class="badge warning">At risk</span></td>
+                <td><span class="badge warning">Open</span></td>
+              </tr><tr>
+                <td class="cell-sub fw-6">TKT-2044</td>
+                <td class="fw-6">Access card not working</td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#0ea5e9">AP</div><span>Arjun Pillai</span></div></td>
+                <td><span class="tag-chip">Access</span></td>
+                <td><span class="badge warning">High</span></td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a;width:22px;height:22px;font-size:9px">MJ</div><span class="cell-sub">Meera</span></div></td>
+                <td><span class="badge success">OK</span></td>
+                <td><span class="badge info">In Progress</span></td>
+              </tr><tr>
+                <td class="cell-sub fw-6">TKT-2045</td>
+                <td class="fw-6">Leave balance incorrect</td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#d97706">SI</div><span>Sneha Iyer</span></div></td>
+                <td><span class="tag-chip">HR</span></td>
+                <td><span class="badge info">Medium</span></td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#0891b2;width:22px;height:22px;font-size:9px">SK</div><span class="cell-sub">Sai</span></div></td>
+                <td><span class="badge success">OK</span></td>
+                <td><span class="badge success">Resolved</span></td>
+              </tr><tr>
+                <td class="cell-sub fw-6">TKT-2046</td>
+                <td class="fw-6">Email not syncing</td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#0ea5e9">PM</div><span>Priya Menon</span></div></td>
+                <td><span class="tag-chip">IT</span></td>
+                <td><span class="badge info">Medium</span></td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a;width:22px;height:22px;font-size:9px">MJ</div><span class="cell-sub">Meera</span></div></td>
+                <td><span class="badge success">OK</span></td>
+                <td><span class="badge success">Resolved</span></td>
+              </tr><tr>
+                <td class="cell-sub fw-6">TKT-2047</td>
+                <td class="fw-6">Conference room double-booked</td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#7c3aed">VN</div><span>Vikram Nair</span></div></td>
+                <td><span class="tag-chip">Facility</span></td>
+                <td><span class="badge gray">Low</span></td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#d97706;width:22px;height:22px;font-size:9px">SI</div><span class="cell-sub">Sneha</span></div></td>
+                <td><span class="badge success">OK</span></td>
+                <td><span class="badge warning">Open</span></td>
+              </tr><tr>
+                <td class="cell-sub fw-6">TKT-2048</td>
+                <td class="fw-6">Reimbursement pending 2 weeks</td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a">RV</div><span>Rohan Verma</span></div></td>
+                <td><span class="tag-chip">Payroll</span></td>
+                <td><span class="badge warning">High</span></td>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#7c3aed;width:22px;height:22px;font-size:9px">RD</div><span class="cell-sub">Riya</span></div></td>
+                <td><span class="badge warning">At risk</span></td>
+                <td><span class="badge info">In Progress</span></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div></main>
+</div>
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

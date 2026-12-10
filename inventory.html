@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OrminOne multi-tenant enterprise management prototype">
+  <title>Inventory | OrminOne Super Admin</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-route="inventory">
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <div>
+        <div class="brand-name">OrminOne</div>
+        <div class="brand-sub">HRMS · ERP · Ops</div>
+      </div>
+    </div>
+    <div class="nav-scroll" id="navScroll"><div class="nav-group"><div class="nav-group-title">Overview</div><a class="nav-item " href="index.html"><span class="nav-icon">D</span><span>Dashboard</span></a></div><div class="nav-group"><div class="nav-group-title">People &amp; HR</div><a class="nav-item " href="employees.html"><span class="nav-icon">E</span><span>Employees</span></a><a class="nav-item " href="attendance.html"><span class="nav-icon">A</span><span>Attendance</span></a><a class="nav-item " href="leave.html"><span class="nav-icon">L</span><span>Leave</span></a><a class="nav-item " href="payroll.html"><span class="nav-icon">P</span><span>Payroll</span></a><a class="nav-item " href="performance.html"><span class="nav-icon">P</span><span>Performance</span></a><a class="nav-item " href="training.html"><span class="nav-icon">T</span><span>Training</span></a><a class="nav-item " href="recruitment.html"><span class="nav-icon">R</span><span>Recruitment</span></a></div><div class="nav-group"><div class="nav-group-title">Operations</div><a class="nav-item " href="live-tracking.html"><span class="nav-icon">L</span><span>Live Tracking</span></a><a class="nav-item " href="task.html"><span class="nav-icon">T</span><span>Task Management</span></a><a class="nav-item active" href="inventory.html"><span class="nav-icon">I</span><span>Inventory</span></a><a class="nav-item " href="asset.html"><span class="nav-icon">A</span><span>Assets</span></a><a class="nav-item " href="helpdesk.html"><span class="nav-icon">H</span><span>Helpdesk</span></a><a class="nav-item " href="meeting.html"><span class="nav-icon">M</span><span>Meetings</span></a></div><div class="nav-group"><div class="nav-group-title">Finance &amp; Admin</div><a class="nav-item " href="expense.html"><span class="nav-icon">E</span><span>Expenses</span></a><a class="nav-item " href="approval.html"><span class="nav-icon">A</span><span>Approvals</span></a><a class="nav-item " href="document.html"><span class="nav-icon">D</span><span>Documents</span></a><a class="nav-item " href="access.html"><span class="nav-icon">A</span><span>Access Control</span></a></div><div class="nav-group"><div class="nav-group-title">Growth &amp; Insights</div><a class="nav-item " href="notification.html"><span class="nav-icon">N</span><span>Notifications</span></a><a class="nav-item " href="reports.html"><span class="nav-icon">R</span><span>Reports &amp; Analytics</span></a><a class="nav-item " href="settings.html"><span class="nav-icon">S</span><span>Settings</span></a></div></div>
+    <div style="padding:14px;border-top:1px solid rgba(255,255,255,.06)">
+      <div style="display:flex;align-items:center;gap:10px;color:#94a3b8;font-size:12px">
+        <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e"></div>
+        All systems operational
+      </div>
+      <div style="margin-top:8px;font-size:10.5px;color:#475569">v1.0 · Multi-tenant SaaS</div>
+    </div>
+  </aside>
+  <header class="topbar">
+    <button class="t-icon-btn menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="t-org-selector" onclick="openModal('orgModal')" role="button" tabindex="0">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px" id="orgLogo">AC</div>
+      <div class="t-org-info">
+        <div class="t-org-name" id="orgName">Acme Corporation</div>
+        <div class="t-org-meta" id="orgMeta">Manufacturing · 5 branches</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="t-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search employees, records, modules..." id="globalSearch">
+    </div>
+    <div style="flex:1"></div>
+    <button class="t-icon-btn" title="Quick actions" onclick="openModal('quickModal')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="t-icon-btn" title="Notifications" onclick="navigate('notification')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <div class="t-user" onclick="openModal('profileModal')" role="button" tabindex="0">
+      <div class="t-avatar">RA</div>
+      <div>
+        <div class="t-user-name">Rahul Anand</div>
+        <div class="t-user-role">Super Admin</div>
+      </div>
+    </div>
+  </header>
+  <main class="content" id="content" data-static-rendered="true"><div class="page-head">
+    <div><div class="page-title">Inventory Management</div><div class="page-desc">Stock tracking, purchase orders, suppliers & warehouse management</div></div>
+    <div class="page-actions"><button class="btn btn-ghost" onclick="toast('Stock take started','success')"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Stock Take</button></div>
+  </div><div class="kpi-grid"><div class="kpi"><div class="kpi-label">Total SKUs</div><div class="kpi-value">8</div><div class="kpi-trend up">Across 5 locations</div></div><div class="kpi success"><div class="kpi-label">Stock Value</div><div class="kpi-value">₹60.81 L</div><div class="kpi-trend up">Sample inventory valuation</div></div><div class="kpi warning"><div class="kpi-label">Low Stock Items</div><div class="kpi-value">3</div><div class="kpi-trend warning">Reorder needed</div></div><div class="kpi danger"><div class="kpi-label">Out of Stock</div><div class="kpi-value">2</div><div class="kpi-trend down">Order pending</div></div></div><div class="tabs"><div class="tab active" onclick="inventorySwitch('Stock Items')">Stock Items</div><div class="tab " onclick="inventorySwitch('Purchase Orders')">Purchase Orders</div><div class="tab " onclick="inventorySwitch('Suppliers')">Suppliers</div><div class="tab " onclick="inventorySwitch('Warehouses')">Warehouses</div><div class="tab " onclick="inventorySwitch('Stock Movements')">Stock Movements</div></div><div class="grid grid-23 mb-3"><div class="card"><div class="card-head"><div class="card-title">Inventory by Category</div></div><div class="card-body"><div class="chart-row" style="height:180px">
+    <div class="chart-bar" title="Raw Mat: 1000">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:92%"></div>
+      <div class="chart-bar-label">Raw Mat</div>
+    </div>
+    <div class="chart-bar" title="Spares: 820">
+      <div class="chart-bar-val">820</div>
+      <div class="chart-bar-fill " style="height:76.16%"></div>
+      <div class="chart-bar-label">Spares</div>
+    </div>
+    <div class="chart-bar" title="Office: 430">
+      <div class="chart-bar-val">430</div>
+      <div class="chart-bar-fill " style="height:41.839999999999996%"></div>
+      <div class="chart-bar-label">Office</div>
+    </div>
+    <div class="chart-bar" title="IT Eq: 380">
+      <div class="chart-bar-val">380</div>
+      <div class="chart-bar-fill " style="height:37.44%"></div>
+      <div class="chart-bar-label">IT Eq</div>
+    </div>
+    <div class="chart-bar" title="Safety: 414">
+      <div class="chart-bar-val">414</div>
+      <div class="chart-bar-fill " style="height:40.431999999999995%"></div>
+      <div class="chart-bar-label">Safety</div>
+    </div></div></div></div><div class="card"><div class="card-head"><div class="card-title">Stock Health</div></div><div class="card-body" style="display:flex;justify-content:center"><div class="donut" style="width:160px;height:160px">
+    <svg width="160" height="160"><circle cx="80" cy="80" r="69" fill="none" stroke="#16a34a" stroke-width="22" stroke-dasharray="380.2054154210498 53.334370774341664" stroke-dashoffset="0"/><circle cx="80" cy="80" r="69" fill="none" stroke="#d97706" stroke-width="22" stroke-dasharray="45.941487696710176 387.5982984986813" stroke-dashoffset="-380.2054154210498"/><circle cx="80" cy="80" r="69" fill="none" stroke="#dc2626" stroke-width="22" stroke-dasharray="7.392883077631524 426.14690311775996" stroke-dashoffset="-426.14690311775996"/></svg>
+    <div class="donut-center"><div class="donut-val">3.3K</div>
+    <div class="donut-label">In stock</div></div>
+  </div></div></div></div><div class="card"><div class="card-head"><div class="card-title">Stock Items</div><div class="flex gap-2"><select class="select" id="stockWarehouse" onchange="filterStockRows()"><option value="All">All Warehouses</option><option>HQ - Mumbai</option><option>Bangalore</option><option>Delhi</option><option>Chennai</option><option>Pune</option></select><button class="btn btn-primary btn-sm" onclick="addStockItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Stock Item</button><button class="btn btn-ghost btn-sm" onclick="exportStock()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export</button></div></div><div class="card-body"><input class="select w-full mb-3" id="stockSearch" placeholder="Search SKU, item or category..." oninput="filterStockRows()"><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Item</th><th>Category</th><th>Warehouse</th><th>On Hand</th><th>Reorder Level</th><th>Unit Price</th><th>Status</th></tr></thead><tbody id="stockRows"><tr><td class="cell-sub">SKU-1001</td><td class="fw-6">Laptop Dell Latitude</td><td>IT Equipment</td><td>HQ - Mumbai</td><td class="fw-7">48</td><td>20</td><td>₹68,000</td><td><span class="badge success">In stock</span></td></tr><tr><td class="cell-sub">SKU-1002</td><td class="fw-6">Office Chair Ergonomic</td><td>Office Supplies</td><td>Bangalore</td><td class="fw-7">12</td><td>15</td><td>₹8,500</td><td><span class="badge warning">Low stock</span></td></tr><tr><td class="cell-sub">SKU-1003</td><td class="fw-6">Steel Sheet 2mm</td><td>Raw Material</td><td>Chennai</td><td class="fw-7">0</td><td>200</td><td>₹2,400</td><td><span class="badge danger">Out of stock</span></td></tr><tr><td class="cell-sub">SKU-1004</td><td class="fw-6">Safety Helmet</td><td>Safety</td><td>Pune</td><td class="fw-7">240</td><td>50</td><td>₹450</td><td><span class="badge success">In stock</span></td></tr><tr><td class="cell-sub">SKU-1005</td><td class="fw-6">Printer Cartridge</td><td>Office Supplies</td><td>Delhi</td><td class="fw-7">8</td><td>20</td><td>₹1,800</td><td><span class="badge warning">Low stock</span></td></tr><tr><td class="cell-sub">SKU-1006</td><td class="fw-6">Bearing SKF 6204</td><td>Spares</td><td>Chennai</td><td class="fw-7">6</td><td>30</td><td>₹380</td><td><span class="badge warning">Low stock</span></td></tr><tr><td class="cell-sub">SKU-1007</td><td class="fw-6">MacBook Pro 14-inch</td><td>IT Equipment</td><td>HQ - Mumbai</td><td class="fw-7">14</td><td>5</td><td>₹1,85,000</td><td><span class="badge success">In stock</span></td></tr><tr><td class="cell-sub">SKU-1008</td><td class="fw-6">First Aid Kit</td><td>Safety</td><td>Pune</td><td class="fw-7">0</td><td>20</td><td>₹1,200</td><td><span class="badge danger">Out of stock</span></td></tr></tbody></table></div></div></div></main>
+</div>
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

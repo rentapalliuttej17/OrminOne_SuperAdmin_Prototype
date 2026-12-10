@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OrminOne multi-tenant enterprise management prototype">
+  <title>Expense | OrminOne Super Admin</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-route="expense">
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <div>
+        <div class="brand-name">OrminOne</div>
+        <div class="brand-sub">HRMS · ERP · Ops</div>
+      </div>
+    </div>
+    <div class="nav-scroll" id="navScroll"><div class="nav-group"><div class="nav-group-title">Overview</div><a class="nav-item " href="index.html"><span class="nav-icon">D</span><span>Dashboard</span></a></div><div class="nav-group"><div class="nav-group-title">People &amp; HR</div><a class="nav-item " href="employees.html"><span class="nav-icon">E</span><span>Employees</span></a><a class="nav-item " href="attendance.html"><span class="nav-icon">A</span><span>Attendance</span></a><a class="nav-item " href="leave.html"><span class="nav-icon">L</span><span>Leave</span></a><a class="nav-item " href="payroll.html"><span class="nav-icon">P</span><span>Payroll</span></a><a class="nav-item " href="performance.html"><span class="nav-icon">P</span><span>Performance</span></a><a class="nav-item " href="training.html"><span class="nav-icon">T</span><span>Training</span></a><a class="nav-item " href="recruitment.html"><span class="nav-icon">R</span><span>Recruitment</span></a></div><div class="nav-group"><div class="nav-group-title">Operations</div><a class="nav-item " href="live-tracking.html"><span class="nav-icon">L</span><span>Live Tracking</span></a><a class="nav-item " href="task.html"><span class="nav-icon">T</span><span>Task Management</span></a><a class="nav-item " href="inventory.html"><span class="nav-icon">I</span><span>Inventory</span></a><a class="nav-item " href="asset.html"><span class="nav-icon">A</span><span>Assets</span></a><a class="nav-item " href="helpdesk.html"><span class="nav-icon">H</span><span>Helpdesk</span></a><a class="nav-item " href="meeting.html"><span class="nav-icon">M</span><span>Meetings</span></a></div><div class="nav-group"><div class="nav-group-title">Finance &amp; Admin</div><a class="nav-item active" href="expense.html"><span class="nav-icon">E</span><span>Expenses</span></a><a class="nav-item " href="approval.html"><span class="nav-icon">A</span><span>Approvals</span></a><a class="nav-item " href="document.html"><span class="nav-icon">D</span><span>Documents</span></a><a class="nav-item " href="access.html"><span class="nav-icon">A</span><span>Access Control</span></a></div><div class="nav-group"><div class="nav-group-title">Growth &amp; Insights</div><a class="nav-item " href="notification.html"><span class="nav-icon">N</span><span>Notifications</span></a><a class="nav-item " href="reports.html"><span class="nav-icon">R</span><span>Reports &amp; Analytics</span></a><a class="nav-item " href="settings.html"><span class="nav-icon">S</span><span>Settings</span></a></div></div>
+    <div style="padding:14px;border-top:1px solid rgba(255,255,255,.06)">
+      <div style="display:flex;align-items:center;gap:10px;color:#94a3b8;font-size:12px">
+        <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e"></div>
+        All systems operational
+      </div>
+      <div style="margin-top:8px;font-size:10.5px;color:#475569">v1.0 · Multi-tenant SaaS</div>
+    </div>
+  </aside>
+  <header class="topbar">
+    <button class="t-icon-btn menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="t-org-selector" onclick="openModal('orgModal')" role="button" tabindex="0">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px" id="orgLogo">AC</div>
+      <div class="t-org-info">
+        <div class="t-org-name" id="orgName">Acme Corporation</div>
+        <div class="t-org-meta" id="orgMeta">Manufacturing · 5 branches</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="t-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search employees, records, modules..." id="globalSearch">
+    </div>
+    <div style="flex:1"></div>
+    <button class="t-icon-btn" title="Quick actions" onclick="openModal('quickModal')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="t-icon-btn" title="Notifications" onclick="navigate('notification')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <div class="t-user" onclick="openModal('profileModal')" role="button" tabindex="0">
+      <div class="t-avatar">RA</div>
+      <div>
+        <div class="t-user-name">Rahul Anand</div>
+        <div class="t-user-role">Super Admin</div>
+      </div>
+    </div>
+  </header>
+  <main class="content" id="content" data-static-rendered="true"><div class="page-head">
+    <div><div class="page-title">Expense Management</div><div class="page-desc">Submit, review, approve and reimburse employee expense claims</div></div>
+    <div class="page-actions"><button class="btn btn-ghost" onclick="toast('Expense policy opened')"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Policy</button><button class="btn btn-primary" onclick="toast('New expense claim form opened')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New Expense</button></div>
+  </div>
+ <div class="kpi-grid"><div class="kpi warning"><div class="kpi-label">Pending Approval</div><div class="kpi-value">₹25.1K</div><div class="kpi-trend warning">3 claims</div></div><div class="kpi success"><div class="kpi-label">Approved</div><div class="kpi-value">3</div><div class="kpi-trend up">Ready for payment</div></div><div class="kpi danger"><div class="kpi-label">Rejected</div><div class="kpi-value">2</div><div class="kpi-trend down">With remarks</div></div><div class="kpi purple"><div class="kpi-label">Reimbursed</div><div class="kpi-value">2</div><div class="kpi-trend up">Paid claims</div></div></div>
+ <div class="tabs"><div class="tab active" onclick="expenseTab('All Claims')">All Claims<span class="tab-count">10</span></div><div class="tab " onclick="expenseTab('Pending')">Pending<span class="tab-count">3</span></div><div class="tab " onclick="expenseTab('Approved')">Approved<span class="tab-count">3</span></div><div class="tab " onclick="expenseTab('Rejected')">Rejected<span class="tab-count">2</span></div><div class="tab " onclick="expenseTab('Reimbursed')">Reimbursed<span class="tab-count">2</span></div><div class="tab " onclick="expenseTab('Categories')">Categories<span class="tab-count"></span></div></div>
+ <div class="card"><div class="card-head"><div><div class="card-title">All Claims Expense Claims</div><div class="card-sub">Expense claim details and approval status</div></div><span class="text-2 fs-12">10 records</span></div><div class="card-body flush"><div class="table-wrap"><table><thead><tr><th>Claim ID</th><th>Employee</th><th>Category</th><th>Date</th><th>Amount</th><th>Receipts</th><th>Status / Remarks</th><th>Action</th></tr></thead><tbody><tr><td class="cell-sub fw-6">EXP-1024</td><td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a">RV</div><div><div class="cell-strong">Rohan Verma</div><div class="cell-sub">Sales</div></div></div></td><td><span class="tag-chip">Travel</span></td><td class="cell-sub">12 Nov 2026</td><td class="fw-7">₹14,500</td><td><span class="badge info"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 2</span></td><td><span class="badge warning">Pending</span></td><td><button class="btn btn-success btn-sm" onclick="expenseAction('EXP-1024','Approved')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></button> <button class="btn btn-danger-soft btn-sm" onclick="expenseAction('EXP-1024','Rejected')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></td></tr><tr><td class="cell-sub fw-6">EXP-1025</td><td><div class="cell-user"><div class="cell-avatar" style="background:#dc2626">AR</div><div><div class="cell-strong">Ananya Reddy</div><div class="cell-sub">Marketing</div></div></div></td><td><span class="tag-chip">Stay</span></td><td class="cell-sub">10 Nov 2026</td><td class="fw-7">₹8,400</td><td><span class="badge info"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 1</span></td><td><span class="badge warning">Pending</span></td><td><button class="btn btn-success btn-sm" onclick="expenseAction('EXP-1025','Approved')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></button> <button class="btn btn-danger-soft btn-sm" onclick="expenseAction('EXP-1025','Rejected')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></td></tr><tr><td class="cell-sub fw-6">EXP-1026</td><td><div class="cell-user"><div class="cell-avatar" style="background:#0ea5e9">AP</div><div><div class="cell-strong">Arjun Pillai</div><div class="cell-sub">Sales</div></div></div></td><td><span class="tag-chip">Food</span></td><td class="cell-sub">14 Nov 2026</td><td class="fw-7">₹2,200</td><td><span class="badge info"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 1</span></td><td><span class="badge warning">Pending</span></td><td><button class="btn btn-success btn-sm" onclick="expenseAction('EXP-1026','Approved')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></button> <button class="btn btn-danger-soft btn-sm" onclick="expenseAction('EXP-1026','Rejected')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></td></tr><tr><td class="cell-sub fw-6">EXP-1027</td><td><div class="cell-user"><div class="cell-avatar" style="background:#0891b2">KR</div><div><div class="cell-strong">Karthik Rao</div><div class="cell-sub">Operations</div></div></div></td><td><span class="tag-chip">Travel</span></td><td class="cell-sub">08 Nov 2026</td><td class="fw-7">₹18,600</td><td><span class="badge info"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 3</span></td><td><span class="badge info">Approved</span></td><td><button class="btn btn-primary btn-sm" onclick="expenseAction('EXP-1027','Reimbursed')">Mark Paid</button></td></tr><tr><td class="cell-sub fw-6">EXP-1028</td><td><div class="cell-user"><div class="cell-avatar" style="background:#0ea5e9">PM</div><div><div class="cell-strong">Priya Menon</div><div class="cell-sub">Engineering</div></div></div></td><td><span class="tag-chip">Misc</span></td><td class="cell-sub">05 Nov 2026</td><td class="fw-7">₹4,500</td><td><span class="badge info"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 1</span></td><td><span class="badge info">Approved</span></td><td><button class="btn btn-primary btn-sm" onclick="expenseAction('EXP-1028','Reimbursed')">Mark Paid</button></td></tr><tr><td class="cell-sub fw-6">EXP-1029</td><td><div class="cell-user"><div class="cell-avatar" style="background:#d97706">SI</div><div><div class="cell-strong">Sneha Iyer</div><div class="cell-sub">HR</div></div></div></td><td><span class="tag-chip">Office</span></td><td class="cell-sub">02 Nov 2026</td><td class="fw-7">₹1,200</td><td>—</td><td><span class="badge danger">Rejected</span><div class="cell-sub">Please attach the original invoice</div></td><td><button class="btn btn-ghost btn-sm" onclick="alert('EXP-1029 · Receipt not attached · Please attach the original invoice')"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View</button></td></tr><tr><td class="cell-sub fw-6">EXP-1030</td><td><div class="cell-user"><div class="cell-avatar" style="background:#d97706">DK</div><div><div class="cell-strong">Divya Kulkarni</div><div class="cell-sub">HR</div></div></div></td><td><span class="tag-chip">Stay</span></td><td class="cell-sub">28 Oct 2026</td><td class="fw-7">₹9,800</td><td><span class="badge info"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 2</span></td><td><span class="badge success">Reimbursed</span></td><td><button class="btn btn-ghost btn-sm" onclick="alert('EXP-1030 · Recruitment drive accommodation')"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View</button></td></tr><tr><td class="cell-sub fw-6">EXP-1031</td><td><div class="cell-user"><div class="cell-avatar" style="background:#7c3aed">VN</div><div><div class="cell-strong">Vikram Nair</div><div class="cell-sub">Finance</div></div></div></td><td><span class="tag-chip">Travel</span></td><td class="cell-sub">22 Oct 2026</td><td class="fw-7">₹16,200</td><td><span class="badge info"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 2</span></td><td><span class="badge success">Reimbursed</span></td><td><button class="btn btn-ghost btn-sm" onclick="alert('EXP-1031 · Finance branch visit')"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View</button></td></tr><tr><td class="cell-sub fw-6">EXP-1032</td><td><div class="cell-user"><div class="cell-avatar" style="background:#0891b2">SK</div><div><div class="cell-strong">Sai Krishna</div><div class="cell-sub">Operations</div></div></div></td><td><span class="tag-chip">Food</span></td><td class="cell-sub">20 Oct 2026</td><td class="fw-7">₹950</td><td><span class="badge info"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 1</span></td><td><span class="badge info">Approved</span></td><td><button class="btn btn-primary btn-sm" onclick="expenseAction('EXP-1032','Reimbursed')">Mark Paid</button></td></tr><tr><td class="cell-sub fw-6">EXP-1033</td><td><div class="cell-user"><div class="cell-avatar" style="background:#7c3aed">RD</div><div><div class="cell-strong">Riya Desai</div><div class="cell-sub">Finance</div></div></div></td><td><span class="tag-chip">Office</span></td><td class="cell-sub">18 Oct 2026</td><td class="fw-7">₹3,200</td><td><span class="badge info"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 2</span></td><td><span class="badge danger">Rejected</span><div class="cell-sub">Same receipt submitted twice</div></td><td><button class="btn btn-ghost btn-sm" onclick="alert('EXP-1033 · Duplicate claim · Same receipt submitted twice')"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View</button></td></tr></tbody></table></div></div></div>
+ <div class="grid grid-2" style="margin-top:16px"><div class="card"><div class="card-head"><div class="card-title">Expenses by Category (Nov)</div></div><div class="card-body"><div class="chart-row" style="height:170px">
+    <div class="chart-bar" title="Travel: 420000">
+      <div class="chart-bar-val">420K</div>
+      <div class="chart-bar-fill " style="height:92%"></div>
+      <div class="chart-bar-label">Travel</div>
+    </div>
+    <div class="chart-bar" title="Food: 180000">
+      <div class="chart-bar-val">180K</div>
+      <div class="chart-bar-fill " style="height:41.714285714285715%"></div>
+      <div class="chart-bar-label">Food</div>
+    </div>
+    <div class="chart-bar" title="Stay: 340000">
+      <div class="chart-bar-val">340K</div>
+      <div class="chart-bar-fill " style="height:75.23809523809524%"></div>
+      <div class="chart-bar-label">Stay</div>
+    </div>
+    <div class="chart-bar" title="Office: 120000">
+      <div class="chart-bar-val">120K</div>
+      <div class="chart-bar-fill " style="height:29.142857142857142%"></div>
+      <div class="chart-bar-label">Office</div>
+    </div>
+    <div class="chart-bar" title="Misc: 180000">
+      <div class="chart-bar-val">180K</div>
+      <div class="chart-bar-fill " style="height:41.714285714285715%"></div>
+      <div class="chart-bar-label">Misc</div>
+    </div></div></div></div><div class="card"><div class="card-head"><div class="card-title">Budget vs Spend</div></div><div class="card-body"><div class="mb-3"><div class="flex-between fs-12"><span>Travel</span><strong>₹4.20 L / ₹6.00 L</strong></div><div class="progress"><div class="progress-bar" style="width:70%"></div></div></div><div class="mb-3"><div class="flex-between fs-12"><span>Food</span><strong>₹1.80 L / ₹2.00 L</strong></div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div><div class="mb-3"><div class="flex-between fs-12"><span>Stay</span><strong>₹3.40 L / ₹4.00 L</strong></div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div><div class="mb-3"><div class="flex-between fs-12"><span>Office</span><strong>₹1.20 L / ₹3.00 L</strong></div><div class="progress"><div class="progress-bar" style="width:40%"></div></div></div><div class="mb-3"><div class="flex-between fs-12"><span>Misc</span><strong>₹1.80 L / ₹3.00 L</strong></div><div class="progress"><div class="progress-bar" style="width:60%"></div></div></div></div></div></div></main>
+</div>
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OrminOne multi-tenant enterprise management prototype">
+  <title>Dashboard | OrminOne Super Admin</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-route="dashboard">
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <div>
+        <div class="brand-name">OrminOne</div>
+        <div class="brand-sub">HRMS · ERP · Ops</div>
+      </div>
+    </div>
+    <div class="nav-scroll" id="navScroll"><div class="nav-group">
+          <div class="nav-group-title">Overview</div><a class="nav-item active" href="index.html">
+          <span>Dashboard</span></a></div><div class="nav-group"><div class="nav-group-title">People &amp; HR</div><a class="nav-item " href="employees.html"><span>Employees</span></a>
+          <a class="nav-item " href="attendance.html"><span>Attendance</span></a>
+          <a class="nav-item " href="leave.html"><span>Leave</span></a>
+          <a class="nav-item " href="payroll.html"><span>Payroll</span></a>
+          <a class="nav-item " href="performance.html"><span>Performance</span></a>
+          <a class="nav-item " href="training.html"><span>Training</span></a>
+          <a class="nav-item " href="recruitment.html"><span>Recruitment</span></a>
+        </div>
+        <div class="nav-group"><div class="nav-group-title">Operations</div><a class="nav-item " href="live-tracking.html"><span>Live Tracking</span></a>
+            <a class="nav-item " href="task.html"><span>Task Management</span></a>
+            <a class="nav-item " href="inventory.html"><span>Inventory</span></a>
+            <a class="nav-item " href="asset.html"><span>Assets</span></a>
+            <a class="nav-item " href="helpdesk.html"><span>Helpdesk</span></a>
+            <a class="nav-item " href="meeting.html"><span>Meetings</span></a>
+          </div>
+          <div class="nav-group"><div class="nav-group-title">Finance &amp; Admin</div>
+               <a class="nav-item " href="expense.html"><span>Expenses</span></a>
+               <a class="nav-item " href="approval.html"><span>Approvals</span></a>
+               <a class="nav-item " href="document.html"><span>Documents</span></a><a class="nav-item " href="access.html"><span>Access Control</span></a>
+          </div>
+          <div class="nav-group"><div class="nav-group-title">Growth &amp; Insights</div>
+                <a class="nav-item " href="notification.html"><span>Notifications</span></a>
+                <a class="nav-item " href="reports.html"><span>Reports &amp; Analytics</span></a>
+                <a class="nav-item " href="settings.html"><span>Settings</span></a></div>
+          </div>
+
+          
+    <div style="padding:14px;border-top:1px solid rgba(255,255,255,.06)">
+      <div style="display:flex;align-items:center;gap:10px;color:#94a3b8;font-size:12px">
+        <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e"></div>
+        All systems operational
+      </div>
+      <div style="margin-top:8px;font-size:10.5px;color:#475569">v1.0 · Multi-tenant SaaS</div>
+    </div>
+  </aside>
+  <header class="topbar">
+    <button class="t-icon-btn menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="t-org-selector" onclick="openModal('orgModal')" role="button" tabindex="0">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px" id="orgLogo">AC</div>
+      <div class="t-org-info">
+        <div class="t-org-name" id="orgName">Acme Corporation</div>
+        <div class="t-org-meta" id="orgMeta">Manufacturing · 5 branches</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="t-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search employees, records, modules..." id="globalSearch">
+    </div>
+    <div style="flex:1"></div>
+    <button class="t-icon-btn" title="Quick actions" onclick="openModal('quickModal')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="t-icon-btn" title="Notifications" onclick="navigate('notification')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <div class="t-user" onclick="openModal('profileModal')" role="button" tabindex="0">
+      <div class="t-avatar">RA</div>
+      <div>
+        <div class="t-user-name">Rahul Anand</div>
+        <div class="t-user-role">Super Admin</div>
+      </div>
+    </div>
+  </header>
+  <main class="content" id="content" data-static-rendered="true">
+  <div class="page-head">
+    <div><div class="page-title">Acme Corporation — Operations Overview</div><div class="page-desc">Real-time snapshot across all 5 branches · Updated just now</div></div>
+    <div class="page-actions"><button class="btn btn-ghost" onclick="toast('Exporting dashboard...','')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export</button>
+     <button class="btn btn-primary" onclick="openModal('quickModal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Quick Action</button></div>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-top"><div class="kpi-label">Total Employees</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
+      <div class="kpi-value">1,248</div>
+      <div class="kpi-trend up">▲ 4.2% vs last month · 8 depts</div>
+    </div>
+    <div class="kpi success">
+      <div class="kpi-top"><div class="kpi-label">Present Today</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+      <div class="kpi-value">1,042</div>
+      <div class="kpi-trend up">▲ 83.4% attendance · 5 branches</div>
+    </div>
+    <div class="kpi warning">
+      <div class="kpi-top"><div class="kpi-label">Pending Approvals</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div></div>
+      <div class="kpi-value">23</div>
+      <div class="kpi-trend down">▼ 8 since yesterday · Needs review</div>
+    </div>
+    <div class="kpi purple">
+      <div class="kpi-top"><div class="kpi-label">Monthly Payroll</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div></div>
+      <div class="kpi-value">₹84.20 L</div>
+      <div class="kpi-trend up">▲ 2.1% · Run on 28th</div>
+    </div>
+    <div class="kpi accent">
+      <div class="kpi-top"><div class="kpi-label">Field Staff Live</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div></div>
+      <div class="kpi-value">47</div>
+      <div class="kpi-trend neutral">12 active visits in progress</div>
+    </div>
+    <div class="kpi danger">
+      <div class="kpi-top"><div class="kpi-label">Open Tickets</div><div class="kpi-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div></div>
+      <div class="kpi-value">18</div>
+      <div class="kpi-trend down">▼ 3 critical · SLA 2h</div>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="grid grid-23 mb-4" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">Headcount Trend</div><div class="card-sub">Active employees over the year</div></div>
+        <div class="filters">
+          <select class="select"><option>Last 12 months</option><option>This quarter</option><option>This year</option></select>
+        </div>
+      </div>
+      <div class="card-body"><div class="chart-row" style="height:220px">
+    <div class="chart-bar" title="Jan: 1020">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:75.80799999999999%"></div>
+      <div class="chart-bar-label">Jan</div>
+    </div>
+    <div class="chart-bar" title="Feb: 1185">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:87.42399999999999%"></div>
+      <div class="chart-bar-label">Feb</div>
+    </div>
+    <div class="chart-bar" title="Mar: 1250">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:92%"></div>
+      <div class="chart-bar-label">Mar</div>
+    </div>
+    <div class="chart-bar" title="Apr: 1141">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:84.32639999999999%"></div>
+      <div class="chart-bar-label">Apr</div>
+    </div>
+    <div class="chart-bar" title="May: 1124">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:83.1296%"></div>
+      <div class="chart-bar-label">May</div>
+    </div>
+    <div class="chart-bar" title="Jun: 958">
+      <div class="chart-bar-val">958</div>
+      <div class="chart-bar-fill " style="height:71.44319999999999%"></div>
+      <div class="chart-bar-label">Jun</div>
+    </div>
+    <div class="chart-bar" title="Jul: 1193">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:87.9872%"></div>
+      <div class="chart-bar-label">Jul</div>
+    </div>
+    <div class="chart-bar" title="Aug: 1139">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:84.1856%"></div>
+      <div class="chart-bar-label">Aug</div>
+    </div>
+    <div class="chart-bar" title="Sep: 1162">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:85.8048%"></div>
+      <div class="chart-bar-label">Sep</div>
+    </div>
+    <div class="chart-bar" title="Oct: 1128">
+      <div class="chart-bar-val">1K</div>
+      <div class="chart-bar-fill " style="height:83.4112%"></div>
+      <div class="chart-bar-label">Oct</div>
+    </div>
+    <div class="chart-bar" title="Nov: 967">
+      <div class="chart-bar-val">967</div>
+      <div class="chart-bar-fill " style="height:72.07679999999999%"></div>
+      <div class="chart-bar-label">Nov</div>
+    </div>
+    <div class="chart-bar" title="Dec: 992">
+      <div class="chart-bar-val">992</div>
+      <div class="chart-bar-fill " style="height:73.8368%"></div>
+      <div class="chart-bar-label">Dec</div>
+    </div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><div class="card-title">Today's Attendance</div><div class="card-sub">1,248 expected</div></div></div>
+      <div class="card-body" style="display:flex;flex-direction:column;align-items:center">
+        <div class="donut" style="width:170px;height:170px">
+    <svg width="170" height="170"><circle cx="85" cy="85" r="74" fill="none" stroke="#16a34a" stroke-width="22" stroke-dasharray="388.20821527724644 76.74749745404296" stroke-dashoffset="0"/><circle cx="85" cy="85" r="74" fill="none" stroke="#d97706" stroke-width="22" stroke-dasharray="46.19752273932683 418.7581899919626" stroke-dashoffset="-388.20821527724644"/><circle cx="85" cy="85" r="74" fill="none" stroke="#dc2626" stroke-width="22" stroke-dasharray="14.157305355600158 450.79840737568924" stroke-dashoffset="-434.40573801657325"/><circle cx="85" cy="85" r="74" fill="none" stroke="#94a3b8" stroke-width="22" stroke-dasharray="16.39266935911597 448.5630433721734" stroke-dashoffset="-448.5630433721734"/></svg>
+    <div class="donut-center"><div class="donut-val">1.2K</div>
+    <div class="donut-label">Present</div></div>
+  </div>
+        <div class="legend mt-3" style="align-self:stretch">
+          <div class="legend-item"><span class="legend-dot" style="background:#16a34a"></span>Present <span class="text-3" style="margin-left:auto">1042</span></div><div class="legend-item"><span class="legend-dot" style="background:#d97706"></span>Late <span class="text-3" style="margin-left:auto">124</span></div><div class="legend-item"><span class="legend-dot" style="background:#dc2626"></span>Absent <span class="text-3" style="margin-left:auto">38</span></div><div class="legend-item"><span class="legend-dot" style="background:#94a3b8"></span>On Leave <span class="text-3" style="margin-left:auto">44</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-3" style="margin-bottom:16px">
+    <!-- Attendance methods -->
+    <div class="card">
+      <div class="card-head"><div class="card-title">Attendance Methods</div></div>
+      <div class="card-body">
+        
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="list-icon" style="background:var(--primary-l);color:var(--primary)"><svg viewBox="0 0 24 24"><path d="M17 11a5 5 0 1 0-10 0v2"/><path d="M7 13v2a5 5 0 0 0 10 0v-2"/><path d="M12 7v6"/></svg></div>
+            <div style="flex:1"><div class="fw-6">Biometric</div>
+              <div class="progress mt-2"><div class="progress-bar" style="width:51%;background:var(--primary)"></div></div></div>
+            <div class="fw-7 fs-12">642</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="list-icon" style="background:var(--success-l);color:var(--success)"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+            <div style="flex:1"><div class="fw-6">Face Recognition</div>
+              <div class="progress mt-2"><div class="progress-bar" style="width:31%;background:var(--success)"></div></div></div>
+            <div class="fw-7 fs-12">388</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="list-icon" style="background:var(--accent-l);color:var(--accent)"><svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
+            <div style="flex:1"><div class="fw-6">Geofencing</div>
+              <div class="progress mt-2"><div class="progress-bar" style="width:11%;background:var(--accent)"></div></div></div>
+            <div class="fw-7 fs-12">142</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="list-icon" style="background:var(--warning-l);color:var(--warning)"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+            <div style="flex:1"><div class="fw-6">Manual</div>
+              <div class="progress mt-2"><div class="progress-bar" style="width:6%;background:var(--warning)"></div></div></div>
+            <div class="fw-7 fs-12">76</div>
+          </div>
+      </div>
+    </div>
+
+    <!-- Approvals -->
+    <div class="card">
+      <div class="card-head"><div class="card-title">Pending Approvals</div>
+        <button class="btn btn-sm btn-soft" onclick="navigate('approval')">View all</button></div>
+      <div class="card-body flush">
+        <div class="list-row">
+          <div class="cell-avatar" style="background:#d97706">VN</div>
+          <div style="flex:1"><div class="cell-strong">Leave request — Vikram Nair</div><div class="cell-sub">2 days · Casual leave</div></div>
+          <span class="badge warning">Pending</span>
+        </div><div class="list-row">
+          <div class="cell-avatar" style="background:#6366f1">RV</div>
+          <div style="flex:1"><div class="cell-strong">Expense ₹14,500 — Rohan Verma</div><div class="cell-sub">Client visit travel</div></div>
+          <span class="badge info">Review</span>
+        </div><div class="list-row">
+          <div class="cell-avatar" style="background:#d97706">KR</div>
+          <div style="flex:1"><div class="cell-strong">Overtime claim — Karthik Rao</div><div class="cell-sub">3.5 hrs extra</div></div>
+          <span class="badge purple">Approve</span>
+        </div><div class="list-row">
+          <div class="cell-avatar" style="background:#7c3aed">MJ</div>
+          <div style="flex:1"><div class="cell-strong">Asset request — Meera Joshi</div><div class="cell-sub">MacBook Pro 14"</div></div>
+          <span class="badge info">Review</span>
+        </div><div class="list-row">
+          <div class="cell-avatar" style="background:#6366f1">AR</div>
+          <div style="flex:1"><div class="cell-strong">WFH — Ananya Reddy</div><div class="cell-sub">3 days next week</div></div>
+          <span class="badge warning">Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live tracking -->
+    <div class="card">
+      <div class="card-head"><div class="card-title">Field Staff Live</div>
+        <button class="btn btn-sm btn-soft" onclick="navigate('live-tracking')">Track</button></div>
+      <div class="card-body">
+        <div class="map-wrap" style="height:180px">
+          
+            <div class="map-pin online" style="left:20%;top:30%">
+              <div class="map-pin-dot"></div>
+              <div class="map-label">Arjun</div>
+            </div>
+            <div class="map-pin online" style="left:55%;top:45%">
+              <div class="map-pin-dot"></div>
+              <div class="map-label">Sai</div>
+            </div>
+            <div class="map-pin warn" style="left:75%;top:30%">
+              <div class="map-pin-dot"></div>
+              <div class="map-label">Rohan</div>
+            </div>
+            <div class="map-pin online" style="left:40%;top:70%">
+              <div class="map-pin-dot"></div>
+              <div class="map-label">Karthik</div>
+            </div>
+            <div class="map-pin online" style="left:65%;top:65%">
+              <div class="map-pin-dot"></div>
+              <div class="map-label">Ananya</div>
+            </div>
+            <div class="map-pin warn" style="left:85%;top:55%">
+              <div class="map-pin-dot"></div>
+              <div class="map-label">Vikram</div>
+            </div>
+        </div>
+        <div class="flex-between mt-3">
+          <div><div class="fw-7 fs-12">47 on field</div><div class="cell-sub">12 active visits</div></div>
+          <div><div class="fw-7 fs-12">Avg visit</div><div class="cell-sub">42 min</div></div>
+          <div><div class="fw-7 fs-12">Coverage</div><div class="cell-sub">8 zones</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent + activity -->
+  <div class="grid grid-23">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Recent Employees</div>
+        <button class="btn btn-sm btn-ghost" onclick="navigate('employees')">All employees</button></div>
+      <div class="card-body flush">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Employee</th><th>Dept</th><th>Branch</th><th>Status</th><th>Joined</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#6366f1">AS</div>
+                  <div><div class="cell-strong">Aarav Sharma</div><div class="cell-sub">Senior Engineer</div></div></div></td>
+                <td>Engineering</td><td>HQ - Mumbai</td>
+                <td><span class="badge success">Active</span></td>
+                <td class="cell-sub">2021-03-15</td>
+              </tr><tr>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#0ea5e9">PM</div>
+                  <div><div class="cell-strong">Priya Menon</div><div class="cell-sub">VP Engineering</div></div></div></td>
+                <td>Engineering</td><td>HQ - Mumbai</td>
+                <td><span class="badge success">Active</span></td>
+                <td class="cell-sub">2018-07-22</td>
+              </tr><tr>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a">RV</div>
+                  <div><div class="cell-strong">Rohan Verma</div><div class="cell-sub">Field Sales Lead</div></div></div></td>
+                <td>Sales</td><td>Bangalore</td>
+                <td><span class="badge info">On Field</span></td>
+                <td class="cell-sub">2020-01-10</td>
+              </tr><tr>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#d97706">SI</div>
+                  <div><div class="cell-strong">Sneha Iyer</div><div class="cell-sub">HR Manager</div></div></div></td>
+                <td>HR</td><td>HQ - Mumbai</td>
+                <td><span class="badge success">Active</span></td>
+                <td class="cell-sub">2019-09-05</td>
+              </tr><tr>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#7c3aed">VN</div>
+                  <div><div class="cell-strong">Vikram Nair</div><div class="cell-sub">Finance Analyst</div></div></div></td>
+                <td>Finance</td><td>Delhi</td>
+                <td><span class="badge warning">On Leave</span></td>
+                <td class="cell-sub">2022-04-18</td>
+              </tr><tr>
+                <td><div class="cell-user"><div class="cell-avatar" style="background:#dc2626">AR</div>
+                  <div><div class="cell-strong">Ananya Reddy</div><div class="cell-sub">Marketing Specialist</div></div></div></td>
+                <td>Marketing</td><td>Bangalore</td>
+                <td><span class="badge success">Active</span></td>
+                <td class="cell-sub">2023-02-01</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Activity Feed</div></div>
+      <div class="card-body">
+        <div class="timeline">
+          <div class="timeline-item success">
+            <div class="timeline-time">2m ago</div>
+            <div class="timeline-title">Payroll run completed</div>
+            <div class="timeline-desc">Nov payroll processed for 1,248 employees</div>
+          </div><div class="timeline-item ">
+            <div class="timeline-time">18m ago</div>
+            <div class="timeline-title">New asset assigned</div>
+            <div class="timeline-desc">MacBook Pro issued to Meera Joshi (EMP008)</div>
+          </div><div class="timeline-item success">
+            <div class="timeline-time">1h ago</div>
+            <div class="timeline-title">Leave approved</div>
+            <div class="timeline-desc">Vikram Nair — 2 days casual leave</div>
+          </div><div class="timeline-item warning">
+            <div class="timeline-time">2h ago</div>
+            <div class="timeline-title">Inventory low</div>
+            <div class="timeline-desc">Office supplies below threshold at Pune branch</div>
+          </div><div class="timeline-item success">
+            <div class="timeline-time">3h ago</div>
+            <div class="timeline-title">Training completed</div>
+            <div class="timeline-desc">12 employees finished "Security Awareness"</div>
+          </div><div class="timeline-item ">
+            <div class="timeline-time">5h ago</div>
+            <div class="timeline-title">New job posted</div>
+            <div class="timeline-desc">Senior DevOps Engineer — Engineering dept</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></main>
+</div>
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

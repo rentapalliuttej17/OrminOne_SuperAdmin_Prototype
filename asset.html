@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OrminOne multi-tenant enterprise management prototype">
+  <title>Asset Management | OrminOne Super Admin</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-route="asset">
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <div>
+        <div class="brand-name">OrminOne</div>
+        <div class="brand-sub">HRMS · ERP · Ops</div>
+      </div>
+    </div>
+    <div class="nav-scroll" id="navScroll"><div class="nav-group"><div class="nav-group-title">Overview</div><a class="nav-item " href="index.html"><span class="nav-icon">D</span><span>Dashboard</span></a></div><div class="nav-group"><div class="nav-group-title">People &amp; HR</div><a class="nav-item " href="employees.html"><span class="nav-icon">E</span><span>Employees</span></a><a class="nav-item " href="attendance.html"><span class="nav-icon">A</span><span>Attendance</span></a><a class="nav-item " href="leave.html"><span class="nav-icon">L</span><span>Leave</span></a><a class="nav-item " href="payroll.html"><span class="nav-icon">P</span><span>Payroll</span></a><a class="nav-item " href="performance.html"><span class="nav-icon">P</span><span>Performance</span></a><a class="nav-item " href="training.html"><span class="nav-icon">T</span><span>Training</span></a><a class="nav-item " href="recruitment.html"><span class="nav-icon">R</span><span>Recruitment</span></a></div><div class="nav-group"><div class="nav-group-title">Operations</div><a class="nav-item " href="live-tracking.html"><span class="nav-icon">L</span><span>Live Tracking</span></a><a class="nav-item " href="task.html"><span class="nav-icon">T</span><span>Task Management</span></a><a class="nav-item " href="inventory.html"><span class="nav-icon">I</span><span>Inventory</span></a><a class="nav-item active" href="asset.html"><span class="nav-icon">A</span><span>Assets</span></a><a class="nav-item " href="helpdesk.html"><span class="nav-icon">H</span><span>Helpdesk</span></a><a class="nav-item " href="meeting.html"><span class="nav-icon">M</span><span>Meetings</span></a></div><div class="nav-group"><div class="nav-group-title">Finance &amp; Admin</div><a class="nav-item " href="expense.html"><span class="nav-icon">E</span><span>Expenses</span></a><a class="nav-item " href="approval.html"><span class="nav-icon">A</span><span>Approvals</span></a><a class="nav-item " href="document.html"><span class="nav-icon">D</span><span>Documents</span></a><a class="nav-item " href="access.html"><span class="nav-icon">A</span><span>Access Control</span></a></div><div class="nav-group"><div class="nav-group-title">Growth &amp; Insights</div><a class="nav-item " href="notification.html"><span class="nav-icon">N</span><span>Notifications</span></a><a class="nav-item " href="reports.html"><span class="nav-icon">R</span><span>Reports &amp; Analytics</span></a><a class="nav-item " href="settings.html"><span class="nav-icon">S</span><span>Settings</span></a></div></div>
+    <div style="padding:14px;border-top:1px solid rgba(255,255,255,.06)">
+      <div style="display:flex;align-items:center;gap:10px;color:#94a3b8;font-size:12px">
+        <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e"></div>
+        All systems operational
+      </div>
+      <div style="margin-top:8px;font-size:10.5px;color:#475569">v1.0 · Multi-tenant SaaS</div>
+    </div>
+  </aside>
+  <header class="topbar">
+    <button class="t-icon-btn menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="t-org-selector" onclick="openModal('orgModal')" role="button" tabindex="0">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px" id="orgLogo">AC</div>
+      <div class="t-org-info">
+        <div class="t-org-name" id="orgName">Acme Corporation</div>
+        <div class="t-org-meta" id="orgMeta">Manufacturing · 5 branches</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="t-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search employees, records, modules..." id="globalSearch">
+    </div>
+    <div style="flex:1"></div>
+    <button class="t-icon-btn" title="Quick actions" onclick="openModal('quickModal')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="t-icon-btn" title="Notifications" onclick="navigate('notification')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <div class="t-user" onclick="openModal('profileModal')" role="button" tabindex="0">
+      <div class="t-avatar">RA</div>
+      <div>
+        <div class="t-user-name">Rahul Anand</div>
+        <div class="t-user-role">Super Admin</div>
+      </div>
+    </div>
+  </header>
+  <main class="content" id="content" data-static-rendered="true"><div class="page-head">
+    <div><div class="page-title">Asset Management</div><div class="page-desc">Track company assets, employee assignments, maintenance and audits</div></div>
+    <div class="page-actions"><button class="btn btn-ghost" onclick="toast('Asset audit started','success')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Run Audit</button><button class="btn btn-primary" onclick="toast('New asset form opened','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Asset</button></div>
+  </div><div class="kpi-grid"><div class="kpi"><div class="kpi-label">Total Assets</div><div class="kpi-value">3,840</div><div class="kpi-trend up">Asset value ₹18.4 Cr</div></div><div class="kpi success"><div class="kpi-label">Assigned</div><div class="kpi-value">3,210</div><div class="kpi-trend neutral">83.6% utilization</div></div><div class="kpi warning"><div class="kpi-label">In Maintenance</div><div class="kpi-value">86</div><div class="kpi-trend warning">14 due back today</div></div><div class="kpi danger"><div class="kpi-label">Unaccounted</div><div class="kpi-value">12</div><div class="kpi-trend down">Needs investigation</div></div></div><div class="tabs"><div class="tab active" onclick="assetSwitch('All Assets')">All Assets</div><div class="tab " onclick="assetSwitch('Assigned')">Assigned</div><div class="tab " onclick="assetSwitch('Available')">Available</div><div class="tab " onclick="assetSwitch('Maintenance')">Maintenance</div><div class="tab " onclick="assetSwitch('Categories')">Categories</div><div class="tab " onclick="assetSwitch('Audit Log')">Audit Log</div></div><div class="grid grid-3" style="margin-bottom:16px"><div class="card"><div class="card-body"><div class="fw-7">IT Equipment</div><div class="cell-sub">1,248 items</div><div class="mt-3 fw-7 fs-16">₹9.20 Cr</div></div></div><div class="card"><div class="card-body"><div class="fw-7">Vehicles</div><div class="cell-sub">48 items</div><div class="mt-3 fw-7 fs-16">₹3.80 Cr</div></div></div><div class="card"><div class="card-body"><div class="fw-7">Office Furniture</div><div class="cell-sub">1,820 items</div><div class="mt-3 fw-7 fs-16">₹2.40 Cr</div></div></div><div class="card"><div class="card-body"><div class="fw-7">Machinery</div><div class="cell-sub">340 items</div><div class="mt-3 fw-7 fs-16">₹2.10 Cr</div></div></div><div class="card"><div class="card-body"><div class="fw-7">Mobile Devices</div><div class="cell-sub">284 items</div><div class="mt-3 fw-7 fs-16">₹60.00 L</div></div></div><div class="card"><div class="card-body"><div class="fw-7">Safety Equipment</div><div class="cell-sub">100 items</div><div class="mt-3 fw-7 fs-16">₹30.00 L</div></div></div></div><div class="card"><div class="card-head"><div class="card-title">Asset Register</div><button class="btn btn-ghost btn-sm" onclick="toast('Asset register export prepared','success')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export</button></div><div class="card"><div class="card-body flush"><div class="table-wrap"><table><thead><tr><th>Asset Tag</th><th>Asset</th><th>Category</th><th>Assigned To</th><th>Branch</th><th>Value</th><th>Purchased</th><th>Status</th></tr></thead><tbody><tr><td class="cell-sub">AST-0001</td><td class="fw-6">MacBook Pro 14" M3</td><td>IT Equipment</td><td>Aarav Sharma</td><td>Pune</td><td class="fw-6">₹1,85,000</td><td class="cell-sub">15 Jun 2023</td><td><span class="badge success">Assigned</span></td></tr><tr><td class="cell-sub">AST-0002</td><td class="fw-6">Dell Latitude 5440</td><td>IT Equipment</td><td>Rahul Bose</td><td>Mumbai</td><td class="fw-6">₹68,000</td><td class="cell-sub">10 Mar 2023</td><td><span class="badge success">Assigned</span></td></tr><tr><td class="cell-sub">AST-0003</td><td class="fw-6">Toyota Innova (MH-02)</td><td>Vehicles</td><td>Vikram Rao</td><td>Mumbai</td><td class="fw-6">₹18,00,000</td><td class="cell-sub">22 Aug 2021</td><td><span class="badge success">Assigned</span></td></tr><tr><td class="cell-sub">AST-0004</td><td class="fw-6">Ergonomic Office Chair</td><td>Office Furniture</td><td>Sneha Iyer</td><td>Mumbai</td><td class="fw-6">₹8,500</td><td class="cell-sub">05 Nov 2022</td><td><span class="badge success">Assigned</span></td></tr><tr><td class="cell-sub">AST-0005</td><td class="fw-6">iPhone 15 Pro</td><td>Mobile Devices</td><td>Priya Menon</td><td>Bangalore</td><td class="fw-6">₹1,30,000</td><td class="cell-sub">18 Jan 2024</td><td><span class="badge success">Assigned</span></td></tr><tr><td class="cell-sub">AST-0006</td><td class="fw-6">CNC Machine #4</td><td>Machinery</td><td>—</td><td>Chennai</td><td class="fw-6">₹24,00,000</td><td class="cell-sub">12 Apr 2020</td><td><span class="badge warning">Maintenance</span></td></tr><tr><td class="cell-sub">AST-0007</td><td class="fw-6">Dell Monitor 27"</td><td>IT Equipment</td><td>Karthik Reddy</td><td>Pune</td><td class="fw-6">₹22,000</td><td class="cell-sub">12 Jun 2023</td><td><span class="badge success">Assigned</span></td></tr><tr><td class="cell-sub">AST-0008</td><td class="fw-6">Epson Projector</td><td>IT Equipment</td><td>—</td><td>Delhi</td><td class="fw-6">₹48,000</td><td class="cell-sub">30 Sep 2021</td><td><span class="badge info">Available</span></td></tr><tr><td class="cell-sub">AST-0009</td><td class="fw-6">Safety Harness Kit</td><td>Safety Equipment</td><td>—</td><td>Chennai</td><td class="fw-6">₹12,500</td><td class="cell-sub">02 Feb 2024</td><td><span class="badge info">Available</span></td></tr><tr><td class="cell-sub">AST-0010</td><td class="fw-6">Honda City (AP-16)</td><td>Vehicles</td><td>Nisha Agarwal</td><td>Vijayawada</td><td class="fw-6">₹11,20,000</td><td class="cell-sub">19 Jul 2022</td><td><span class="badge success">Assigned</span></td></tr></tbody></table></div></div></div></div></main>
+</div>
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

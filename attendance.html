@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OrminOne multi-tenant enterprise management prototype">
+  <title>Attendance | OrminOne Super Admin</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-route="attendance">
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <div>
+        <div class="brand-name">OrminOne</div>
+        <div class="brand-sub">HRMS · ERP · Ops</div>
+      </div>
+    </div>
+    <div class="nav-scroll" id="navScroll"><div class="nav-group"><div class="nav-group-title">Overview</div><a class="nav-item " href="index.html"><span class="nav-icon">D</span><span>Dashboard</span></a></div><div class="nav-group"><div class="nav-group-title">People &amp; HR</div><a class="nav-item " href="employees.html"><span class="nav-icon">E</span><span>Employees</span></a><a class="nav-item active" href="attendance.html"><span class="nav-icon">A</span><span>Attendance</span></a><a class="nav-item " href="leave.html"><span class="nav-icon">L</span><span>Leave</span></a><a class="nav-item " href="payroll.html"><span class="nav-icon">P</span><span>Payroll</span></a><a class="nav-item " href="performance.html"><span class="nav-icon">P</span><span>Performance</span></a><a class="nav-item " href="training.html"><span class="nav-icon">T</span><span>Training</span></a><a class="nav-item " href="recruitment.html"><span class="nav-icon">R</span><span>Recruitment</span></a></div><div class="nav-group"><div class="nav-group-title">Operations</div><a class="nav-item " href="live-tracking.html"><span class="nav-icon">L</span><span>Live Tracking</span></a><a class="nav-item " href="task.html"><span class="nav-icon">T</span><span>Task Management</span></a><a class="nav-item " href="inventory.html"><span class="nav-icon">I</span><span>Inventory</span></a><a class="nav-item " href="asset.html"><span class="nav-icon">A</span><span>Assets</span></a><a class="nav-item " href="helpdesk.html"><span class="nav-icon">H</span><span>Helpdesk</span></a><a class="nav-item " href="meeting.html"><span class="nav-icon">M</span><span>Meetings</span></a></div><div class="nav-group"><div class="nav-group-title">Finance &amp; Admin</div><a class="nav-item " href="expense.html"><span class="nav-icon">E</span><span>Expenses</span></a><a class="nav-item " href="approval.html"><span class="nav-icon">A</span><span>Approvals</span></a><a class="nav-item " href="document.html"><span class="nav-icon">D</span><span>Documents</span></a><a class="nav-item " href="access.html"><span class="nav-icon">A</span><span>Access Control</span></a></div><div class="nav-group"><div class="nav-group-title">Growth &amp; Insights</div><a class="nav-item " href="notification.html"><span class="nav-icon">N</span><span>Notifications</span></a><a class="nav-item " href="reports.html"><span class="nav-icon">R</span><span>Reports &amp; Analytics</span></a><a class="nav-item " href="settings.html"><span class="nav-icon">S</span><span>Settings</span></a></div></div>
+    <div style="padding:14px;border-top:1px solid rgba(255,255,255,.06)">
+      <div style="display:flex;align-items:center;gap:10px;color:#94a3b8;font-size:12px">
+        <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e"></div>
+        All systems operational
+      </div>
+      <div style="margin-top:8px;font-size:10.5px;color:#475569">v1.0 · Multi-tenant SaaS</div>
+    </div>
+  </aside>
+  <header class="topbar">
+    <button class="t-icon-btn menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="t-org-selector" onclick="openModal('orgModal')" role="button" tabindex="0">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px" id="orgLogo">AC</div>
+      <div class="t-org-info">
+        <div class="t-org-name" id="orgName">Acme Corporation</div>
+        <div class="t-org-meta" id="orgMeta">Manufacturing · 5 branches</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="t-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search employees, records, modules..." id="globalSearch">
+    </div>
+    <div style="flex:1"></div>
+    <button class="t-icon-btn" title="Quick actions" onclick="openModal('quickModal')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="t-icon-btn" title="Notifications" onclick="navigate('notification')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <div class="t-user" onclick="openModal('profileModal')" role="button" tabindex="0">
+      <div class="t-avatar">RA</div>
+      <div>
+        <div class="t-user-name">Rahul Anand</div>
+        <div class="t-user-role">Super Admin</div>
+      </div>
+    </div>
+  </header>
+  <main class="content" id="content" data-static-rendered="true"><div class="page-head">
+    <div><div class="page-title">Attendance Management</div><div class="page-desc">Daily attendance, exceptions, shifts and device monitoring</div></div>
+    <div class="page-actions"><button class="btn btn-primary" onclick="toast('Attendance entry form opened')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Mark Attendance</button></div>
+  </div>
+ <div class="kpi-grid"><div class="kpi success"><div class="kpi-label">Present Today</div><div class="kpi-value">1,042</div><div class="kpi-trend up">83.4% on time</div></div><div class="kpi warning"><div class="kpi-label">Late / Early</div><div class="kpi-value">150</div><div class="kpi-trend warning">Needs review</div></div><div class="kpi danger"><div class="kpi-label">Absent</div><div class="kpi-value">38</div><div class="kpi-trend neutral">3% of workforce</div></div><div class="kpi accent"><div class="kpi-label">Overtime Hours</div><div class="kpi-value">312</div><div class="kpi-trend up">₹48K OT payable</div></div></div>
+ <div class="tabs"><div class="tab active" onclick="attendanceTab('Live Log')">Live Log</div><div class="tab " onclick="attendanceTab('Late / Early')">Late / Early</div><div class="tab " onclick="attendanceTab('Overtime')">Overtime</div><div class="tab " onclick="attendanceTab('Shifts')">Shifts</div><div class="tab " onclick="attendanceTab('Geofencing')">Geofencing</div><div class="tab " onclick="attendanceTab('Biometric Devices')">Biometric Devices</div></div>
+ <div class="card"><div class="card-head"><div><div class="card-title">Live Log</div><div class="card-sub">Live check-ins across all branches</div></div><span class="text-2 fs-12">14 records</span></div><div class="card-body flush"><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Branch</th><th>Method</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#6366f1">AS</div><div><div class="cell-strong">Aarav Sharma</div><div class="cell-sub">EMP001 · ATT-6101</div></div></div></td><td>HQ - Mumbai</td><td><span class="tag-chip">Biometric</span></td><td>09:02</td><td>—</td><td>—</td><td><span class="badge success">On time</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#0ea5e9">PM</div><div><div class="cell-strong">Priya Menon</div><div class="cell-sub">EMP002 · ATT-6102</div></div></div></td><td>HQ - Mumbai</td><td><span class="tag-chip">Face Recognition</span></td><td>08:45</td><td>—</td><td>—</td><td><span class="badge success">On time</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a">RV</div><div><div class="cell-strong">Rohan Verma</div><div class="cell-sub">EMP003 · ATT-6103</div></div></div></td><td>Bangalore</td><td><span class="tag-chip">Geofencing</span></td><td>09:31</td><td>—</td><td>—</td><td><span class="badge warning">Late</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#d97706">SI</div><div><div class="cell-strong">Sneha Iyer</div><div class="cell-sub">EMP004 · ATT-6104</div></div></div></td><td>HQ - Mumbai</td><td><span class="tag-chip">Manual</span></td><td>08:58</td><td>18:00</td><td>7.0</td><td><span class="badge success">On time</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#7c3aed">VN</div><div><div class="cell-strong">Vikram Nair</div><div class="cell-sub">EMP005 · ATT-6105</div></div></div></td><td>Delhi</td><td><span class="tag-chip">Biometric</span></td><td>09:15</td><td>18:10</td><td>7.5</td><td><span class="badge warning">Late</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#dc2626">AR</div><div><div class="cell-strong">Ananya Reddy</div><div class="cell-sub">EMP006 · ATT-6106</div></div></div></td><td>Bangalore</td><td><span class="tag-chip">Face Recognition</span></td><td>10:12</td><td>18:05</td><td>8.0</td><td><span class="badge warning">Late</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#0891b2">KR</div><div><div class="cell-strong">Karthik Rao</div><div class="cell-sub">EMP007 · ATT-6107</div></div></div></td><td>Chennai</td><td><span class="tag-chip">Geofencing</span></td><td>08:50</td><td>17:30</td><td>7.0</td><td><span class="badge success">On time</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a">MJ</div><div><div class="cell-strong">Meera Joshi</div><div class="cell-sub">EMP008 · ATT-6108</div></div></div></td><td>Pune</td><td><span class="tag-chip">Manual</span></td><td>09:05</td><td>18:00</td><td>7.5</td><td><span class="badge success">On time</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#0ea5e9">AP</div><div><div class="cell-strong">Arjun Pillai</div><div class="cell-sub">EMP009 · ATT-6109</div></div></div></td><td>Chennai</td><td><span class="tag-chip">Biometric</span></td><td>09:40</td><td>18:10</td><td>8.0</td><td><span class="badge warning">Late</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#d97706">DK</div><div><div class="cell-strong">Divya Kulkarni</div><div class="cell-sub">EMP010 · ATT-6110</div></div></div></td><td>Pune</td><td><span class="tag-chip">Face Recognition</span></td><td>08:55</td><td>18:05</td><td>7.0</td><td><span class="badge success">On time</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#0891b2">SK</div><div><div class="cell-strong">Sai Krishna</div><div class="cell-sub">EMP011 · ATT-6111</div></div></div></td><td>Bangalore</td><td><span class="tag-chip">Geofencing</span></td><td>09:08</td><td>17:30</td><td>7.5</td><td><span class="badge success">On time</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#7c3aed">RD</div><div><div class="cell-strong">Riya Desai</div><div class="cell-sub">EMP012 · ATT-6112</div></div></div></td><td>HQ - Mumbai</td><td><span class="tag-chip">Manual</span></td><td>08:52</td><td>18:00</td><td>8.0</td><td><span class="badge success">On time</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a">RB</div><div><div class="cell-strong">Rahul Bose</div><div class="cell-sub">EMP013 · ATT-6113</div></div></div></td><td>HQ - Mumbai</td><td><span class="tag-chip">Biometric</span></td><td>09:22</td><td>18:10</td><td>7.0</td><td><span class="badge warning">Late</span></td></tr><tr><td><div class="cell-user"><div class="cell-avatar" style="background:#16a34a">NA</div><div><div class="cell-strong">Nisha Agarwal</div><div class="cell-sub">EMP014 · ATT-6114</div></div></div></td><td>Delhi</td><td><span class="tag-chip">Face Recognition</span></td><td>09:00</td><td>18:05</td><td>7.5</td><td><span class="badge success">On time</span></td></tr></tbody></table></div></div></div>
+ <div class="grid grid-2" style="margin-top:16px"><div class="card"><div class="card-head"><div class="card-title">Attendance Methods</div></div><div class="card-body"><div class="flex-between mb-2"><span>Biometric</span><strong>642</strong></div><div class="progress mb-3"><div class="progress-bar" style="width:51%"></div></div><div class="flex-between mb-2"><span>Face Recognition</span><strong>388</strong></div><div class="progress mb-3"><div class="progress-bar" style="width:31%"></div></div><div class="flex-between mb-2"><span>Geofencing</span><strong>142</strong></div><div class="progress mb-3"><div class="progress-bar" style="width:11%"></div></div><div class="flex-between mb-2"><span>Manual</span><strong>76</strong></div><div class="progress mb-3"><div class="progress-bar" style="width:6%"></div></div></div></div><div class="card"><div class="card-head"><div class="card-title">Quick Summary</div></div><div class="card-body"><div class="flex-between mb-2"><span>Biometric devices</span><strong>14 online</strong></div><div class="flex-between mb-2"><span>Face cameras active</span><strong>22 online</strong></div><div class="flex-between"><span>Geofence zones</span><strong>8 active</strong></div></div></div></div></main>
+</div>
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
