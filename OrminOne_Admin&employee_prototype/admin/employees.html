@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="OmniOne HR Management workspace">
+
+    <title>OmniOne | HR Management</title>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/page-layout.css">
+
+    <link rel="stylesheet" href="../css/detail-view.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     APPLICATION LAYOUT
+========================= -->
+
+<div class="app">
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="sidebar"
+          id="sidebar">
+
+
+        <div class="brand">
+
+            <div class="logo">
+                <span>O</span>
+            </div>
+
+            <div>
+                <strong>OmniOne</strong>
+                <small>ENTERPRISE WORKSPACE</small>
+            </div>
+
+        </div>
+
+
+        <div class="org">
+
+            <small>ORGANIZATION</small>
+
+            <strong>Acme Technologies</strong>
+
+        </div>
+
+
+        <nav class="nav"
+             id="nav">
+
+
+                <div class="nav-label">OVERVIEW</div>
+                <a class="nav-link " href="dashboard.html">Dashboard</a>
+                <div class="nav-label">PEOPLE & HR</div>
+                <a class="nav-link active" href="employees.html">HR Management</a>
+                <a class="nav-link " href="attendance.html">Attendance</a>
+                <a class="nav-link " href="leave.html">Leave Management</a>
+                <a class="nav-link " href="shifts.html">Shift Management</a>
+                <a class="nav-link " href="payroll.html">Payroll</a>
+                <a class="nav-link " href="expenses.html">Expenses Management</a>
+                <a class="nav-link " href="recruitment.html">Recruitment</a>
+                <a class="nav-link " href="performance.html">Performance Management</a>
+                <a class="nav-link " href="training.html">Training Management</a>
+                <div class="nav-label">WORK & OPERATIONS</div>
+                <a class="nav-link " href="tasks.html">Task Management</a>
+                <a class="nav-link " href="projects.html">Project Management</a>
+                <a class="nav-link " href="finance.html">Finance Management</a>
+                <a class="nav-link " href="inventory.html">Inventory Management</a>
+                <a class="nav-link " href="assets.html">Asset Management</a>
+                <a class="nav-link " href="documents.html">Document Management</a>
+                <a class="nav-link " href="approvals.html">Approval Management</a>
+                <a class="nav-link " href="tracking.html">Live Tracking</a>
+                <a class="nav-link " href="meetings.html">Meeting Management</a>
+                <a class="nav-link " href="helpdesk.html">Helpdesk / Complaints</a>
+                <div class="nav-label">ADMINISTRATION</div>
+                <a class="nav-link " href="notifications.html">Notifications</a>
+                <a class="nav-link " href="access.html">Access Control</a>
+                <a class="nav-link " href="reports.html">Reports & Analytics</a>
+                <a class="nav-link " href="organization.html">Organization Management</a>
+                <a class="nav-link " href="workflows.html">Workflow Management</a>
+                <a class="nav-link " href="subscriptions.html">Subscriptions</a>
+                <a class="nav-link " href="settings.html">Settings</a>
+                <a class="nav-link " href="security.html">Security & Audit</a>
+
+
+        </nav>
+
+
+        <div class="side-foot">
+
+            All business operations in one ecosystem
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <main class="main">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="icon-btn mobile-menu"
+                        id="menuToggle">
+                    ☰
+                </button>
+
+                <div class="crumb">
+
+                    Workspace /
+
+                    <b>HR Management</b>
+
+                </div>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <input type="search"
+                       class="search"
+                       placeholder="Search this workspace..."
+                       id="globalSearch">
+
+                <a class="btn secondary"
+                   href="../employee/dashboard.html">
+                    Employee Portal
+                </a>
+
+                <button type="button"
+                        class="icon-btn"
+                        id="notificationButton">
+                    ♧ <span>3</span>
+                </button>
+
+                <div class="avatar">
+                    AD
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="content"
+                 id="content">
+
+
+            <div class="page-head">
+
+                <div>
+
+                    <h1>HR Management</h1>
+
+                    <p>Manage employee profiles, departments and reporting structure</p>
+
+                </div>
+
+                <span class="date-chip">
+                    Demo · November 2026
+                </span>
+
+            </div>
+
+
+
+            <!-- SUMMARY CARDS -->
+
+            <div class="grid stats">
+
+
+            <article class="stat">
+                <div class="label">Total Records</div>
+                <div class="value">4</div>
+                <div class="hint">Records in this module</div>
+            </article>
+            <article class="stat">
+                <div class="label">Pending Items</div>
+                <div class="value">0</div>
+                <div class="hint">Requires attention</div>
+            </article>
+            <article class="stat">
+                <div class="label">Current Period</div>
+                <div class="value">Nov 2026</div>
+                <div class="hint">Sample reporting period</div>
+            </article>
+            <article class="stat">
+                <div class="label">Last Updated</div>
+                <div class="value">Today</div>
+                <div class="hint">Demo workspace</div>
+            </article>
+
+
+            </div>
+
+
+
+
+
+
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>HR Management Records</h2>
+                            <p>Search, inspect and manage hr management records.</p>
+                        </div>
+                        <button type="button" class="btn" data-add>Add Employee</button>
+                    </div>
+                    <div class="toolbar">
+                        <input type="search" id="tableSearch" placeholder="Search hr management..." aria-label="Search records">
+                        <select id="statusFilter" aria-label="Filter by status">
+                            <option value="">All statuses</option>
+                            <option>Active</option><option>Pending</option><option>Approved</option>
+                            <option>Completed</option><option>In Progress</option><option>Rejected</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                            <th>Employee ID</th>
+                            <th>Employee</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                        <tr>
+                                <td>EMP-001</td>
+                                <td>Ananya Rao</td>
+                                <td>Engineering</td>
+                                <td>Product Designer</td>
+                                <td>Active</td>
+                            <td class="actions">
+                                <button type="button" class="detail-link" data-view data-employee-view="EMP-001">View</button>
+                                <button type="button" class="detail-link" data-edit>Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                                <td>EMP-002</td>
+                                <td>Rahul Kumar</td>
+                                <td>Human Resources</td>
+                                <td>HR Executive</td>
+                                <td>Active</td>
+                            <td class="actions">
+                                <button type="button" class="detail-link" data-view data-employee-view="EMP-002">View</button>
+                                <button type="button" class="detail-link" data-edit>Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                                <td>EMP-003</td>
+                                <td>Meera Shah</td>
+                                <td>Finance</td>
+                                <td>Accountant</td>
+                                <td>On Leave</td>
+                            <td class="actions">
+                                <button type="button" class="detail-link" data-view data-employee-view="EMP-003">View</button>
+                                <button type="button" class="detail-link" data-edit>Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                                <td>EMP-004</td>
+                                <td>Arjun Reddy</td>
+                                <td>Operations</td>
+                                <td>Team Lead</td>
+                                <td>Active</td>
+                            <td class="actions">
+                                <button type="button" class="detail-link" data-view data-employee-view="EMP-004">View</button>
+                                <button type="button" class="detail-link" data-edit>Edit</button>
+                            </td>
+                        </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+
+
+<!-- =====================================================
+     EMPLOYEE VIEW DETAILS TEMPLATES
+     The profile content is written in HTML. JavaScript only
+     selects the matching employee template when View is clicked.
+===================================================== -->
+
+<template id="profile-EMP-001">
+    <div class="employee-profile">
+        <div class="profile-banner">
+            <div class="profile-avatar">AR</div>
+            <div>
+                <h2>Ananya Rao</h2>
+                <p>EMP-001 · Product Designer · Engineering</p>
+                <span class="profile-status active">Active Employee</span>
+            </div>
+        </div>
+        <div class="profile-section">
+            <h3>1. Personal & Contact Information</h3>
+            <div class="profile-grid">
+                <div><small>Employee ID</small><b>EMP-001</b></div><div><small>Full Name</small><b>Ananya Rao</b></div>
+                <div><small>Date of Birth</small><b>14 February 1996</b></div><div><small>Gender</small><b>Female</b></div>
+                <div><small>Personal Email</small><b>ananya.rao@acmetechnologies.in</b></div><div><small>Mobile Number</small><b>+91 98765 41001</b></div>
+                <div><small>Emergency Contact</small><b>Ravi Rao · +91 98765 41009</b></div><div><small>Blood Group</small><b>Not provided</b></div>
+                <div class="wide"><small>Residential Address</small><b>Benz Circle, Vijayawada, Andhra Pradesh</b></div>
+            </div>
+        </div>
+        <div class="profile-section">
+            <h3>2. Employment & Organization Details</h3>
+            <div class="profile-grid">
+                <div><small>Department</small><b>Engineering</b></div><div><small>Designation</small><b>Product Designer</b></div>
+                <div><small>Date of Joining</small><b>12 April 2022</b></div><div><small>Employment Type</small><b>Full-time</b></div>
+                <div><small>Work Location</small><b>Vijayawada – Head Office</b></div><div><small>Reporting Manager</small><b>Arjun Reddy</b></div>
+                <div><small>Official Email</small><b>ananya.rao@acme.in</b></div><div><small>Assigned Shift</small><b>General · 09:00 AM – 06:00 PM</b></div>
+                <div><small>Employment Status</small><b>Active</b></div><div><small>Probation Status</small><b>Completed</b></div>
+            </div>
+        </div>
+        <div class="profile-section">
+            <h3>3. Compensation & Statutory Details</h3>
+            <div class="profile-grid">
+                <div><small>Annual CTC</small><b>₹8,40,000 / year</b></div><div><small>Bank Account</small><b>HDFC Bank · •••• 4821</b></div>
+                <div><small>PAN</small><b>ABCDE1234F</b></div><div><small>UAN</small><b>100234567890</b></div>
+                <div><small>Salary Frequency</small><b>Monthly</b></div><div><small>Payment Mode</small><b>Bank Transfer</b></div>
+            </div>
+        </div>
+        <div class="profile-section">
+            <h3>4. Attendance, Leave & Assigned Assets</h3>
+            <div class="profile-metrics">
+                <article><small>Attendance Summary</small><strong>Present · 19 / 20 days</strong><span>November 2026 sample</span></article>
+                <article><small>Leave Balance</small><strong>28 days</strong><span>Casual 8 · Sick 8 · Earned 12</span></article>
+                <article><small>Assigned Asset</small><strong>Dell Latitude 5420</strong><span>Asset ID · AST-001</span></article>
+                <article><small>Employee Status</small><strong>Active</strong><span>Eligible for regular workflows</span></article>
+            </div>
+        </div>
+        <div class="profile-section">
+            <h3>5. Employee Profile Activity</h3>
+            <ol class="profile-timeline">
+                <li><b>12 Apr 2022 · Employee Onboarded</b><span>HR Admin · Employee record created and onboarding completed.</span></li>
+                <li><b>01 Apr 2024 · Designation Updated</b><span>HR Admin · Promoted to Product Designer.</span></li>
+                <li><b>01 Oct 2026 · Salary Revision</b><span>Payroll · Compensation revision recorded.</span></li>
+            </ol>
+        </div>
+        <p class="profile-note">Illustrative prototype data. Personal, bank and statutory information must be masked and permission-controlled in a production system.</p>
+    </div>
+</template>
+
+<template id="profile-EMP-002">
+    <div class="employee-profile">
+        <div class="profile-banner"><div class="profile-avatar">RK</div><div><h2>Rahul Kumar</h2><p>EMP-002 · HR Executive · Human Resources</p><span class="profile-status active">Active Employee</span></div></div>
+        <div class="profile-section"><h3>1. Personal & Contact Information</h3><div class="profile-grid">
+            <div><small>Employee ID</small><b>EMP-002</b></div><div><small>Full Name</small><b>Rahul Kumar</b></div><div><small>Date of Birth</small><b>22 August 1993</b></div><div><small>Gender</small><b>Male</b></div><div><small>Personal Email</small><b>rahul.kumar@acmetechnologies.in</b></div><div><small>Mobile Number</small><b>+91 98765 41002</b></div><div><small>Emergency Contact</small><b>Suresh Kumar · +91 98765 41010</b></div><div class="wide"><small>Residential Address</small><b>M.G. Road, Vijayawada, Andhra Pradesh</b></div>
+        </div></div>
+        <div class="profile-section"><h3>2. Employment & Organization Details</h3><div class="profile-grid">
+            <div><small>Department</small><b>Human Resources</b></div><div><small>Designation</small><b>HR Executive</b></div><div><small>Date of Joining</small><b>05 June 2021</b></div><div><small>Employment Type</small><b>Full-time</b></div><div><small>Work Location</small><b>Vijayawada – Head Office</b></div><div><small>Reporting Manager</small><b>Priya Menon</b></div><div><small>Official Email</small><b>rahul.kumar@acme.in</b></div><div><small>Assigned Shift</small><b>General · 09:00 AM – 06:00 PM</b></div><div><small>Employment Status</small><b>Active</b></div><div><small>Probation Status</small><b>Completed</b></div>
+        </div></div>
+        <div class="profile-section"><h3>3. Compensation & Statutory Details</h3><div class="profile-grid"><div><small>Annual CTC</small><b>₹6,60,000 / year</b></div><div><small>Bank Account</small><b>ICICI Bank · •••• 2904</b></div><div><small>PAN</small><b>FGHIJ5678K</b></div><div><small>UAN</small><b>100234567891</b></div><div><small>Salary Frequency</small><b>Monthly</b></div><div><small>Payment Mode</small><b>Bank Transfer</b></div></div></div>
+        <div class="profile-section"><h3>4. Attendance, Leave & Assigned Assets</h3><div class="profile-metrics"><article><small>Attendance Summary</small><strong>Late · 18 / 20 days</strong><span>November 2026 sample</span></article><article><small>Leave Balance</small><strong>23 days</strong><span>Casual 6 · Sick 7 · Earned 10</span></article><article><small>Assigned Asset</small><strong>HP ProBook</strong><span>Asset ID · AST-008</span></article><article><small>Employee Status</small><strong>Active</strong><span>Eligible for regular workflows</span></article></div></div>
+        <div class="profile-section"><h3>5. Employee Profile Activity</h3><ol class="profile-timeline"><li><b>05 Jun 2021 · Employee Onboarded</b><span>HR Admin · Employee record created.</span></li><li><b>15 Jan 2025 · Designation Updated</b><span>HR Admin · Moved to HR Executive.</span></li><li><b>01 Oct 2026 · Salary Revision</b><span>Payroll · Compensation revision recorded.</span></li></ol></div>
+        <p class="profile-note">Illustrative prototype data. Personal, bank and statutory information must be masked and permission-controlled in a production system.</p>
+    </div>
+</template>
+
+<template id="profile-EMP-003">
+    <div class="employee-profile">
+        <div class="profile-banner"><div class="profile-avatar">MS</div><div><h2>Meera Shah</h2><p>EMP-003 · Accountant · Finance</p><span class="profile-status leave">On Leave</span></div></div>
+        <div class="profile-section"><h3>1. Personal & Contact Information</h3><div class="profile-grid">
+            <div><small>Employee ID</small><b>EMP-003</b></div><div><small>Full Name</small><b>Meera Shah</b></div><div><small>Date of Birth</small><b>09 December 1995</b></div><div><small>Gender</small><b>Female</b></div><div><small>Personal Email</small><b>meera.shah@acmetechnologies.in</b></div><div><small>Mobile Number</small><b>+91 98765 41003</b></div><div><small>Emergency Contact</small><b>Neha Shah · +91 98765 41011</b></div><div class="wide"><small>Residential Address</small><b>Labbipet, Vijayawada, Andhra Pradesh</b></div>
+        </div></div>
+        <div class="profile-section"><h3>2. Employment & Organization Details</h3><div class="profile-grid">
+            <div><small>Department</small><b>Finance</b></div><div><small>Designation</small><b>Accountant</b></div><div><small>Date of Joining</small><b>18 September 2023</b></div><div><small>Employment Type</small><b>Full-time</b></div><div><small>Work Location</small><b>Vijayawada – Head Office</b></div><div><small>Reporting Manager</small><b>Finance Manager</b></div><div><small>Official Email</small><b>meera.shah@acme.in</b></div><div><small>Assigned Shift</small><b>General · 09:00 AM – 06:00 PM</b></div><div><small>Employment Status</small><b>On Leave</b></div><div><small>Probation Status</small><b>Completed</b></div>
+        </div></div>
+        <div class="profile-section"><h3>3. Compensation & Statutory Details</h3><div class="profile-grid"><div><small>Annual CTC</small><b>₹5,40,000 / year</b></div><div><small>Bank Account</small><b>SBI · •••• 7112</b></div><div><small>PAN</small><b>LMNOP9012Q</b></div><div><small>UAN</small><b>100234567892</b></div><div><small>Salary Frequency</small><b>Monthly</b></div><div><small>Payment Mode</small><b>Bank Transfer</b></div></div></div>
+        <div class="profile-section"><h3>4. Attendance, Leave & Assigned Assets</h3><div class="profile-metrics"><article><small>Attendance Summary</small><strong>On Leave · 17 / 20 days</strong><span>November 2026 sample</span></article><article><small>Leave Balance</small><strong>28 days</strong><span>Casual 8 · Sick 8 · Earned 12</span></article><article><small>Assigned Asset</small><strong>Lenovo ThinkPad</strong><span>Asset ID · AST-014</span></article><article><small>Employee Status</small><strong>On Leave</strong><span>Leave request approved</span></article></div></div>
+        <div class="profile-section"><h3>5. Employee Profile Activity</h3><ol class="profile-timeline"><li><b>18 Sep 2023 · Employee Onboarded</b><span>HR Admin · Employee record created.</span></li><li><b>10 Nov 2026 · Leave Request Submitted</b><span>Employee · Casual leave request submitted.</span></li><li><b>12 Nov 2026 · Leave Approved</b><span>Manager · Leave request approved.</span></li></ol></div>
+        <p class="profile-note">Illustrative prototype data. Personal, bank and statutory information must be masked and permission-controlled in a production system.</p>
+    </div>
+</template>
+
+<template id="profile-EMP-004">
+    <div class="employee-profile">
+        <div class="profile-banner"><div class="profile-avatar">AR</div><div><h2>Arjun Reddy</h2><p>EMP-004 · Team Lead · Operations</p><span class="profile-status active">Active Employee</span></div></div>
+        <div class="profile-section"><h3>1. Personal & Contact Information</h3><div class="profile-grid">
+            <div><small>Employee ID</small><b>EMP-004</b></div><div><small>Full Name</small><b>Arjun Reddy</b></div><div><small>Date of Birth</small><b>03 May 1990</b></div><div><small>Gender</small><b>Male</b></div><div><small>Personal Email</small><b>arjun.reddy@acmetechnologies.in</b></div><div><small>Mobile Number</small><b>+91 98765 41004</b></div><div><small>Emergency Contact</small><b>Kiran Reddy · +91 98765 41012</b></div><div class="wide"><small>Residential Address</small><b>Poranki, Vijayawada, Andhra Pradesh</b></div>
+        </div></div>
+        <div class="profile-section"><h3>2. Employment & Organization Details</h3><div class="profile-grid">
+            <div><small>Department</small><b>Operations</b></div><div><small>Designation</small><b>Team Lead</b></div><div><small>Date of Joining</small><b>20 January 2020</b></div><div><small>Employment Type</small><b>Full-time</b></div><div><small>Work Location</small><b>Vijayawada – Head Office</b></div><div><small>Reporting Manager</small><b>Operations Director</b></div><div><small>Official Email</small><b>arjun.reddy@acme.in</b></div><div><small>Assigned Shift</small><b>General · 09:00 AM – 06:00 PM</b></div><div><small>Employment Status</small><b>Active</b></div><div><small>Probation Status</small><b>Completed</b></div>
+        </div></div>
+        <div class="profile-section"><h3>3. Compensation & Statutory Details</h3><div class="profile-grid"><div><small>Annual CTC</small><b>₹9,60,000 / year</b></div><div><small>Bank Account</small><b>Axis Bank · •••• 3320</b></div><div><small>PAN</small><b>RSTUV3456W</b></div><div><small>UAN</small><b>100234567893</b></div><div><small>Salary Frequency</small><b>Monthly</b></div><div><small>Payment Mode</small><b>Bank Transfer</b></div></div></div>
+        <div class="profile-section"><h3>4. Attendance, Leave & Assigned Assets</h3><div class="profile-metrics"><article><small>Attendance Summary</small><strong>Present · 20 / 20 days</strong><span>November 2026 sample</span></article><article><small>Leave Balance</small><strong>30 days</strong><span>Casual 7 · Sick 9 · Earned 14</span></article><article><small>Assigned Asset</small><strong>Dell Latitude</strong><span>Asset ID · AST-002</span></article><article><small>Employee Status</small><strong>Active</strong><span>Eligible for regular workflows</span></article></div></div>
+        <div class="profile-section"><h3>5. Employee Profile Activity</h3><ol class="profile-timeline"><li><b>20 Jan 2020 · Employee Onboarded</b><span>HR Admin · Employee record created.</span></li><li><b>01 Jul 2024 · Promotion</b><span>Management · Promoted to Team Lead.</span></li><li><b>01 Oct 2026 · Salary Revision</b><span>Payroll · Compensation revision recorded.</span></li></ol></div>
+        <p class="profile-note">Illustrative prototype data. Personal, bank and statutory information must be masked and permission-controlled in a production system.</p>
+    </div>
+</template>
+
+
+<!-- =========================
+     VIEW / EDIT MODAL
+========================= -->
+
+<div class="modal-backdrop"
+     id="recordModal">
+
+    <div class="modal employee-profile-modal" id="employeeProfileModal">
+
+        <div class="modal-head">
+
+            <h3 id="modalTitle">
+                Record Details
+            </h3>
+
+            <button type="button"
+                    class="close"
+                    id="modalClose">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body"
+             id="modalBody">
+        </div>
+
+        <div class="modal-foot">
+
+            <button type="button"
+                    class="btn secondary"
+                    id="modalCancel">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script src="../js/admin-page.js"></script>
+    <script src="../js/admin-employees.js"></script>
+
+
+    <script src="../js/module-details.js"></script>
+
+</body>
+
+</html>

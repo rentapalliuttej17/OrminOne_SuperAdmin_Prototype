@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="OmniOne Dashboard workspace">
+
+    <title>OmniOne | Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/page-layout.css">
+
+    <link rel="stylesheet" href="../css/detail-view.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     APPLICATION LAYOUT
+========================= -->
+
+<div class="app">
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="sidebar"
+          id="sidebar">
+
+
+        <div class="brand">
+
+            <div class="logo">
+                <span>O</span>
+            </div>
+
+            <div>
+                <strong>OmniOne</strong>
+                <small>ENTERPRISE WORKSPACE</small>
+            </div>
+
+        </div>
+
+
+        <div class="org">
+
+            <small>ORGANIZATION</small>
+
+            <strong>Acme Technologies</strong>
+
+        </div>
+
+
+        <nav class="nav"
+             id="nav">
+
+
+                <div class="nav-label">OVERVIEW</div>
+                <a class="nav-link active" href="dashboard.html">Dashboard</a>
+                <div class="nav-label">PEOPLE & HR</div>
+                <a class="nav-link " href="employees.html">HR Management</a>
+                <a class="nav-link " href="attendance.html">Attendance</a>
+                <a class="nav-link " href="leave.html">Leave Management</a>
+                <a class="nav-link " href="shifts.html">Shift Management</a>
+                <a class="nav-link " href="payroll.html">Payroll</a>
+                <a class="nav-link " href="expenses.html">Expenses Management</a>
+                <a class="nav-link " href="recruitment.html">Recruitment</a>
+                <a class="nav-link " href="performance.html">Performance Management</a>
+                <a class="nav-link " href="training.html">Training Management</a>
+                <div class="nav-label">WORK & OPERATIONS</div>
+                <a class="nav-link " href="tasks.html">Task Management</a>
+                <a class="nav-link " href="projects.html">Project Management</a>
+                <a class="nav-link " href="finance.html">Finance Management</a>
+                <a class="nav-link " href="inventory.html">Inventory Management</a>
+                <a class="nav-link " href="assets.html">Asset Management</a>
+                <a class="nav-link " href="documents.html">Document Management</a>
+                <a class="nav-link " href="approvals.html">Approval Management</a>
+                <a class="nav-link " href="tracking.html">Live Tracking</a>
+                <a class="nav-link " href="meetings.html">Meeting Management</a>
+                <a class="nav-link " href="helpdesk.html">Helpdesk / Complaints</a>
+                <div class="nav-label">ADMINISTRATION</div>
+                <a class="nav-link " href="notifications.html">Notifications</a>
+                <a class="nav-link " href="access.html">Access Control</a>
+                <a class="nav-link " href="reports.html">Reports & Analytics</a>
+                <a class="nav-link " href="organization.html">Organization Management</a>
+                <a class="nav-link " href="workflows.html">Workflow Management</a>
+                <a class="nav-link " href="subscriptions.html">Subscriptions</a>
+                <a class="nav-link " href="settings.html">Settings</a>
+                <a class="nav-link " href="security.html">Security & Audit</a>
+
+
+        </nav>
+
+
+        <div class="side-foot">
+
+            All business operations in one ecosystem
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <main class="main">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="icon-btn mobile-menu"
+                        id="menuToggle">
+                    ☰
+                </button>
+
+                <div class="crumb">
+
+                    Workspace /
+
+                    <b>Dashboard</b>
+
+                </div>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <input type="search"
+                       class="search"
+                       placeholder="Search this workspace..."
+                       id="globalSearch">
+
+                <a class="btn secondary"
+                   href="../employee/dashboard.html">
+                    Employee Portal
+                </a>
+
+                <button type="button"
+                        class="icon-btn"
+                        id="notificationButton">
+                    ♧ <span>3</span>
+                </button>
+
+                <div class="avatar">
+                    AD
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="content"
+                 id="content">
+
+
+            <div class="page-head">
+
+                <div>
+
+                    <h1>Dashboard</h1>
+
+                    <p>Organization-wide workforce and operations overview</p>
+
+                </div>
+
+                <span class="date-chip">
+                    Demo · November 2026
+                </span>
+
+            </div>
+
+
+
+            <!-- SUMMARY CARDS -->
+
+            <div class="grid stats">
+
+
+            <article class="stat">
+                <div class="label">Total Employees</div>
+                <div class="value">248</div>
+                <div class="hint">12 added this month</div>
+            </article>
+            <article class="stat">
+                <div class="label">Present Today</div>
+                <div class="value">216</div>
+                <div class="hint">87% attendance</div>
+            </article>
+            <article class="stat">
+                <div class="label">Pending Approvals</div>
+                <div class="value">12</div>
+                <div class="hint">5 need attention</div>
+            </article>
+            <article class="stat">
+                <div class="label">Open Tasks</div>
+                <div class="value">34</div>
+                <div class="hint">8 due this week</div>
+            </article>
+
+
+            </div>
+
+
+
+
+                <div class="grid two-col">
+                    <section class="panel">
+                        <div class="panel-head"><h2>Workforce Overview</h2><span>Today · 12 Nov 2026</span></div>
+                        <div class="bar-row"><span>Present</span><div class="bar"><i style="width:87%"></i></div><b>216</b></div>
+                        <div class="bar-row"><span>On Leave</span><div class="bar"><i style="width:7%"></i></div><b>18</b></div>
+                        <div class="bar-row"><span>Absent</span><div class="bar"><i style="width:4%"></i></div><b>9</b></div>
+                        <div class="bar-row"><span>Late</span><div class="bar"><i style="width:2%"></i></div><b>5</b></div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-head"><h2>Quick Actions</h2><span>Common tasks</span></div>
+                        <div class="quick-actions">
+                            <a href="employees.html">＋ Add Employee</a><a href="attendance.html">◷ Attendance</a>
+                            <a href="approvals.html">☑ Review Approvals</a><a href="projects.html">▦ Create Project</a>
+                            <a href="expenses.html">₹ Add Expense</a><a href="documents.html">▤ Upload Document</a>
+                        </div>
+                    </section>
+                </div>
+                <section class="panel">
+                    <div class="panel-head"><h2>Recent Activity</h2><span>Latest updates</span></div>
+                    <div class="activity-list">
+                        <p><b>Ananya Rao</b> submitted an expense claim <small>10 minutes ago</small></p>
+                        <p><b>Rahul Kumar</b> marked attendance <small>35 minutes ago</small></p>
+                        <p><b>Admin User</b> approved a purchase request <small>1 hour ago</small></p>
+                        <p><b>Meera Shah</b> requested casual leave <small>2 hours ago</small></p>
+                    </div>
+                </section>
+
+
+
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================
+     VIEW / EDIT MODAL
+========================= -->
+
+<div class="modal-backdrop"
+     id="recordModal">
+
+    <div class="modal">
+
+        <div class="modal-head">
+
+            <h3 id="modalTitle">
+                Record Details
+            </h3>
+
+            <button type="button"
+                    class="close"
+                    id="modalClose">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body"
+             id="modalBody">
+        </div>
+
+        <div class="modal-foot">
+
+            <button type="button"
+                    class="btn secondary"
+                    id="modalCancel">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script src="../js/admin-page.js"></script>
+    <script src="../js/admin-dashboard.js"></script>
+
+
+    <script src="../js/module-details.js"></script>
+
+</body>
+
+</html>

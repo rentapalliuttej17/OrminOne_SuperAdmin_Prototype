@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="OmniOne Attendance workspace">
+
+    <title>OmniOne | Attendance</title>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/page-layout.css">
+
+    <link rel="stylesheet" href="../css/detail-view.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     APPLICATION LAYOUT
+========================= -->
+
+<div class="app">
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="sidebar"
+          id="sidebar">
+
+
+        <div class="brand">
+
+            <div class="logo">
+                <span>O</span>
+            </div>
+
+            <div>
+                <strong>OmniOne</strong>
+                <small>ENTERPRISE WORKSPACE</small>
+            </div>
+
+        </div>
+
+
+        <div class="org">
+
+            <small>ORGANIZATION</small>
+
+            <strong>Acme Technologies</strong>
+
+        </div>
+
+
+        <nav class="nav"
+             id="nav">
+
+
+                <div class="nav-label">OVERVIEW</div>
+                <a class="nav-link " href="dashboard.html">Dashboard</a>
+                <div class="nav-label">PEOPLE & HR</div>
+                <a class="nav-link " href="employees.html">HR Management</a>
+                <a class="nav-link active" href="attendance.html">Attendance</a>
+                <a class="nav-link " href="leave.html">Leave Management</a>
+                <a class="nav-link " href="shifts.html">Shift Management</a>
+                <a class="nav-link " href="payroll.html">Payroll</a>
+                <a class="nav-link " href="expenses.html">Expenses Management</a>
+                <a class="nav-link " href="recruitment.html">Recruitment</a>
+                <a class="nav-link " href="performance.html">Performance Management</a>
+                <a class="nav-link " href="training.html">Training Management</a>
+                <div class="nav-label">WORK & OPERATIONS</div>
+                <a class="nav-link " href="tasks.html">Task Management</a>
+                <a class="nav-link " href="projects.html">Project Management</a>
+                <a class="nav-link " href="finance.html">Finance Management</a>
+                <a class="nav-link " href="inventory.html">Inventory Management</a>
+                <a class="nav-link " href="assets.html">Asset Management</a>
+                <a class="nav-link " href="documents.html">Document Management</a>
+                <a class="nav-link " href="approvals.html">Approval Management</a>
+                <a class="nav-link " href="tracking.html">Live Tracking</a>
+                <a class="nav-link " href="meetings.html">Meeting Management</a>
+                <a class="nav-link " href="helpdesk.html">Helpdesk / Complaints</a>
+                <div class="nav-label">ADMINISTRATION</div>
+                <a class="nav-link " href="notifications.html">Notifications</a>
+                <a class="nav-link " href="access.html">Access Control</a>
+                <a class="nav-link " href="reports.html">Reports & Analytics</a>
+                <a class="nav-link " href="organization.html">Organization Management</a>
+                <a class="nav-link " href="workflows.html">Workflow Management</a>
+                <a class="nav-link " href="subscriptions.html">Subscriptions</a>
+                <a class="nav-link " href="settings.html">Settings</a>
+                <a class="nav-link " href="security.html">Security & Audit</a>
+
+
+        </nav>
+
+
+        <div class="side-foot">
+
+            All business operations in one ecosystem
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <main class="main">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="icon-btn mobile-menu"
+                        id="menuToggle">
+                    ☰
+                </button>
+
+                <div class="crumb">
+
+                    Workspace /
+
+                    <b>Attendance</b>
+
+                </div>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <input type="search"
+                       class="search"
+                       placeholder="Search this workspace..."
+                       id="globalSearch">
+
+                <a class="btn secondary"
+                   href="../employee/dashboard.html">
+                    Employee Portal
+                </a>
+
+                <button type="button"
+                        class="icon-btn"
+                        id="notificationButton">
+                    ♧ <span>3</span>
+                </button>
+
+                <div class="avatar">
+                    AD
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="content"
+                 id="content">
+
+
+            <div class="page-head">
+
+                <div>
+
+                    <h1>Attendance</h1>
+
+                    <p>Daily attendance, check-in/out, monthly employee attendance and regularization</p>
+
+                </div>
+
+                <span class="date-chip">
+                    Demo · November 2026
+                </span>
+
+            </div>
+
+
+
+            <!-- SUMMARY CARDS -->
+
+            <div class="grid stats">
+
+
+            <article class="stat">
+                <div class="label">Total Records</div>
+                <div class="value">4</div>
+                <div class="hint">Records in this module</div>
+            </article>
+            <article class="stat">
+                <div class="label">Pending Items</div>
+                <div class="value">0</div>
+                <div class="hint">Requires attention</div>
+            </article>
+            <article class="stat">
+                <div class="label">Current Period</div>
+                <div class="value">Nov 2026</div>
+                <div class="hint">Sample reporting period</div>
+            </article>
+            <article class="stat">
+                <div class="label">Last Updated</div>
+                <div class="value">Today</div>
+                <div class="hint">Demo workspace</div>
+            </article>
+
+
+            </div>
+
+
+
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Monthly Attendance Summary</h2>
+                            <p>Employee-wise attendance overview for November 2026.</p>
+                        </div>
+                        <select aria-label="Attendance month">
+                            <option>November 2026</option>
+                            <option>October 2026</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Employee</th><th>Working Days</th><th>Present</th><th>Paid Leave</th><th>Unpaid Leave</th><th>Late</th><th>Attendance %</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Ananya Rao</td><td>22</td><td>20</td><td>1</td><td>1</td><td>0</td><td>95.45%</td></tr>
+                                <tr><td>Rahul Kumar</td><td>22</td><td>19</td><td>1</td><td>0</td><td>2</td><td>90.91%</td></tr>
+                                <tr><td>Meera Shah</td><td>22</td><td>18</td><td>2</td><td>2</td><td>0</td><td>90.00%</td></tr>
+                                <tr><td>Arjun Reddy</td><td>22</td><td>21</td><td>1</td><td>0</td><td>0</td><td>100%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Attendance Records</h2>
+                            <p>Search, inspect and manage attendance records.</p>
+                        </div>
+                        <button type="button" class="btn" data-add>Add Attendance Record</button>
+                    </div>
+                    <div class="toolbar">
+                        <input type="search" id="tableSearch" placeholder="Search attendance..." aria-label="Search records">
+                        <select id="statusFilter" aria-label="Filter by status">
+                            <option value="">All statuses</option>
+                            <option>Active</option><option>Pending</option><option>Approved</option>
+                            <option>Completed</option><option>In Progress</option><option>Rejected</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                            <th>Attendance ID</th>
+                            <th>Employee</th>
+                            <th>Date</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Work Hours</th>
+                            <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                        <tr>
+                                <td>ATT-101</td>
+                                <td>Ananya Rao</td>
+                                <td>12 Nov 2026</td>
+                                <td>09:12 AM</td>
+                                <td>06:05 PM</td>
+                                <td>8h 53m</td>
+                                <td>Present</td>
+                            <td class="actions">
+                                <button type="button" class="detail-link" data-view>View</button>
+                                <button type="button" class="detail-link" data-edit>Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                                <td>ATT-102</td>
+                                <td>Rahul Kumar</td>
+                                <td>12 Nov 2026</td>
+                                <td>09:28 AM</td>
+                                <td>06:00 PM</td>
+                                <td>8h 32m</td>
+                                <td>Late</td>
+                            <td class="actions">
+                                <button type="button" class="detail-link" data-view>View</button>
+                                <button type="button" class="detail-link" data-edit>Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                                <td>ATT-103</td>
+                                <td>Meera Shah</td>
+                                <td>12 Nov 2026</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>On Leave</td>
+                            <td class="actions">
+                                <button type="button" class="detail-link" data-view>View</button>
+                                <button type="button" class="detail-link" data-edit>Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                                <td>ATT-104</td>
+                                <td>Arjun Reddy</td>
+                                <td>12 Nov 2026</td>
+                                <td>08:55 AM</td>
+                                <td>06:10 PM</td>
+                                <td>9h 15m</td>
+                                <td>Present</td>
+                            <td class="actions">
+                                <button type="button" class="detail-link" data-view>View</button>
+                                <button type="button" class="detail-link" data-edit>Edit</button>
+                            </td>
+                        </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================
+     VIEW / EDIT MODAL
+========================= -->
+
+<div class="modal-backdrop"
+     id="recordModal">
+
+    <div class="modal">
+
+        <div class="modal-head">
+
+            <h3 id="modalTitle">
+                Record Details
+            </h3>
+
+            <button type="button"
+                    class="close"
+                    id="modalClose">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body"
+             id="modalBody">
+        </div>
+
+        <div class="modal-foot">
+
+            <button type="button"
+                    class="btn secondary"
+                    id="modalCancel">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script src="../js/admin-page.js"></script>
+    <script src="../js/admin-attendance.js"></script>
+
+
+    <script src="../js/module-details.js"></script>
+
+</body>
+
+</html>
