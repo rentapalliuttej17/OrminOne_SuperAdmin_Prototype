@@ -9,9 +9,9 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="OmniOne My Assets workspace">
+          content="OmniOne My Projects workspace">
 
-    <title>OmniOne | My Assets</title>
+    <title>OmniOne | My Projects</title>
 
     <link rel="stylesheet"
           href="../css/style.css">
@@ -20,6 +20,7 @@
           href="../css/page-layout.css">
 
     <link rel="stylesheet" href="../css/detail-view.css">
+    <link rel="stylesheet" href="../css/employee-workspace.css">
 
 </head>
 
@@ -58,7 +59,7 @@
 
         <div class="org">
 
-            <small>EMPLOYEE</small>
+            <small>MY WORKSPACE</small>
 
             <strong>Ananya Rao · EMP-001</strong>
 
@@ -67,26 +68,23 @@
 
         <nav class="nav"
              id="nav">
+<div class="nav-label">EMPLOYEE SELF-SERVICE</div>
+<a class="nav-link " href="dashboard.html"><span class="ico">⌂</span>My Dashboard</a>
+<a class="nav-link " href="attendance.html"><span class="ico">◷</span>Attendance & Leave</a>
+<a class="nav-link " href="tasks.html"><span class="ico">✓</span>My Tasks</a>
+<a class="nav-link " href="assets.html"><span class="ico">▣</span>My Assets</a>
+<a class="nav-link " href="inventory.html"><span class="ico">▧</span>Inventory Requests</a>
+<a class="nav-link " href="performance.html"><span class="ico">↗</span>My Performance</a>
+<a class="nav-link " href="payroll.html"><span class="ico">₹</span>My Payroll</a>
+<a class="nav-link " href="expenses.html"><span class="ico">◇</span>My Expenses</a>
+<a class="nav-link " href="training.html"><span class="ico">▤</span>My Training</a>
+<a class="nav-link active" href="projects.html"><span class="ico">▦</span>My Projects</a>
+<a class="nav-link " href="documents.html"><span class="ico">▤</span>My Documents</a>
+<a class="nav-link " href="meetings.html"><span class="ico">▣</span>My Meetings</a>
+<a class="nav-link " href="helpdesk.html"><span class="ico">?</span>Helpdesk</a>
+<a class="nav-link " href="notifications.html"><span class="ico">♧</span>Notifications</a>
 
-
-                <a class="nav-link " href="dashboard.html">My Dashboard</a>
-                <a class="nav-link " href="attendance.html">My Attendance</a>
-                <a class="nav-link " href="leave.html">My Leave</a>
-                <a class="nav-link " href="tasks.html">My Tasks</a>
-                <a class="nav-link " href="expenses.html">My Expenses</a>
-                <a class="nav-link " href="payroll.html">My Payroll</a>
-                <a class="nav-link active" href="assets.html">My Assets</a>
-                <a class="nav-link " href="inventory.html">Inventory Requests</a>
-                <a class="nav-link " href="performance.html">My Performance</a>
-                <a class="nav-link " href="training.html">My Training</a>
-                <a class="nav-link " href="documents.html">My Documents</a>
-                <a class="nav-link " href="projects.html">My Projects</a>
-                <a class="nav-link " href="meetings.html">My Meetings</a>
-                <a class="nav-link " href="helpdesk.html">My Helpdesk Tickets</a>
-                <a class="nav-link " href="notifications.html">My Notifications</a>
-
-
-        </nav>
+</nav>
 
 
         <div class="side-foot">
@@ -123,7 +121,7 @@
 
                     Workspace /
 
-                    <b>My Assets</b>
+                    <b>My Projects</b>
 
                 </div>
 
@@ -168,9 +166,9 @@
 
                 <div>
 
-                    <h1>My Assets</h1>
+                    <h1>My Projects</h1>
 
-                    <p>View company assets currently assigned to you</p>
+                    <p>View projects, milestones and assigned responsibilities</p>
 
                 </div>
 
@@ -220,13 +218,13 @@
                 <section class="panel">
                     <div class="panel-head">
                         <div>
-                            <h2>My Assets Records</h2>
-                            <p>Search, inspect and manage my assets records.</p>
+                            <h2>My Projects Records</h2>
+                            <p>Search, inspect and manage my projects records.</p>
                         </div>
-                        <button type="button" class="btn" data-add>New My Assets</button>
+                        <button type="button" class="btn" data-add>New My Projects</button>
                     </div>
                     <div class="toolbar">
-                        <input type="search" id="tableSearch" placeholder="Search my assets..." aria-label="Search records">
+                        <input type="search" id="tableSearch" placeholder="Search my projects..." aria-label="Search records">
                         <select id="statusFilter" aria-label="Filter by status">
                             <option value="">All statuses</option>
                             <option>Active</option><option>Pending</option><option>Approved</option>
@@ -237,21 +235,21 @@
                         <table>
                             <thead>
                                 <tr>
-                            <th>Asset ID</th>
-                            <th>Asset Name</th>
-                            <th>Assigned Date</th>
-                            <th>Condition</th>
+                            <th>Project</th>
+                            <th>My Role</th>
+                            <th>Progress</th>
+                            <th>Due Date</th>
                             <th>Status</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
                         <tr>
-                                <td>AST-001</td>
-                                <td>Dell Laptop</td>
-                                <td>12 Apr 2025</td>
-                                <td>Good</td>
-                                <td>Assigned</td>
+                                <td>HR Automation</td>
+                                <td>Contributor</td>
+                                <td>42%</td>
+                                <td>31 Jan 2027</td>
+                                <td>In Progress</td>
                             <td class="actions">
                                 <button type="button" class="detail-link" data-view>View</button>
                                 <button type="button" class="detail-link" data-edit>Edit</button>
@@ -321,7 +319,7 @@
 ========================= -->
 
 <script src="../js/employee-page.js"></script>
-    <script src="../js/employee-assets.js"></script>
+    <script src="../js/employee-projects.js"></script>
 
 
     <script src="../js/module-details.js"></script>

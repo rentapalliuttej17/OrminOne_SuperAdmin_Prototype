@@ -9,9 +9,9 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="OmniOne My Attendance workspace">
+          content="OmniOne My Tasks workspace">
 
-    <title>OmniOne | My Attendance</title>
+    <title>OmniOne | My Tasks</title>
 
     <link rel="stylesheet"
           href="../css/style.css">
@@ -20,6 +20,7 @@
           href="../css/page-layout.css">
 
     <link rel="stylesheet" href="../css/detail-view.css">
+    <link rel="stylesheet" href="../css/employee-workspace.css">
 
 </head>
 
@@ -58,7 +59,7 @@
 
         <div class="org">
 
-            <small>EMPLOYEE</small>
+            <small>MY WORKSPACE</small>
 
             <strong>Ananya Rao · EMP-001</strong>
 
@@ -67,26 +68,23 @@
 
         <nav class="nav"
              id="nav">
+<div class="nav-label">EMPLOYEE SELF-SERVICE</div>
+<a class="nav-link " href="dashboard.html"><span class="ico">⌂</span>My Dashboard</a>
+<a class="nav-link " href="attendance.html"><span class="ico">◷</span>Attendance & Leave</a>
+<a class="nav-link active" href="tasks.html"><span class="ico">✓</span>My Tasks</a>
+<a class="nav-link " href="assets.html"><span class="ico">▣</span>My Assets</a>
+<a class="nav-link " href="inventory.html"><span class="ico">▧</span>Inventory Requests</a>
+<a class="nav-link " href="performance.html"><span class="ico">↗</span>My Performance</a>
+<a class="nav-link " href="payroll.html"><span class="ico">₹</span>My Payroll</a>
+<a class="nav-link " href="expenses.html"><span class="ico">◇</span>My Expenses</a>
+<a class="nav-link " href="training.html"><span class="ico">▤</span>My Training</a>
+<a class="nav-link " href="projects.html"><span class="ico">▦</span>My Projects</a>
+<a class="nav-link " href="documents.html"><span class="ico">▤</span>My Documents</a>
+<a class="nav-link " href="meetings.html"><span class="ico">▣</span>My Meetings</a>
+<a class="nav-link " href="helpdesk.html"><span class="ico">?</span>Helpdesk</a>
+<a class="nav-link " href="notifications.html"><span class="ico">♧</span>Notifications</a>
 
-
-                <a class="nav-link " href="dashboard.html">My Dashboard</a>
-                <a class="nav-link active" href="attendance.html">My Attendance</a>
-                <a class="nav-link " href="leave.html">My Leave</a>
-                <a class="nav-link " href="tasks.html">My Tasks</a>
-                <a class="nav-link " href="expenses.html">My Expenses</a>
-                <a class="nav-link " href="payroll.html">My Payroll</a>
-                <a class="nav-link " href="assets.html">My Assets</a>
-                <a class="nav-link " href="inventory.html">Inventory Requests</a>
-                <a class="nav-link " href="performance.html">My Performance</a>
-                <a class="nav-link " href="training.html">My Training</a>
-                <a class="nav-link " href="documents.html">My Documents</a>
-                <a class="nav-link " href="projects.html">My Projects</a>
-                <a class="nav-link " href="meetings.html">My Meetings</a>
-                <a class="nav-link " href="helpdesk.html">My Helpdesk Tickets</a>
-                <a class="nav-link " href="notifications.html">My Notifications</a>
-
-
-        </nav>
+</nav>
 
 
         <div class="side-foot">
@@ -123,7 +121,7 @@
 
                     Workspace /
 
-                    <b>My Attendance</b>
+                    <b>My Tasks</b>
 
                 </div>
 
@@ -168,9 +166,9 @@
 
                 <div>
 
-                    <h1>My Attendance</h1>
+                    <h1>My Tasks</h1>
 
-                    <p>View personal daily and monthly attendance history</p>
+                    <p>View assigned tasks, update progress and submit work for review</p>
 
                 </div>
 
@@ -189,7 +187,7 @@
 
             <article class="stat">
                 <div class="label">Total Records</div>
-                <div class="value">3</div>
+                <div class="value">2</div>
                 <div class="hint">Records in this module</div>
             </article>
             <article class="stat">
@@ -215,30 +213,9 @@
 
 
                 <section class="panel">
-                    <div class="panel-head">
-                        <div>
-                            <h2>Monthly Attendance Summary</h2>
-                            <p>Employee-wise attendance overview for November 2026.</p>
-                        </div>
-                        <select aria-label="Attendance month">
-                            <option>November 2026</option>
-                            <option>October 2026</option>
-                        </select>
-                    </div>
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Employee</th><th>Working Days</th><th>Present</th><th>Paid Leave</th><th>Unpaid Leave</th><th>Late</th><th>Attendance %</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>Ananya Rao</td><td>22</td><td>20</td><td>1</td><td>1</td><td>0</td><td>95.45%</td></tr>
-                                <tr><td>Rahul Kumar</td><td>22</td><td>19</td><td>1</td><td>0</td><td>2</td><td>90.91%</td></tr>
-                                <tr><td>Meera Shah</td><td>22</td><td>18</td><td>2</td><td>2</td><td>0</td><td>90.00%</td></tr>
-                                <tr><td>Arjun Reddy</td><td>22</td><td>21</td><td>1</td><td>0</td><td>0</td><td>100%</td></tr>
-                            </tbody>
-                        </table>
+                    <div class="panel-head"><div><h2>Task Workflow</h2><p>Task approval must follow review completion.</p></div></div>
+                    <div class="workflow-steps">
+                        <div>01 · Create Task</div><div>02 · Assign Employee</div><div>03 · Work In Progress</div><div>04 · Submit for Review</div><div>05 · Review / Rework</div><div>06 · Approval</div><div>07 · Completed</div>
                     </div>
                 </section>
 
@@ -247,13 +224,13 @@
                 <section class="panel">
                     <div class="panel-head">
                         <div>
-                            <h2>My Attendance Records</h2>
-                            <p>Search, inspect and manage my attendance records.</p>
+                            <h2>My Tasks Records</h2>
+                            <p>Search, inspect and manage my tasks records.</p>
                         </div>
-                        <button type="button" class="btn" data-add>New My Attendance</button>
+                        <button type="button" class="btn" data-add>View My Tasks</button>
                     </div>
                     <div class="toolbar">
-                        <input type="search" id="tableSearch" placeholder="Search my attendance..." aria-label="Search records">
+                        <input type="search" id="tableSearch" placeholder="Search my tasks..." aria-label="Search records">
                         <select id="statusFilter" aria-label="Filter by status">
                             <option value="">All statuses</option>
                             <option>Active</option><option>Pending</option><option>Approved</option>
@@ -264,43 +241,35 @@
                         <table>
                             <thead>
                                 <tr>
-                            <th>Date</th>
-                            <th>Check-in</th>
-                            <th>Check-out</th>
-                            <th>Work Hours</th>
-                            <th>Attendance</th>
+                            <th>Task ID</th>
+                            <th>Task</th>
+                            <th>Priority</th>
+                            <th>Assigned By</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
                         <tr>
-                                <td>12 Nov 2026</td>
-                                <td>09:12 AM</td>
-                                <td>06:05 PM</td>
-                                <td>8h 53m</td>
-                                <td>Present</td>
+                                <td>TSK-101</td>
+                                <td>Website redesign</td>
+                                <td>High</td>
+                                <td>Arjun Reddy</td>
+                                <td>18 Nov 2026</td>
+                                <td>In Progress</td>
                             <td class="actions">
                                 <button type="button" class="detail-link" data-view>View</button>
                                 <button type="button" class="detail-link" data-edit>Edit</button>
                             </td>
                         </tr>
                         <tr>
-                                <td>11 Nov 2026</td>
-                                <td>09:20 AM</td>
-                                <td>06:00 PM</td>
-                                <td>8h 40m</td>
-                                <td>Present</td>
-                            <td class="actions">
-                                <button type="button" class="detail-link" data-view>View</button>
-                                <button type="button" class="detail-link" data-edit>Edit</button>
-                            </td>
-                        </tr>
-                        <tr>
-                                <td>10 Nov 2026</td>
-                                <td>—</td>
-                                <td>—</td>
-                                <td>—</td>
-                                <td>Paid Leave</td>
+                                <td>TSK-104</td>
+                                <td>Mobile app testing</td>
+                                <td>High</td>
+                                <td>Rahul Kumar</td>
+                                <td>09 Nov 2026</td>
+                                <td>Completed</td>
                             <td class="actions">
                                 <button type="button" class="detail-link" data-view>View</button>
                                 <button type="button" class="detail-link" data-edit>Edit</button>
@@ -370,7 +339,7 @@
 ========================= -->
 
 <script src="../js/employee-page.js"></script>
-    <script src="../js/employee-attendance.js"></script>
+    <script src="../js/employee-tasks.js"></script>
 
 
     <script src="../js/module-details.js"></script>

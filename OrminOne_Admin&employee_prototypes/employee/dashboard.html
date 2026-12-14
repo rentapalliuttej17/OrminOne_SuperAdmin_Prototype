@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="OmniOne employee personal dashboard"><title>OmniOne | My Dashboard</title>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/page-layout.css"><link rel="stylesheet" href="../css/detail-view.css"><link rel="stylesheet" href="../css/employee-workspace.css">
+</head>
+<body><div class="app">
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="logo"><span>O</span></div><div><strong>OmniOne</strong><small>ALL BUSINESS OPERATIONS<br>IN ONE ECOSYSTEM</small></div></div>
+<div class="org"><small>EMPLOYEE WORKSPACE</small><strong>Ananya Rao · EMP-001</strong></div>
+<nav class="nav" id="nav"><div class="nav-label">EMPLOYEE SELF-SERVICE</div>
+<a class="nav-link active" href="dashboard.html"><span class="ico">⌂</span>My Dashboard</a>
+<a class="nav-link " href="attendance.html"><span class="ico">◷</span>Attendance & Leave</a>
+<a class="nav-link " href="tasks.html"><span class="ico">✓</span>My Tasks</a>
+<a class="nav-link " href="assets.html"><span class="ico">▣</span>My Assets</a>
+<a class="nav-link " href="inventory.html"><span class="ico">▧</span>Inventory Requests</a>
+<a class="nav-link " href="performance.html"><span class="ico">↗</span>My Performance</a>
+<a class="nav-link " href="payroll.html"><span class="ico">₹</span>My Payroll</a>
+<a class="nav-link " href="expenses.html"><span class="ico">◇</span>My Expenses</a>
+<a class="nav-link " href="training.html"><span class="ico">▤</span>My Training</a>
+<a class="nav-link " href="projects.html"><span class="ico">▦</span>My Projects</a>
+<a class="nav-link " href="documents.html"><span class="ico">▤</span>My Documents</a>
+<a class="nav-link " href="meetings.html"><span class="ico">▣</span>My Meetings</a>
+<a class="nav-link " href="helpdesk.html"><span class="ico">?</span>Helpdesk</a>
+<a class="nav-link " href="notifications.html"><span class="ico">♧</span>Notifications</a>
+</nav><div class="side-foot">● All systems operational<br><span>OmniOne Prototype · v1.0</span></div></aside>
+<main class="main"><header class="topbar"><div class="topbar-left"><button class="icon-btn mobile-menu" id="menuToggle">☰</button><div class="crumb">Workspace / <b>My Dashboard</b></div></div><div class="top-actions"><input type="search" class="search" id="globalSearch" placeholder="Search this workspace..."><a class="btn secondary" href="../admin/dashboard.html">↩ Admin Workspace</a><button class="icon-btn" id="notificationButton">♧ 3</button><div class="avatar">AR</div></div></header>
+<section class="content">
+<div class="page-head"><div><h1>Good morning, Ananya 👋</h1><p>Your personal work, attendance and requests at a glance</p></div><span class="date-chip">Friday · 11 December 2026</span></div>
+<div class="employee-kpis">
+<div class="emp-card"><h3>Attendance this month</h3><strong>18 / 20 days</strong><small>2 leave days · 1 late</small></div>
+<div class="emp-card"><h3>Leave balance</h3><strong>12 days</strong><small>Available leave balance</small></div>
+<div class="emp-card"><h3>My open tasks</h3><strong>3</strong><small>1 due this week</small></div>
+<div class="emp-card"><h3>Pending requests</h3><strong>2</strong><small>Leave and expense</small></div>
+</div>
+<div class="employee-profile-strip"><strong>Ananya Rao · EMP-001</strong><span>Product Designer · Engineering</span><small>Manager: Arjun Reddy · Vijayawada – Head Office</small></div>
+<div class="grid two-col employee-dashboard-grid">
+<section class="panel"><div class="panel-head"><h2>My Tasks</h2><a class="btn secondary" href="tasks.html">View all</a></div>
+<div class="emp-row"><div><b>Website redesign</b><small>Due 18 Dec · High</small></div><span class="pill amber">In Progress</span></div>
+<div class="emp-row"><div><b>Design system review</b><small>Due 20 Dec · Medium</small></div><span class="pill gray">To Do</span></div>
+<div class="emp-row"><div><b>Mobile app wireframes</b><small>Due 22 Dec · High</small></div><span class="pill amber">Review</span></div></section>
+<section class="panel"><h2>Quick Actions</h2><div class="quick-actions employee-quick-actions">
+<a href="attendance.html#leave-request">＋ Apply for Leave</a><a href="expenses.html">＋ Submit Expense</a><a href="attendance.html#attendance-correction">＋ Attendance Correction</a><a href="helpdesk.html">＋ Raise Support Ticket</a><a href="assets.html">＋ Request Asset</a><a href="attendance.html#today-attendance">◷ Check In / Check Out</a>
+</div></section></div>
+<div class="grid two-col employee-dashboard-grid">
+<section class="panel"><div class="panel-head"><h2>Upcoming Schedule</h2><span>My calendar</span></div>
+<div class="emp-row"><div><b>Design Review Meeting</b><small>Product Team · Meeting Room A</small></div><span>Today · 3:00 PM</span></div>
+<div class="emp-row"><div><b>Workplace Safety Training</b><small>Learning & Development</small></div><span>15 Dec</span></div>
+<div class="emp-row"><div><b>Performance Check-in</b><small>With Arjun Reddy</small></div><span>18 Dec</span></div></section>
+<section class="panel"><div class="panel-head"><h2>Recent Updates</h2><a href="notifications.html">View all</a></div>
+<div class="emp-row"><span>Expense EXP-031</span><span class="pill amber">Pending</span></div>
+<div class="emp-row"><span>Leave LEV-024</span><span class="pill green">Approved</span></div>
+<div class="emp-row"><span>Task TSK-101</span><span class="pill amber">In Progress</span></div>
+<div class="emp-row"><span>Attendance correction · ATT-008</span><span class="pill gray">Draft</span></div></section></div>
+</section></main></div>
+<script src="../js/employee-page.js"></script><script src="../js/employee-dashboard.js"></script>
+</body></html>

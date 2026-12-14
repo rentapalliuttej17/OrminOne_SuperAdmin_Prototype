@@ -9,9 +9,9 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="OmniOne My Dashboard workspace">
+          content="OmniOne My Training workspace">
 
-    <title>OmniOne | My Dashboard</title>
+    <title>OmniOne | My Training</title>
 
     <link rel="stylesheet"
           href="../css/style.css">
@@ -20,6 +20,7 @@
           href="../css/page-layout.css">
 
     <link rel="stylesheet" href="../css/detail-view.css">
+    <link rel="stylesheet" href="../css/employee-workspace.css">
 
 </head>
 
@@ -58,7 +59,7 @@
 
         <div class="org">
 
-            <small>EMPLOYEE</small>
+            <small>MY WORKSPACE</small>
 
             <strong>Ananya Rao · EMP-001</strong>
 
@@ -67,26 +68,23 @@
 
         <nav class="nav"
              id="nav">
+<div class="nav-label">EMPLOYEE SELF-SERVICE</div>
+<a class="nav-link " href="dashboard.html"><span class="ico">⌂</span>My Dashboard</a>
+<a class="nav-link " href="attendance.html"><span class="ico">◷</span>Attendance & Leave</a>
+<a class="nav-link " href="tasks.html"><span class="ico">✓</span>My Tasks</a>
+<a class="nav-link " href="assets.html"><span class="ico">▣</span>My Assets</a>
+<a class="nav-link " href="inventory.html"><span class="ico">▧</span>Inventory Requests</a>
+<a class="nav-link " href="performance.html"><span class="ico">↗</span>My Performance</a>
+<a class="nav-link " href="payroll.html"><span class="ico">₹</span>My Payroll</a>
+<a class="nav-link " href="expenses.html"><span class="ico">◇</span>My Expenses</a>
+<a class="nav-link active" href="training.html"><span class="ico">▤</span>My Training</a>
+<a class="nav-link " href="projects.html"><span class="ico">▦</span>My Projects</a>
+<a class="nav-link " href="documents.html"><span class="ico">▤</span>My Documents</a>
+<a class="nav-link " href="meetings.html"><span class="ico">▣</span>My Meetings</a>
+<a class="nav-link " href="helpdesk.html"><span class="ico">?</span>Helpdesk</a>
+<a class="nav-link " href="notifications.html"><span class="ico">♧</span>Notifications</a>
 
-
-                <a class="nav-link active" href="dashboard.html">My Dashboard</a>
-                <a class="nav-link " href="attendance.html">My Attendance</a>
-                <a class="nav-link " href="leave.html">My Leave</a>
-                <a class="nav-link " href="tasks.html">My Tasks</a>
-                <a class="nav-link " href="expenses.html">My Expenses</a>
-                <a class="nav-link " href="payroll.html">My Payroll</a>
-                <a class="nav-link " href="assets.html">My Assets</a>
-                <a class="nav-link " href="inventory.html">Inventory Requests</a>
-                <a class="nav-link " href="performance.html">My Performance</a>
-                <a class="nav-link " href="training.html">My Training</a>
-                <a class="nav-link " href="documents.html">My Documents</a>
-                <a class="nav-link " href="projects.html">My Projects</a>
-                <a class="nav-link " href="meetings.html">My Meetings</a>
-                <a class="nav-link " href="helpdesk.html">My Helpdesk Tickets</a>
-                <a class="nav-link " href="notifications.html">My Notifications</a>
-
-
-        </nav>
+</nav>
 
 
         <div class="side-foot">
@@ -123,7 +121,7 @@
 
                     Workspace /
 
-                    <b>My Dashboard</b>
+                    <b>My Training</b>
 
                 </div>
 
@@ -168,9 +166,9 @@
 
                 <div>
 
-                    <h1>My Dashboard</h1>
+                    <h1>My Training</h1>
 
-                    <p>Personal work, attendance and requests at a glance</p>
+                    <p>View assigned training programs and learning progress</p>
 
                 </div>
 
@@ -189,12 +187,12 @@
 
             <article class="stat">
                 <div class="label">Total Records</div>
-                <div class="value">4</div>
+                <div class="value">1</div>
                 <div class="hint">Records in this module</div>
             </article>
             <article class="stat">
                 <div class="label">Pending Items</div>
-                <div class="value">1</div>
+                <div class="value">0</div>
                 <div class="hint">Requires attention</div>
             </article>
             <article class="stat">
@@ -214,17 +212,51 @@
 
 
 
+
+
+
                 <section class="panel">
-                    <div class="panel-head"><h2>My Work Summary</h2><span>November 2026</span></div>
-                    <p>Welcome, Ananya Rao · EMP-001 · Product Designer · Engineering</p>
-                    <div class="quick-actions">
-                        <a href="attendance.html">View Attendance</a><a href="leave.html">Apply Leave</a>
-                        <a href="tasks.html">Open My Tasks</a><a href="expenses.html">Submit Expense</a>
+                    <div class="panel-head">
+                        <div>
+                            <h2>My Training Records</h2>
+                            <p>Search, inspect and manage my training records.</p>
+                        </div>
+                        <button type="button" class="btn" data-add>New My Training</button>
+                    </div>
+                    <div class="toolbar">
+                        <input type="search" id="tableSearch" placeholder="Search my training..." aria-label="Search records">
+                        <select id="statusFilter" aria-label="Filter by status">
+                            <option value="">All statuses</option>
+                            <option>Active</option><option>Pending</option><option>Approved</option>
+                            <option>Completed</option><option>In Progress</option><option>Rejected</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                            <th>Program</th>
+                            <th>Schedule</th>
+                            <th>Progress</th>
+                            <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                        <tr>
+                                <td>Workplace Safety</td>
+                                <td>15 Nov 2026</td>
+                                <td>0%</td>
+                                <td>Scheduled</td>
+                            <td class="actions">
+                                <button type="button" class="detail-link" data-view>View</button>
+                                <button type="button" class="detail-link" data-edit>Edit</button>
+                            </td>
+                        </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </section>
-
-
-
 
 
         </section>
@@ -285,7 +317,7 @@
 ========================= -->
 
 <script src="../js/employee-page.js"></script>
-    <script src="../js/employee-dashboard.js"></script>
+    <script src="../js/employee-training.js"></script>
 
 
     <script src="../js/module-details.js"></script>
