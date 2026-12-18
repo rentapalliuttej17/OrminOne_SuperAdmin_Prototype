@@ -1,0 +1,25 @@
+
+:root{--navy:#172554;--blue:#2563eb;--bg:#f4f7fb;--text:#1f2937;--muted:#64748b;--line:#e2e8f0;--white:#fff;--green:#15803d;--orange:#c2410c}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#111c3b;color:#e5e7eb;padding:20px 14px;flex-shrink:0}
+.brand{font-size:21px;font-weight:700;padding:5px 10px 2px}.brand small{display:block;font-size:11px;font-weight:400;color:#a5b4fc;letter-spacing:1px}
+.nav-title{font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin:22px 10px 8px}
+.nav a{display:block;padding:9px 11px;border-radius:7px;color:#dbeafe;margin:2px 0;font-size:13px}.nav a:hover,.nav a.active{background:#263968;color:#fff}
+.main{flex:1;min-width:0}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.topbar .right{display:flex;align-items:center;gap:14px;color:var(--muted)}.content{padding:26px 30px;max-width:1500px;margin:auto}
+h1{font-size:24px;margin:0 0 5px;color:#172554}h2{font-size:17px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:18px 0 24px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px;box-shadow:0 2px 7px rgba(15,23,42,.03)}
+.metric{font-size:25px;font-weight:700;color:#172554}.metric-label{color:var(--muted);font-size:12px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.btn{border:0;border-radius:7px;background:var(--blue);color:white;padding:9px 14px;cursor:pointer;font-weight:600;font-size:13px;display:inline-block}.btn.secondary{background:#eaf0ff;color:#1d4ed8}.btn.dark{background:#172554}.btn.ghost{background:#f1f5f9;color:#334155}.btn.danger{background:#fee2e2;color:#991b1b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}th{background:#f8fafc;color:#475569;font-weight:700}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:12px}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#e0e7ff;color:#3730a3;font-size:11px}.badge.green{background:#dcfce7;color:#166534}.badge.orange{background:#ffedd5;color:#9a3412}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;font:inherit}.field textarea{min-height:76px}.field.full{grid-column:1/-1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.step{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}.step b{display:block;color:#1e3a8a;margin-bottom:4px}.muted{color:var(--muted)}.notice{padding:12px 14px;background:#eff6ff;border-left:3px solid #3b82f6;border-radius:5px;margin:12px 0;color:#1e40af}
+.quicklinks{display:flex;gap:9px;flex-wrap:wrap}.module-card{display:block;background:#fff;border:1px solid var(--line);padding:14px;border-radius:9px}.module-card:hover{border-color:#93c5fd;box-shadow:0 3px 10px #dbeafe}.module-card strong{display:block;color:#1e3a8a;margin-bottom:5px}.module-card span{font-size:12px;color:var(--muted)}
+.footer{padding:22px 0;color:#94a3b8;font-size:11px}
+@media(max-width:850px){.sidebar{width:205px}.content{padding:20px}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:620px){.app{display:block}.sidebar{width:100%;padding:12px}.nav{display:flex;overflow:auto;gap:5px}.nav-title{display:none}.nav a{white-space:nowrap}.topbar{padding:0 15px}.content{padding:16px}.form-grid{grid-template-columns:1fr}}
