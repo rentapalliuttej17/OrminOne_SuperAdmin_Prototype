@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | OrminOne</title>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Employee Portal</p>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-item active">
+            <a href="employee.html">My Dashboard</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="modules/attendance-management.html">
+                My Attendance
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a href="modules/leave-management.html">
+                My Leave
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a href="modules/task-management.html">
+                My Tasks
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a href="modules/expense-management.html">
+                My Expenses
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a href="modules/document-management.html">
+                My Documents
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a href="modules/notification-system.html">
+                Notifications
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button class="search-btn">Search</button>
+        </div>
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+                <span class="profile-logo">R</span>
+                Ravi Kumar
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="#">My Profile</a>
+                <a href="modules/document-management.html">My Documents</a>
+                <a href="index.html">Logout</a>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="page-header">
+
+        <div>
+            <h2>Welcome Back, Ravi Kumar</h2>
+            <p>Employee Self-Service Dashboard</p>
+        </div>
+
+    </div>
+
+
+    <!-- EMPLOYEE PROFILE -->
+
+    <div class="panel employee-profile">
+
+        <div>
+            <h3>Employee Information</h3>
+
+            <p><strong>Employee ID:</strong> EMP-001</p>
+
+            <p><strong>Department:</strong> IT</p>
+
+            <p><strong>Designation:</strong> Software Engineer</p>
+
+            <p><strong>Branch:</strong> Vijayawada</p>
+
+            <p><strong>Reporting Manager:</strong> Ramesh Kumar</p>
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <div class="card-title">Present Days</div>
+            <div class="card-value">22</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Leave Balance</div>
+            <div class="card-value">12</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Assigned Tasks</div>
+            <div class="card-value">08</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Pending Tasks</div>
+            <div class="card-value">03</div>
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="panel">
+
+        <h3>My Quick Actions</h3>
+
+        <div class="quick-actions">
+
+            <a href="modules/attendance-management.html" class="action-card">
+                My Attendance
+            </a>
+
+            <a href="modules/leave-management.html" class="action-card">
+                Apply Leave
+            </a>
+
+            <a href="modules/task-management.html" class="action-card">
+                View Tasks
+            </a>
+
+            <a href="modules/expense-management.html" class="action-card">
+                Submit Expense
+            </a>
+
+            <a href="modules/document-management.html" class="action-card">
+                View Documents
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- TASK TABLE -->
+
+    <div class="panel">
+
+        <h3>My Recent Tasks</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Task ID</th>
+                        <th>Task Name</th>
+                        <th>Assigned By</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>TSK-001</td>
+                        <td>Develop Employee Login API</td>
+                        <td>Ramesh</td>
+                        <td>20-Dec-2026</td>
+                        <td><span class="status pending">In Progress</span></td>
+                        <td><a href="modules/task-management.html">View</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>TSK-002</td>
+                        <td>Update HRMS Dashboard</td>
+                        <td>Team Lead</td>
+                        <td>22-Dec-2026</td>
+                        <td><span class="status active">Assigned</span></td>
+                        <td><a href="modules/task-management.html">View</a></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

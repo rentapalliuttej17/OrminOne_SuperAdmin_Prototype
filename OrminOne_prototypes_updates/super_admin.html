@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Super Admin Dashboard | OrminOne</title>
+
+    <!-- CSS LINK -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+
+        <h2>OrminOne</h2>
+
+        <p>Super Admin Panel</p>
+
+    </div>
+
+
+    <div class="menu">
+
+        <div class="menu-item active">
+            <a href="super-admin.html">Dashboard</a>
+        </div>
+
+
+        <div class="menu-item"
+             onclick="toggleMenu('tenantMenu', this)">
+
+            <span>Tenant Management</span>
+
+            <span class="menu-arrow">▼</span>
+
+        </div>
+
+        <div id="tenantMenu" class="submenu">
+
+            <a href="modules/tenant-management.html">
+                Tenant List
+            </a>
+
+            <a href="modules/subscriptions.html">
+                Subscriptions
+            </a>
+
+        </div>
+
+
+        <div class="menu-item"
+             onclick="toggleMenu('organizationMenu', this)">
+
+            <span>Organization Management</span>
+
+            <span class="menu-arrow">▼</span>
+
+        </div>
+
+        <div id="organizationMenu" class="submenu">
+
+            <a href="admin.html">Organization Setup</a>
+
+            <a href="modules/branch-management.html">
+                Branch Management
+            </a>
+
+            <a href="modules/department-management.html">
+                Department Management
+            </a>
+
+            <a href="modules/user-role-management.html">
+                Users & Roles
+            </a>
+
+        </div>
+
+
+        <div class="menu-item"
+             onclick="toggleMenu('moduleMenu', this)">
+
+            <span>Business Modules</span>
+
+            <span class="menu-arrow">▼</span>
+
+        </div>
+
+        <div id="moduleMenu" class="submenu">
+
+            <a href="modules/attendance-management.html">
+                Attendance
+            </a>
+
+            <a href="modules/leave-management.html">
+                Leave
+            </a>
+
+            <a href="modules/payroll-management.html">
+                Payroll
+            </a>
+
+            <a href="modules/recruitment-management.html">
+                Recruitment
+            </a>
+
+            <a href="modules/inventory-management.html">
+                Inventory
+            </a>
+
+            <a href="modules/asset-management.html">
+                Assets
+            </a>
+
+            <a href="modules/task-management.html">
+                Task Management
+            </a>
+
+            <a href="modules/approval-management.html">
+                Approvals
+            </a>
+
+            <a href="modules/reports-and-analytics.html">
+                Reports & Analytics
+            </a>
+
+        </div>
+
+
+        <div class="menu-item">
+            <a href="modules/configurations.html">
+                Configurations
+            </a>
+        </div>
+
+
+        <div class="menu-item">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="main">
+
+    <!-- TOP HEADER -->
+
+    <header class="topbar">
+
+        <div class="search-box">
+
+            <input type="text"
+                   placeholder="Search tenant / organization">
+
+            <button class="search-btn">
+                Search
+            </button>
+
+        </div>
+
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+
+                <span class="profile-logo">S</span>
+
+                Super Admin
+
+            </button>
+
+
+            <div class="dropdown" id="dropdown">
+
+                <a href="#">My Profile</a>
+
+                <a href="#">Platform Settings</a>
+
+                <a href="index.html">Logout</a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>Welcome Back, Super Admin</h2>
+
+            <p>
+                Platform Overview and Organization Monitoring
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+
+            <div class="card-title">
+                Total Tenants
+            </div>
+
+            <div class="card-value">
+                24
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Active Tenants
+            </div>
+
+            <div class="card-value">
+                21
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Total Organizations
+            </div>
+
+            <div class="card-value">
+                35
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Pending Approvals
+            </div>
+
+            <div class="card-value">
+                03
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TENANT REGISTRATION -->
+
+    <div class="content-grid">
+
+        <div class="panel">
+
+            <h3>Register New Tenant</h3>
+
+            <form id="tenantForm">
+
+                <div class="form-group">
+
+                    <label>Tenant Name</label>
+
+                    <input type="text"
+                           name="tenantName"
+                           required
+                           placeholder="Enter tenant name">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Business Email</label>
+
+                    <input type="email"
+                           name="email"
+                           required
+                           placeholder="Enter email">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Contact Number</label>
+
+                    <input type="text"
+                           name="phone"
+                           required
+                           placeholder="Enter mobile number">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Industry</label>
+
+                    <select name="industry">
+
+                        <option>Information Technology</option>
+                        <option>Manufacturing</option>
+                        <option>Education</option>
+                        <option>Healthcare</option>
+                        <option>Retail</option>
+                        <option>Services</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Subscription Plan</label>
+
+                    <select name="plan">
+
+                        <option>Enterprise</option>
+                        <option>Professional</option>
+                        <option>Starter</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="btn">
+                    Create Tenant
+                </button>
+
+            </form>
+
+            <p id="formMessage"></p>
+
+        </div>
+
+
+        <!-- PLATFORM WORKFLOW -->
+
+        <div class="panel">
+
+            <h3>Platform Setup Workflow</h3>
+
+            <div class="workflow-step">
+                <span>01</span>
+                Platform Configuration
+            </div>
+
+            <div class="workflow-step">
+                <span>02</span>
+                Tenant Registration
+            </div>
+
+            <div class="workflow-step">
+                <span>03</span>
+                Tenant Verification
+            </div>
+
+            <div class="workflow-step">
+                <span>04</span>
+                Subscription Confirmation
+            </div>
+
+            <div class="workflow-step">
+                <span>05</span>
+                Organization Admin Creation
+            </div>
+
+            <div class="workflow-step">
+                <span>06</span>
+                Tenant Activation
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TENANT TABLE -->
+
+    <div class="panel">
+
+        <h3>Tenant Registry</h3>
+
+        <div class="table-container">
+
+            <table id="tenantTable">
+
+                <thead>
+
+                    <tr>
+                        <th>Tenant ID</th>
+                        <th>Tenant Name</th>
+                        <th>Industry</th>
+                        <th>Plan</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>TEN-001</td>
+                        <td>ABC Technologies</td>
+                        <td>IT</td>
+                        <td>Enterprise</td>
+                        <td><span class="status active">Active</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>TEN-002</td>
+                        <td>Bright School</td>
+                        <td>Education</td>
+                        <td>Professional</td>
+                        <td><span class="status pending">Pending</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- JAVASCRIPT LINK -->
+
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

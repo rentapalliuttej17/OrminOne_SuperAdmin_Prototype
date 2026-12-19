@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Branch Management | OrminOne</title>
+
+    <!-- CSS LINK -->
+    <link rel="stylesheet" href="../assets/css/styles.css">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Organization Admin</p>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-item">
+            <a href="../admin.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item active">
+            <a href="branch-management.html">Branch Management</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="department-management.html">Department Management</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="user-role-management.html">Users & Roles</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="configurations.html">Configurations</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="../index.html">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <header class="topbar">
+
+        <h3>Branch Management</h3>
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+                Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="../admin.html">Dashboard</a>
+                <a href="../index.html">Logout</a>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="page-header">
+
+        <h2>Branch Management</h2>
+
+        <p>
+            Create, configure and manage organization branches.
+        </p>
+
+    </div>
+
+
+    <!-- BRANCH FORM -->
+
+    <div class="panel">
+
+        <h3>Create New Branch</h3>
+
+        <form id="branchForm">
+
+            <div class="form-group">
+
+                <label>Branch Name</label>
+
+                <input type="text"
+                       name="branchName"
+                       placeholder="Enter branch name"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Branch Code</label>
+
+                <input type="text"
+                       name="branchCode"
+                       placeholder="Enter branch code"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Branch Address</label>
+
+                <textarea name="address"
+                          rows="3"
+                          placeholder="Enter full address"
+                          required></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Branch Manager</label>
+
+                <input type="text"
+                       name="manager"
+                       placeholder="Enter manager name"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Contact Number</label>
+
+                <input type="text"
+                       name="phone"
+                       placeholder="Enter contact number">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Status</label>
+
+                <select name="status">
+
+                    <option>Active</option>
+
+                    <option>Inactive</option>
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="btn">
+                Save Branch
+            </button>
+
+        </form>
+
+        <p id="branchMessage"></p>
+
+    </div>
+
+
+    <!-- BRANCH TABLE -->
+
+    <div class="panel">
+
+        <h3>Branch List</h3>
+
+        <div class="table-container">
+
+            <table id="branchTable">
+
+                <thead>
+
+                    <tr>
+                        <th>Branch ID</th>
+                        <th>Branch Name</th>
+                        <th>Branch Code</th>
+                        <th>Branch Manager</th>
+                        <th>Contact</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>BR-001</td>
+                        <td>Vijayawada</td>
+                        <td>VJA</td>
+                        <td>Ramesh Kumar</td>
+                        <td>9876543210</td>
+                        <td><span class="status active">Active</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>BR-002</td>
+                        <td>Hyderabad</td>
+                        <td>HYD</td>
+                        <td>Suresh Kumar</td>
+                        <td>9876543211</td>
+                        <td><span class="status active">Active</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- BRANCH WORKFLOW -->
+
+    <div class="panel">
+
+        <h3>Branch Creation Workflow</h3>
+
+        <div class="workflow-step">
+            <span>01</span>
+            Open Branch Management
+        </div>
+
+        <div class="workflow-step">
+            <span>02</span>
+            Enter Branch Information
+        </div>
+
+        <div class="workflow-step">
+            <span>03</span>
+            Assign Branch Manager
+        </div>
+
+        <div class="workflow-step">
+            <span>04</span>
+            Configure Departments and Shifts
+        </div>
+
+        <div class="workflow-step">
+            <span>05</span>
+            Save and Activate Branch
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT LINK -->
+
+<script src="../assets/js/app.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const branchForm = document.getElementById("branchForm");
+
+    branchForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const formData = new FormData(branchForm);
+
+        const branch = {
+
+            id: "BR-" + Date.now(),
+
+            name: formData.get("branchName"),
+
+            code: formData.get("branchCode"),
+
+            manager: formData.get("manager"),
+
+            phone: formData.get("phone"),
+
+            address: formData.get("address"),
+
+            status: formData.get("status")
+
+        };
+
+
+        let branches = JSON.parse(
+            localStorage.getItem("orminoneBranches") || "[]"
+        );
+
+
+        branches.push(branch);
+
+
+        localStorage.setItem(
+            "orminoneBranches",
+            JSON.stringify(branches)
+        );
+
+
+        const message = document.getElementById("branchMessage");
+
+        message.textContent = "Branch saved successfully.";
+
+        message.style.color = "green";
+
+
+        branchForm.reset();
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
