@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tenant Management | OrminOne</title>
+
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Super Admin Panel</p>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-item">
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item active"
+             onclick="toggleMenu('tenantMenu', this)">
+            <span>Tenant Management</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="tenantMenu" class="submenu">
+            <a href="tenants.html">All Tenants</a>
+            <a href="../../super_admin/tenant_management/tenant_registration.html">Register Tenant</a>
+            <a href="#">Subscriptions</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('organizationMenu', this)">
+            <span>Organization Management</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="organizationMenu" class="submenu">
+            <a href="#">All Organizations</a>
+            <a href="#">Organization Details</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('platformMenu', this)">
+            <span>Platform Administration</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="platformMenu" class="submenu">
+            <a href="#">Module Activation</a>
+            <a href="#">Users & Roles</a>
+            <a href="#">Platform Reports</a>
+            <a href="#">Audit Logs</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="../index.html">Logout</a>
+        </div>
+
+    </div>
+
+   
+
+</div>
+
+
+<div class="main">
+
+    <header class="topbar">
+
+        <h3>Tenant Management</h3>
+
+        <div class="profile-menu">
+            <button class="profile-btn" id="profileBtn">
+                Super Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="../dashboard.html">Dashboard</a>
+                <a href="../index.html">Logout</a>
+            </div>
+        </div>
+
+    </header>
+
+
+    <div class="page-header">
+        <h2>Tenant Management</h2>
+        <p>Register, verify, activate and manage customer tenants.</p>
+    </div>
+
+
+    <!-- WORKFLOW NAVIGATION -->
+
+    <div class="panel">
+
+        <h3>Tenant Creation Stages</h3>
+
+        <div class="step-navigation">
+
+            <div class="step-box ">
+                <span>01</span>
+                <p>Registration</p>
+            </div>
+
+            <div class="step-box">
+                <span>02</span>
+                <p>Verification</p>
+            </div>
+
+            <div class="step-box">
+                <span>03</span>
+                <p>Subscription</p>
+            </div>
+
+            <div class="step-box">
+                <span>04</span>
+                <p>Admin Account</p>
+            </div>
+
+            <div class="step-box">
+                <span>05</span>
+                <p>Activation</p>
+            </div>
+
+        </div>
+
+    </div>
+   
+    <!--All TENANTS -->
+
+    <div class="panel">
+        <h3>All Tenants</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Tenant ID</th>
+                        <th>Tenant Name</th>
+                        <th>Industry</th>
+                        <th>Plan</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>TEN-001</td>
+                        <td>ABC Technologies</td>
+                        <td>IT</td>
+                        <td>Enterprise</td>
+                        <td><span class="status active">Active</span></td>
+                        <td><a href="tenants.html">View</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>TEN-002</td>
+                        <td>Bright Education Group</td>
+                        <td>Education</td>
+                        <td>Professional</td>
+                        <td><span class="status pending">Verification</span></td>
+                        <td><a href="tenants.html">Review</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>TEN-003</td>
+                        <td>Global Manufacturing</td>
+                        <td>Manufacturing</td>
+                        <td>Enterprise</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td><a href="tenants.html">View</a></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../../assets/js/app.js"></script>
+
+</body>
+</html>

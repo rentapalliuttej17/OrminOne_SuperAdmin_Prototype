@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Management | OrminOne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-logo">O</div><div><h2>OrminOne</h2><small>HRMS · ERP · Ops</small></div></div>
+        <div class="tenant-info"><strong>ABC Enterprise Pvt Ltd</strong><small>Tenant Admin</small></div>
+        <nav class="nav-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="organizations.html">Organization Management</a>
+            <a class="active" href="branches.html">Branch Management</a>
+            <a href="departments.html">Department Management</a>
+            <a href="users-roles.html">Users & Roles</a>
+            <a href="modules.html">Module Management</a>
+            <a href="subscription.html">Subscription</a>
+        </nav>
+        <a class="logout-link" href="../index.html">Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div><h2>Branch Management</h2><p>Create and manage organization branches.</p></div>
+            <div class="profile"><span>Tenant Admin</span><div class="avatar">TA</div></div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card"><span>Total Branches</span><h2 id="branchCount">5</h2></div>
+            <div class="stat-card"><span>Active Branches</span><h2>5</h2></div>
+            <div class="stat-card"><span>Organizations</span><h2>2</h2></div>
+            <div class="stat-card"><span>Pending Setup</span><h2>1</h2></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading"><h3>Create New Branch</h3></div>
+            <form id="branchForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Select Organization *</label>
+                        <select id="branchOrg" required>
+                            <option value="">Select Organization</option>
+                            <option>ABC Technologies</option>
+                            <option>ABC Retail</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Branch Name *</label>
+                        <input id="branchName" required placeholder="Example: Vijayawada Branch">
+                    </div>
+                    <div class="form-group">
+                        <label>Branch Code *</label>
+                        <input id="branchCode" required placeholder="Example: ABC-BR-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Branch Type</label>
+                        <select id="branchType">
+                            <option>Head Office</option>
+                            <option>Regional Office</option>
+                            <option>Branch Office</option>
+                            <option>Warehouse</option>
+                            <option>Store</option>
+                            <option>Factory</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Branch Email</label>
+                        <input id="branchEmail" type="email" placeholder="branch@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input id="branchPhone" placeholder="Enter contact number">
+                    </div>
+                    <div class="form-group">
+                        <label>Branch Manager</label>
+                        <input id="branchManager" placeholder="Manager name">
+                    </div>
+                    <div class="form-group">
+                        <label>Working Days</label>
+                        <select id="branchDays">
+                            <option>Monday - Saturday</option>
+                            <option>Monday - Friday</option>
+                            <option>All 7 Days</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input id="branchState" placeholder="Enter state">
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input id="branchCity" placeholder="Enter city">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Branch Address</label>
+                        <textarea id="branchAddress" rows="3" placeholder="Enter branch address"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">Save Branch</button>
+                    <button class="btn btn-light" type="reset">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Branch List</h3>
+                <input class="search-input" id="branchSearch" placeholder="Search branch...">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Branch ID</th><th>Organization</th><th>Branch Name</th>
+                            <th>Code</th><th>Manager</th><th>Status</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="branchTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

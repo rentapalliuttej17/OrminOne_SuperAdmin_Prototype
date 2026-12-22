@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tenant Management | OrminOne</title>
+
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Super Admin Panel</p>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-item">
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item active"
+             onclick="toggleMenu('tenantMenu', this)">
+            <span>Tenant Management</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="tenantMenu" class="submenu">
+            <a href="tenants.html">All Tenants</a>
+            <a href="../../super_admin/tenant_management/tenant_registration.html">Register Tenant</a>
+            <a href="#">Subscriptions</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('organizationMenu', this)">
+            <span>Organization Management</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="organizationMenu" class="submenu">
+            <a href="#">All Organizations</a>
+            <a href="#">Organization Details</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('platformMenu', this)">
+            <span>Platform Administration</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="platformMenu" class="submenu">
+            <a href="#">Module Activation</a>
+            <a href="#">Users & Roles</a>
+            <a href="#">Platform Reports</a>
+            <a href="#">Audit Logs</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="../index.html">Logout</a>
+        </div>
+
+    </div>
+
+   
+
+</div>
+
+
+<div class="main">
+
+    <header class="topbar">
+
+        <h3>Tenant Management</h3>
+
+        <div class="profile-menu">
+            <button class="profile-btn" id="profileBtn">
+                Super Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="../index.html">Logout</a>
+            </div>
+        </div>
+
+    </header>
+
+
+    <div class="page-header">
+        <h2>Tenant Management</h2>
+        <p>Register, verify, activate and manage customer tenants.</p>
+    </div>
+
+
+    <!-- WORKFLOW NAVIGATION -->
+
+    <div class="panel">
+
+        <h3>Tenant Creation Stages</h3>
+
+        <div class="step-navigation">
+
+            <div class="step-box active">
+                <span>01</span>
+                <p>Registration</p>
+            </div>
+
+            <div class="step-box">
+                <span>02</span>
+                <p>Verification</p>
+            </div>
+
+            <div class="step-box">
+                <span>03</span>
+                <p>Subscription</p>
+            </div>
+
+            <div class="step-box">
+                <span>04</span>
+                <p>Admin Account</p>
+            </div>
+
+            <div class="step-box">
+                <span>05</span>
+                <p>Activation</p>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- STEP 01 -->
+
+    <div class="panel" id="registration">
+
+        <h3>Step 01 – Tenant Registration</h3>
+
+        <p class="section-description">
+            Enter the customer account details to register a new tenant.
+        </p>
+
+        <form id="tenantForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Tenant Name</label>
+                    <input type="text"
+                           name="tenantName"
+                           placeholder="Enter tenant name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Business Email</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter business email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="text"
+                           name="phone"
+                           placeholder="Enter contact number"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Industry</label>
+                    <select name="industry" required>
+                        <option value="">Select Industry</option>
+                        <option>Information Technology</option>
+                        <option>Manufacturing</option>
+                        <option>Education</option>
+                        <option>Healthcare</option>
+                        <option>Retail</option>
+                        <option>Services</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Country</label>
+                    <input type="text"
+                           name="country"
+                           value="India">
+                </div>
+
+                <div class="form-group">
+                    <label>Requested Plan</label>
+                    <select name="plan">
+                        <option>Starter</option>
+                        <option>Professional</option>
+                        <option>Enterprise</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">
+                Save Registration
+            </button>
+
+            <p id="formMessage"></p>
+
+        </form>
+
+    </div>
+
+
+    <!-- STEP 02 -->
+
+    <div class="panel">
+
+        <h3>Step 02 – Tenant Verification</h3>
+
+        <p class="section-description">
+            Verify customer information before activating the account.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Tenant ID</th>
+                        <th>Tenant Name</th>
+                        <th>Email</th>
+                        <th>Industry</th>
+                        <th>Verification</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>TEN-002</td>
+                        <td>Bright Education Group</td>
+                        <td>admin@brightedu.com</td>
+                        <td>Education</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td>
+                            <button class="btn btn-small"
+                                    type="button">
+                                Review
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- STEP 03 -->
+
+    <div class="panel">
+
+        <h3>Step 03 – Subscription Plan</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Plan</th>
+                        <th>Organizations</th>
+                        <th>Employees</th>
+                        <th>Modules</th>
+                        <th>Billing</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Starter</td>
+                        <td>1</td>
+                        <td>50</td>
+                        <td>Basic</td>
+                        <td>Monthly / Annual</td>
+                    </tr>
+
+                    <tr>
+                        <td>Professional</td>
+                        <td>5</td>
+                        <td>500</td>
+                        <td>Standard</td>
+                        <td>Monthly / Annual</td>
+                    </tr>
+
+                    <tr>
+                        <td>Enterprise</td>
+                        <td>Unlimited</td>
+                        <td>Custom</td>
+                        <td>All Modules</td>
+                        <td>Annual / Custom</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- STEP 04 -->
+
+    <div class="panel">
+
+        <h3>Step 04 – Tenant Admin Account</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Admin Name</label>
+                <input type="text"
+                       placeholder="Enter admin name">
+            </div>
+
+            <div class="form-group">
+                <label>Admin Email</label>
+                <input type="email"
+                       placeholder="Enter admin email">
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input type="text"
+                       placeholder="Enter contact number">
+            </div>
+
+            <div class="form-group">
+                <label>Role</label>
+                <input type="text"
+                       value="Tenant Admin"
+                       readonly>
+            </div>
+
+        </div>
+
+        <button type="button" class="btn">
+            Create Tenant Admin
+        </button>
+
+    </div>
+
+
+    <!-- STEP 05 -->
+
+    <div class="panel">
+
+        <h3>Step 05 – Tenant Activation</h3>
+
+        <p>
+            After successful registration, verification, subscription
+            confirmation and admin account creation, the tenant can be activated.
+        </p>
+
+        <div class="workflow-step">
+            <span>01</span>
+            Registration Completed
+        </div>
+
+        <div class="workflow-step">
+            <span>02</span>
+            Verification Approved
+        </div>
+
+        <div class="workflow-step">
+            <span>03</span>
+            Subscription Confirmed
+        </div>
+
+        <div class="workflow-step">
+            <span>04</span>
+            Tenant Admin Created
+        </div>
+
+        <button type="button" class="btn">
+            Activate Tenant
+        </button>
+
+    </div>
+    
+
+</div>
+
+<script src="../../assets/js/app.js"></script>
+
+</body>
+</html>

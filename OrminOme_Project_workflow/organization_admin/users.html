@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Organization Admin | OrminOne</title>
+
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Organization Admin</p>
+    </div>
+    <div class="tenant-info">
+        <strong>ABC Enterprise Pvt Ltd</strong>
+        <small>Information Technology</small>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-item">
+            <a href="organization_dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item active"
+             onclick="toggleMenu('setupMenu', this)">
+            <span>Organization Setup</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="setupMenu" class="submenu">
+            <a href="organization_branches.html">Branch Management</a>
+            <a href="organization_department.html">Department Management</a>
+            <a href="users.html">Users</a>
+            <a href="roles&permissions.html">Roles & Permissions</a>
+            <a href="">Configurations</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('hrMenu', this)">
+            <span>HRMS Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="hrMenu" class="submenu">
+            <a href="#">Employee Management</a>
+            <a href="#">Attendance</a>
+            <a href="#">Leave</a>
+            <a href="#">Payroll</a>
+            <a href="#">Recruitment</a>
+            <a href="#">Performance</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('erpMenu', this)">
+            <span>ERP Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="erpMenu" class="submenu">
+            <a href="#">Inventory</a>
+            <a href="#">Assets</a>
+            <a href="#">Procurement</a>
+            <a href="#">Expenses</a>
+            <a href="#">Finance</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('opsMenu', this)">
+            <span>Operations</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="opsMenu" class="submenu">
+            <a href="#">Task Management</a>
+            <a href="#">Live Tracking</a>
+            <a href="#">Documents</a>
+            <a href="#">Approvals</a>
+            <a href="#">Helpdesk</a>
+            <a href="#">Reports</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search employee / branch">
+            <button class="search-btn">Search</button>
+        </div>
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+                <span class="profile-logo">A</span>
+                Organization Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="#">My Profile</a>
+                <a href="modules/configurations.html">Settings</a>
+                <a href="index.html">Logout</a>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Users Management</h2>
+                <p>Manage employees and branch-wise users.</p>
+            </div>
+
+            <div class="topbar-actions">
+                
+
+                <button class="btn btn-primary"
+                        onclick="toggleUserForm()">
+                    + Create New User
+                </button>
+
+            </div>
+        </header>
+
+        <!-- Branch Overview -->
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Branches</span>
+                <h2>05</h2>
+                <small>Organization branches</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Total Employees</span>
+                <h2>250</h2>
+                <small>Across all branches</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Active User Accounts</span>
+                <h2 id="activeUserCount">235</h2>
+                <small>Enabled login accounts</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Inactive Accounts</span>
+                <h2 id="inactiveUserCount">15</h2>
+                <small>Login disabled</small>
+            </div>
+        </section>
+
+        <!-- Branch Wise Employee Overview -->
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Branch-wise Employee Overview</h3>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Branch ID</th>
+                            <th>Branch Name</th>
+                            <th>Location</th>
+                            <th>Departments</th>
+                            <th>Total Employees</th>
+                            <th>Active Users</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="branchOverviewTable">
+                        <tr>
+                            <td>BR-001</td>
+                            <td>Hyderabad Head Office</td>
+                            <td>Madhapur, Hyderabad</td>
+                            <td>06</td>
+                            <td>100</td>
+                            <td>95</td>
+                            <td>
+                                <button class="btn btn-small btn-light"
+                                    onclick="filterBranch('BR-001')">
+                                    View Users
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>BR-002</td>
+                            <td>Vijayawada Branch</td>
+                            <td>Benz Circle, Vijayawada</td>
+                            <td>04</td>
+                            <td>65</td>
+                            <td>60</td>
+                            <td>
+                                <button class="btn btn-small btn-light"
+                                    onclick="filterBranch('BR-002')">
+                                    View Users
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>BR-003</td>
+                            <td>Bengaluru Branch</td>
+                            <td>Whitefield, Bengaluru</td>
+                            <td>05</td>
+                            <td>85</td>
+                            <td>80</td>
+                            <td>
+                                <button class="btn btn-small btn-light"
+                                    onclick="filterBranch('BR-003')">
+                                    View Users
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Create User Form -->
+
+        <section class="panel" id="createUserPanel" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h3 id="userFormTitle">Create New User</h3>
+                    <p class="muted-text">
+                        Create a login account for an existing employee.
+                    </p>
+                </div>
+
+                <button class="btn btn-light"
+                        type="button"
+                        onclick="toggleUserForm()">
+                    Close
+                </button>
+            </div>
+
+            <form id="createUserForm">
+
+                <input type="hidden" id="editingUserId">
+
+                <h4 class="form-section-title">Employee Information</h4>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Employee ID *</label>
+                        <input id="employeeId" required
+                               placeholder="EMP-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Employee Full Name *</label>
+                        <input id="employeeName" required
+                               placeholder="Enter employee name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input id="employeeEmail" type="email"
+                               required placeholder="employee@company.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input id="employeePhone"
+                               placeholder="Enter mobile number">
+                    </div>
+
+                </div>
+
+                <h4 class="form-section-title">Organization Assignment</h4>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Organization *</label>
+                        <select id="employeeOrganization" required>
+                            <option value="ABC Technologies">
+                                ABC Technologies
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Branch *</label>
+                        <select id="employeeBranch" required>
+                            <option value="">Select Branch</option>
+                            <option value="BR-001">
+                                Hyderabad Head Office
+                            </option>
+                            <option value="BR-002">
+                                Vijayawada Branch
+                            </option>
+                            <option value="BR-003">
+                                Bengaluru Branch
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department *</label>
+                        <select id="employeeDepartment" required>
+                            <option value="">Select Department</option>
+                            <option>IT</option>
+                            <option>HR</option>
+                            <option>Finance</option>
+                            <option>Sales</option>
+                            <option>Operations</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Designation</label>
+                        <input id="employeeDesignation"
+                               placeholder="Example: Software Engineer">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reporting Manager</label>
+                        <select id="reportingManager">
+                            <option value="">Select Manager</option>
+                            <option>Ravi Kumar</option>
+                            <option>Suresh Reddy</option>
+                            <option>Anitha</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <h4 class="form-section-title">Login & Role Assignment</h4>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Username *</label>
+                        <input id="loginUsername" required
+                               placeholder="Enter username">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assign Role *</label>
+                        <select id="assignedRole" required>
+                            <option value="">Select Role</option>
+                        </select>
+                        <small>
+                            Roles are maintained in Roles & Permissions.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Status</label>
+                        <select id="accountStatus">
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Login Access</label>
+                        <select id="loginAccess">
+                            <option>Enabled</option>
+                            <option>Disabled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        Save User
+                    </button>
+
+                    <button type="reset" class="btn btn-light">
+                        Clear
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- User List -->
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>All Users</h3>
+                    <p class="muted-text">
+                        Employee login accounts and assigned roles.
+                    </p>
+                </div>
+
+                <select id="branchFilter" class="search-input">
+                    <option value="">All Branches</option>
+                    <option value="BR-001">Hyderabad</option>
+                    <option value="BR-002">Vijayawada</option>
+                    <option value="BR-003">Bengaluru</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Branch</th>
+                            <th>Department</th>
+                            <th>Assigned Role</th>
+                            <th>Login Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- User Details -->
+
+        <section class="panel" id="userDetailsPanel" hidden>
+            <div class="panel-heading">
+                <h3>User Details</h3>
+                <button class="btn btn-light"
+                    onclick="closeUserDetails()">Close</button>
+            </div>
+            <div id="userDetailsContent"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="organization_user_roles.js"></script>
+</body>
+</html>

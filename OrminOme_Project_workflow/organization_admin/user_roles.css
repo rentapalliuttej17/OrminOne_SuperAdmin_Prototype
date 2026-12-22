@@ -1,0 +1,91 @@
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.topbar-actions .search-input {
+    min-width: 220px;
+}
+
+.muted-text {
+    color: #718096;
+    font-size: 12px;
+    margin-top: 5px;
+    line-height: 1.6;
+}
+
+.form-section-title {
+    font-size: 15px;
+    color: #263b60;
+    border-bottom: 1px solid #e5eaf1;
+    padding-bottom: 11px;
+    margin: 24px 0 18px;
+}
+
+.permission-toolbar {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.permission-table {
+    min-width: 850px;
+}
+
+.permission-table th:not(:first-child),
+.permission-table td:not(:first-child) {
+    text-align: center;
+    width: 85px;
+}
+
+.permission-table input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.permission-table .module-heading td {
+    background: #eaf1ff;
+    color: #1d3b70;
+    font-weight: bold;
+    text-align: left !important;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 16px;
+    line-height: 1.6;
+}
+
+.details-grid p {
+    border-bottom: 1px solid #edf0f5;
+    padding-bottom: 10px;
+    font-size: 13px;
+}
+
+#createUserPanel,
+#createRolePanel,
+#userDetailsPanel {
+    scroll-margin-top: 20px;
+}
+
+@media (max-width: 750px) {
+    .topbar-actions {
+        align-items: stretch;
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .topbar-actions .search-input {
+        max-width: none;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}

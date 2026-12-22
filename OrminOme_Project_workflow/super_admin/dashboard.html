@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Super Admin Dashboard | OrminOne</title>
+
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Super Admin Panel</p>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-item">
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item "
+             onclick="toggleMenu('tenantMenu', this)">
+            <span>Tenant Management</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="tenantMenu" class="submenu">
+            <a href="../super_admin/tenant_management/all_tenants.html">All Tenants</a>
+            <a href="../super_admin/tenant_management/tenant_registration.html">Register Tenant</a>
+            <a href="subscriptions.html">Subscriptions</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('organizationMenu', this)">
+            <span>Organization Management</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="organizationMenu" class="submenu">
+            <a href="organizations.html">All Organizations</a>
+            <a href="organizations.html#details">Organization Details</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('platformMenu', this)">
+            <span>Platform Administration</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="platformMenu" class="submenu">
+            <a href="modules.html">Module Activation</a>
+            <a href="users-roles.html">Users & Roles</a>
+            <a href="../reports/platform-reports.html">Platform Reports</a>
+            <a href="../reports/audit-logs.html">Audit Logs</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="../index.html">Logout</a>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            <input type="text"
+                   placeholder="Search tenant / organization">
+
+            <button class="search-btn">Search</button>
+        </div>
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+                <span class="profile-logo">S</span>
+                Super Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="#">My Profile</a>
+                <a href="#">Platform Settings</a>
+                <a href="../index.html">Logout</a>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+        <h2>Super Admin Dashboard</h2>
+        <p>Global SaaS Platform Control and Monitoring</p>
+    </div>
+
+
+    <!-- DASHBOARD INFORMATION -->
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <div class="card-title">Total Tenants</div>
+            <div class="card-value">24</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Active Organizations</div>
+            <div class="card-value">35</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Active Subscriptions</div>
+            <div class="card-value">21</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Pending Verification</div>
+            <div class="card-value">03</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Platform Revenue</div>
+            <div class="card-value">₹4.5L</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Platform Usage</div>
+            <div class="card-value">78%</div>
+        </div>
+
+    </div>
+
+
+    <!-- TENANT CREATION WORKFLOW -->
+
+    <div class="panel">
+
+        <h3>Tenant Creation Workflow</h3>
+
+        <p class="section-description">
+            Complete the following stages to create and activate a new tenant.
+        </p>
+
+        <div class="workflow-list">
+
+            <div class="workflow-item completed">
+                <span class="step-number">01</span>
+                <div>
+                    <h4>Super Admin Login</h4>
+                    <p>Access the global platform administration dashboard.</p>
+                </div>
+                <span class="step-status">Completed</span>
+            </div>
+
+            <div class="workflow-item current">
+                <span class="step-number">02</span>
+                <div>
+                    <h4>Tenant Registration</h4>
+                    <p>Enter customer account and business information.</p>
+                </div>
+                <span class="step-status">In Progress</span>
+            </div>
+
+            <div class="workflow-item">
+                <span class="step-number">03</span>
+                <div>
+                    <h4>Tenant Verification</h4>
+                    <p>Review submitted details and verify the tenant.</p>
+                </div>
+                <span class="step-status">Pending</span>
+            </div>
+
+            <div class="workflow-item">
+                <span class="step-number">04</span>
+                <div>
+                    <h4>Subscription Plan Selection</h4>
+                    <p>Assign subscription plan, duration and module limits.</p>
+                </div>
+                <span class="step-status">Pending</span>
+            </div>
+
+            <div class="workflow-item">
+                <span class="step-number">05</span>
+                <div>
+                    <h4>Tenant Admin Account Creation</h4>
+                    <p>Create the first tenant administrator account.</p>
+                </div>
+                <span class="step-status">Pending</span>
+            </div>
+
+            <div class="workflow-item">
+                <span class="step-number">06</span>
+                <div>
+                    <h4>Tenant Activation</h4>
+                    <p>Activate tenant access and open the tenant workspace.</p>
+                </div>
+                <span class="step-status">Pending</span>
+            </div>
+
+        </div>
+
+        <a href="tenants.html" class="btn">
+            Continue Tenant Management
+        </a>
+
+    </div>
+
+
+    <!-- RECENT TENANTS -->
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <h3>Recent Tenant Registrations</h3>
+            <a href="tenants.html" class="text-link">View All</a>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Tenant ID</th>
+                        <th>Tenant Name</th>
+                        <th>Industry</th>
+                        <th>Plan</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>TEN-001</td>
+                        <td>ABC Technologies</td>
+                        <td>IT</td>
+                        <td>Enterprise</td>
+                        <td><span class="status active">Active</span></td>
+                        <td><a href="tenants.html">View</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>TEN-002</td>
+                        <td>Bright Education Group</td>
+                        <td>Education</td>
+                        <td>Professional</td>
+                        <td><span class="status pending">Verification</span></td>
+                        <td><a href="tenants.html">Review</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>TEN-003</td>
+                        <td>Global Manufacturing</td>
+                        <td>Manufacturing</td>
+                        <td>Enterprise</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td><a href="tenants.html">View</a></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

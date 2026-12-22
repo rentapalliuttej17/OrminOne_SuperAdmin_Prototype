@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Management | OrminOne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-logo">O</div><div><h2>OrminOne</h2><small>HRMS · ERP · Ops</small></div></div>
+        <div class="tenant-info"><strong>ABC Enterprise Pvt Ltd</strong><small>Tenant Admin</small></div>
+        <nav class="nav-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="organizations.html">Organization Management</a>
+            <a href="branches.html">Branch Management</a>
+            <a href="departments.html">Department Management</a>
+            <a href="users-roles.html">Users & Roles</a>
+            <a class="active" href="modules.html">Module Management</a>
+            <a href="subscription.html">Subscription</a>
+        </nav>
+        <a class="logout-link" href="../index.html">Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div><h2>Module Management</h2><p>View your subscribed modules and module usage.</p></div>
+            <div class="profile"><span>Tenant Admin</span><div class="avatar">TA</div></div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card"><span>Subscribed Modules</span><h2>12</h2></div>
+            <div class="stat-card"><span>Available Modules</span><h2>18</h2></div>
+            <div class="stat-card"><span>Active Organizations</span><h2>2</h2></div>
+            <div class="stat-card"><span>Plan</span><h2>Enterprise</h2></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading"><h3>Subscribed Modules</h3></div>
+            <div class="module-grid">
+                <div class="module-card"><h3>Employee Management</h3><p>Employee profiles and records</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Attendance</h3><p>Attendance and shift tracking</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Leave Management</h3><p>Leave requests and approvals</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Payroll</h3><p>Salary processing and payslips</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Recruitment</h3><p>Hiring and candidate tracking</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Inventory</h3><p>Stock and warehouse management</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Asset Management</h3><p>Company assets and allocation</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Task Management</h3><p>Task assignment and review</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Live Tracking</h3><p>Field staff visit tracking</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Document Management</h3><p>Document storage and access</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Reports & Analytics</h3><p>Business reports and insights</p><span class="status active-status">Active</span></div>
+                <div class="module-card"><h3>Approval Management</h3><p>Approval workflows</p><span class="status active-status">Active</span></div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading"><h3>Additional Modules</h3></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Module</th><th>Category</th><th>Availability</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td>Procurement</td><td>ERP</td><td>Not subscribed</td><td><button class="btn btn-small btn-light" onclick="requestModule('Procurement')">Request</button></td></tr>
+                        <tr><td>Vendor Management</td><td>ERP</td><td>Not subscribed</td><td><button class="btn btn-small btn-light" onclick="requestModule('Vendor Management')">Request</button></td></tr>
+                        <tr><td>Training Management</td><td>HRMS</td><td>Not subscribed</td><td><button class="btn btn-small btn-light" onclick="requestModule('Training Management')">Request</button></td></tr>
+                        <tr><td>Innovation Management</td><td>Operations</td><td>Not subscribed</td><td><button class="btn btn-small btn-light" onclick="requestModule('Innovation Management')">Request</button></td></tr>
+                        <tr><td>Assessment Management</td><td>HRMS</td><td>Not subscribed</td><td><button class="btn btn-small btn-light" onclick="requestModule('Assessment Management')">Request</button></td></tr>
+                        <tr><td>Meeting Management</td><td>Operations</td><td>Not subscribed</td><td><button class="btn btn-small btn-light" onclick="requestModule('Meeting Management')">Request</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

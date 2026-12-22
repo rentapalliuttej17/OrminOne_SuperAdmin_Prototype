@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Organization Admin | OrminOne</title>
+
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Organization Admin</p>
+    </div>
+    <div class="tenant-info">
+        <strong>ABC Enterprise Pvt Ltd</strong>
+        <small>Information Technology</small>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-item">
+            <a href="organization_dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item active"
+             onclick="toggleMenu('setupMenu', this)">
+            <span>Organization Setup</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="setupMenu" class="submenu">
+            <a href="organization_branches.html">Branch Management</a>
+            <a href="organization_department.html">Department Management</a>
+            <a href="users.html">Users</a>
+            <a href="roles&permissions.html">Roles & Permissions</a>
+            <a href="">Configurations</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('hrMenu', this)">
+            <span>HRMS Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="hrMenu" class="submenu">
+            <a href="#">Employee Management</a>
+            <a href="#">Attendance</a>
+            <a href="#">Leave</a>
+            <a href="#">Payroll</a>
+            <a href="#">Recruitment</a>
+            <a href="#">Performance</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('erpMenu', this)">
+            <span>ERP Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="erpMenu" class="submenu">
+            <a href="#">Inventory</a>
+            <a href="#">Assets</a>
+            <a href="#">Procurement</a>
+            <a href="#">Expenses</a>
+            <a href="#">Finance</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('opsMenu', this)">
+            <span>Operations</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="opsMenu" class="submenu">
+            <a href="#">Task Management</a>
+            <a href="#">Live Tracking</a>
+            <a href="#">Documents</a>
+            <a href="#">Approvals</a>
+            <a href="#">Helpdesk</a>
+            <a href="#">Reports</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search employee / branch">
+            <button class="search-btn">Search</button>
+        </div>
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+                <span class="profile-logo">A</span>
+                Organization Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="#">My Profile</a>
+                <a href="modules/configurations.html">Settings</a>
+                <a href="index.html">Logout</a>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Roles & Permissions</h2>
+                <p>Create roles and control screen-level access.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="btn btn-primary"
+                        onclick="toggleRoleForm()">
+                    + Create New Role
+                </button>
+                
+        </header>
+
+        <!-- Role Summary -->
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Roles</span>
+                <h2 id="totalRoles">04</h2>
+            </div>
+            <div class="stat-card">
+                <span>Default Roles</span>
+                <h2>04</h2>
+            </div>
+            <div class="stat-card">
+                <span>Custom Roles</span>
+                <h2 id="customRoles">00</h2>
+            </div>
+            <div class="stat-card">
+                <span>Users Assigned</span>
+                <h2 id="assignedUsers">235</h2>
+            </div>
+        </section>
+
+        <!-- Existing Roles -->
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Available Roles</h3>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role ID</th>
+                            <th>Role Name</th>
+                            <th>Role Type</th>
+                            <th>Users Assigned</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rolesTableBody">
+                        <tr>
+                            <td>ROL-001</td>
+                            <td>Employee</td>
+                            <td>Default</td>
+                            <td>200</td>
+                            <td><span class="status active-status">Active</span></td>
+                            <td>View Permissions</td>
+                        </tr>
+                        <tr>
+                            <td>ROL-002</td>
+                            <td>Manager</td>
+                            <td>Default</td>
+                            <td>20</td>
+                            <td><span class="status active-status">Active</span></td>
+                            <td>View Permissions</td>
+                        </tr>
+                        <tr>
+                            <td>ROL-003</td>
+                            <td>HR</td>
+                            <td>Default</td>
+                            <td>10</td>
+                            <td><span class="status active-status">Active</span></td>
+                            <td>View Permissions</td>
+                        </tr>
+                        <tr>
+                            <td>ROL-004</td>
+                            <td>Admin</td>
+                            <td>Default</td>
+                            <td>5</td>
+                            <td><span class="status active-status">Active</span></td>
+                            <td>View Permissions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Create Role -->
+
+        <section class="panel" id="createRolePanel" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h3 id="roleFormTitle">Create New Role</h3>
+                    <p class="muted-text">
+                        Define role details and select screen permissions.
+                    </p>
+                </div>
+
+                <button class="btn btn-light"
+                        onclick="toggleRoleForm()">
+                    Close
+                </button>
+            </div>
+
+            <form id="createRoleForm">
+
+                <input type="hidden" id="editingRoleId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Role Name *</label>
+                        <input id="roleName" required
+                               placeholder="Example: Senior HR Executive">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role Code *</label>
+                        <input id="roleCode" required
+                               placeholder="Example: HR-EXEC">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role Category</label>
+                        <select id="roleCategory">
+                            <option>HRMS</option>
+                            <option>ERP</option>
+                            <option>Operations</option>
+                            <option>Administration</option>
+                            <option>Custom</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role Status</label>
+                        <select id="roleStatus">
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Role Description</label>
+                        <textarea id="roleDescription" rows="3"
+                            placeholder="Describe the responsibilities of this role"></textarea>
+                    </div>
+
+                </div>
+
+                <h4 class="form-section-title">Module Permissions</h4>
+
+                <p class="muted-text">
+                    Select the screens this role is allowed to access.
+                    You can configure individual actions for each screen.
+                </p>
+
+                <div class="permission-toolbar">
+                    <button type="button" class="btn btn-light btn-small"
+                        onclick="setAllRolePermissions(true)">
+                        Select All
+                    </button>
+
+                    <button type="button" class="btn btn-light btn-small"
+                        onclick="setAllRolePermissions(false)">
+                        Clear All
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="permission-table">
+                        <thead>
+                            <tr>
+                                <th>Module / Screen</th>
+                                <th>View</th>
+                                <th>Create</th>
+                                <th>Edit</th>
+                                <th>Delete</th>
+                                <th>Approve</th>
+                                <th>Export</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="permissionTableBody">
+
+                            <tr class="module-heading">
+                                <td colspan="7">Attendance Management</td>
+                            </tr>
+
+                            <tr data-screen="overview">
+                                <td>Overview</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="my-attendance">
+                                <td>My Attendance</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="attendance-records">
+                                <td>Attendance Records</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="regularization">
+                                <td>Regularization</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="shift-management">
+                                <td>Shift Management</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="attendance-policies">
+                                <td>Attendance Policies</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="biometric-devices">
+                                <td>Biometric Devices</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="face-enrollment">
+                                <td>Face Enrollment</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="geofence-locations">
+                                <td>Geofence Locations</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr class="module-heading">
+                                <td colspan="7">Leave Management</td>
+                            </tr>
+
+                            <tr data-screen="leave-balance">
+                                <td>Leave Balance</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="apply-leave">
+                                <td>Apply Leave</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="leave-approvals">
+                                <td>Leave Approvals</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="leave-types-policies">
+                                <td>Leave Types & Policies</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="holiday-calendar">
+                                <td>Holiday Calendar</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr class="module-heading">
+                                <td colspan="7">Reports & Administration</td>
+                            </tr>
+
+                            <tr data-screen="reports-analytics">
+                                <td>Reports & Analytics</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="payroll-handover">
+                                <td>Payroll Handover</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                            <tr data-screen="audit-history">
+                                <td>Audit History</td>
+                                <td><input type="checkbox" data-action="view"></td>
+                                <td><input type="checkbox" data-action="create"></td>
+                                <td><input type="checkbox" data-action="edit"></td>
+                                <td><input type="checkbox" data-action="delete"></td>
+                                <td><input type="checkbox" data-action="approve"></td>
+                                <td><input type="checkbox" data-action="export"></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        Save Role & Permissions
+                    </button>
+
+                    <button type="reset" class="btn btn-light">
+                        Clear
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Role Assignment -->
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Role Assignment Overview</h3>
+                    <p class="muted-text">
+                        Check which role is assigned to each user.
+                    </p>
+                </div>
+                <a class="btn btn-primary" href="users.html">
+                    Go to Users
+                </a>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Branch</th>
+                            <th>Department</th>
+                            <th>Current Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="roleAssignmentTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="organization_user_roles.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Management | OrminOne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">O</div>
+            <div><h2>OrminOne</h2><small>HRMS · ERP · Ops</small></div>
+        </div>
+        <div class="tenant-info">
+            <strong>ABC Enterprise Pvt Ltd</strong>
+            <small>Tenant Admin</small>
+        </div>
+        <nav class="nav-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a class="active" href="organizations.html">Organization Management</a>
+            <a href="branches.html">Branch Management</a>
+            <a href="departments.html">Department Management</a>
+            <a href="users-roles.html">Users & Roles</a>
+            <a href="modules.html">Module Management</a>
+            <a href="subscription.html">Subscription</a>
+        </nav>
+        <a class="logout-link" href="../index.html">Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2>Organization Management</h2>
+                <p>Create and manage organizations under your tenant.</p>
+            </div>
+            <div class="profile"><span>Tenant Admin</span><div class="avatar">TA</div></div>
+        </header>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3 id="formHeading">Create New Organization</h3>
+            </div>
+
+            <form id="organizationForm">
+                <input type="hidden" id="editIndex">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Organization Name *</label>
+                        <input id="orgName" required placeholder="Enter organization name">
+                    </div>
+                    <div class="form-group">
+                        <label>Organization Code *</label>
+                        <input id="orgCode" required placeholder="Example: ABC001">
+                    </div>
+                    <div class="form-group">
+                        <label>Industry *</label>
+                        <select id="orgIndustry" required>
+                            <option value="">Select Industry</option>
+                            <option>IT & Software</option>
+                            <option>Manufacturing</option>
+                            <option>Education</option>
+                            <option>Healthcare</option>
+                            <option>Retail</option>
+                            <option>Services</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Legal / Business Type</label>
+                        <select id="orgType">
+                            <option>Private Limited</option>
+                            <option>Public Limited</option>
+                            <option>Partnership</option>
+                            <option>Proprietorship</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Email *</label>
+                        <input type="email" id="orgEmail" required placeholder="admin@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Phone</label>
+                        <input id="orgPhone" placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input id="orgCountry" value="India">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input id="orgState" placeholder="Enter state">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Registered Address</label>
+                        <textarea id="orgAddress" rows="3" placeholder="Enter full address"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Organization</button>
+                    <button type="reset" class="btn btn-light" id="clearOrgForm">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Organizations List</h3>
+                <input id="orgSearch" class="search-input" placeholder="Search organization...">
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Organization ID</th>
+                            <th>Name</th>
+                            <th>Code</th>
+                            <th>Industry</th>
+                            <th>Branches</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="organizationTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" id="organizationDetails" hidden>
+            <div class="panel-heading">
+                <h3>Organization Details</h3>
+                <button class="btn btn-light" onclick="closeOrganizationDetails()">Close</button>
+            </div>
+            <div id="organizationDetailsContent"></div>
+        </section>
+    </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

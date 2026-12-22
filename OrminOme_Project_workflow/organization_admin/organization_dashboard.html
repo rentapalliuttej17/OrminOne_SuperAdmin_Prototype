@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Organization Admin | OrminOne</title>
+
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Organization Admin</p>
+    </div>
+    <div class="tenant-info">
+        <strong>ABC Enterprise Pvt Ltd</strong>
+        <small>Information Technology</small>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-item active">
+            <a href="organization_dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('setupMenu', this)">
+            <span>Organization Setup</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="setupMenu" class="submenu">
+            <a href="organization_branches.html">Branch Management</a>
+            <a href="organization_department.html">Department Management</a>
+            <a href="users.html">Users</a>
+            <a href="roles&permissions.html">Roles & Permissions</a>
+            <a href="#">Configurations</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('hrMenu', this)">
+            <span>HRMS Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="hrMenu" class="submenu">
+            <a href="#">Employee Management</a>
+            <a href="#">Attendance</a>
+            <a href="#">Leave</a>
+            <a href="#">Payroll</a>
+            <a href="#">Recruitment</a>
+            <a href="#">Performance</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('erpMenu', this)">
+            <span>ERP Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="erpMenu" class="submenu">
+            <a href="#">Inventory</a>
+            <a href="#">Assets</a>
+            <a href="#">Procurement</a>
+            <a href="#">Expenses</a>
+            <a href="#">Finance</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('opsMenu', this)">
+            <span>Operations</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="opsMenu" class="submenu">
+            <a href="#">Task Management</a>
+            <a href="#">Live Tracking</a>
+            <a href="#">Documents</a>
+            <a href="#">Approvals</a>
+            <a href="#">Helpdesk</a>
+            <a href="#">Reports</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search employee / branch">
+            <button class="search-btn">Search</button>
+        </div>
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+                <span class="profile-logo">A</span>
+                Organization Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="#">My Profile</a>
+                <a href="#">Settings</a>
+                <a href="index.html">Logout</a>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="page-header">
+
+        <div>
+            <h2>Welcome Back, Admin</h2>
+            <p>Organization Management Dashboard</p>
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <div class="card-title">Total Branches</div>
+            <div class="card-value">05</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Departments</div>
+            <div class="card-value">12</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Total Employees</div>
+            <div class="card-value">250</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Pending Approvals</div>
+            <div class="card-value">18</div>
+        </div>
+
+    </div>
+
+
+    <!-- ORGANIZATION DETAILS -->
+
+    <div class="content-grid">
+
+        <div class="panel">
+
+            <h3>Organization Details</h3>
+
+            <form id="organizationForm">
+
+                <div class="form-group">
+                    <label>Organization Name</label>
+                    <input type="text"
+                           name="organizationName"
+                           value="ABC Technologies"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Legal Name</label>
+                    <input type="text"
+                           name="legalName"
+                           value="ABC Technologies Private Limited">
+                </div>
+
+                <div class="form-group">
+                    <label>Industry</label>
+                    <select name="industry">
+                        <option>Information Technology</option>
+                        <option>Manufacturing</option>
+                        <option>Education</option>
+                        <option>Healthcare</option>
+                        <option>Retail</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Business Email</label>
+                    <input type="email"
+                           name="email"
+                           value="admin@abctech.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="text"
+                           name="phone"
+                           value="9876543210">
+                </div>
+
+                <div class="form-group">
+                    <label>Currency</label>
+                    <select name="currency">
+                        <option>INR - Indian Rupee</option>
+                        <option>USD - US Dollar</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Financial Year</label>
+                    <input type="text"
+                           name="financialYear"
+                           value="April - March">
+                </div>
+
+                <button type="submit" class="btn">
+                    Save Organization
+                </button>
+
+            </form>
+
+            <p id="organizationMessage"></p>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>Organization Setup Workflow</h3>
+
+            <div class="workflow-step">
+                <span>01</span>
+                Create Organization Profile
+            </div>
+
+            <div class="workflow-step">
+                <span>02</span>
+                Create Branches
+            </div>
+
+            <div class="workflow-step">
+                <span>03</span>
+                Create Departments
+            </div>
+
+            <div class="workflow-step">
+                <span>04</span>
+                Create Designations
+            </div>
+
+            <div class="workflow-step">
+                <span>05</span>
+                Create Users & Assign Roles
+            </div>
+
+            <div class="workflow-step">
+                <span>06</span>
+                Configure Policies & Approvals
+            </div>
+
+            <div class="workflow-step">
+                <span>07</span>
+                Activate Business Operations
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BRANCH SUMMARY -->
+
+    <div class="panel">
+
+        <h3>Branch Overview</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Branch ID</th>
+                        <th>Branch Name</th>
+                        <th>Branch Manager</th>
+                        <th>Employees</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>BR-001</td>
+                        <td>Vijayawada</td>
+                        <td>Ramesh</td>
+                        <td>85</td>
+                        <td><span class="status active">Active</span></td>
+                        <td><a href="modules/branch-management.html">View</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>BR-002</td>
+                        <td>Hyderabad</td>
+                        <td>Suresh</td>
+                        <td>120</td>
+                        <td><span class="status active">Active</span></td>
+                        <td><a href="modules/branch-management.html">View</a></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>

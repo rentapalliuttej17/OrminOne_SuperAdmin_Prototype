@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription | OrminOne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-logo">O</div><div><h2>OrminOne</h2><small>HRMS · ERP · Ops</small></div></div>
+        <div class="tenant-info"><strong>ABC Enterprise Pvt Ltd</strong><small>Tenant Admin</small></div>
+        <nav class="nav-menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="organizations.html">Organization Management</a>
+            <a href="branches.html">Branch Management</a>
+            <a href="departments.html">Department Management</a>
+            <a href="users-roles.html">Users & Roles</a>
+            <a href="modules.html">Module Management</a>
+            <a class="active" href="subscription.html">Subscription</a>
+        </nav>
+        <a class="logout-link" href="../index.html">Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div><h2>Subscription Management</h2><p>Review your tenant plan, usage and renewal information.</p></div>
+            <div class="profile"><span>Tenant Admin</span><div class="avatar">TA</div></div>
+        </header>
+
+        <section class="panel subscription-box">
+            <span class="status active-status">Active Subscription</span>
+            <h2>Enterprise Plan</h2>
+            <p>Tenant: ABC Enterprise Pvt Ltd</p>
+            <h2>₹25,000 <small>/ month (sample)</small></h2>
+            <p>Subscription Start: 01 December 2026</p>
+            <p>Next Renewal: 31 December 2026</p>
+            <button class="btn btn-primary" onclick="alert('Upgrade request submitted (demo).')">Request Plan Upgrade</button>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card"><span>Organization Limit</span><h2>2 / 10</h2></div>
+            <div class="stat-card"><span>Employee Limit</span><h2>248 / 500</h2></div>
+            <div class="stat-card"><span>Branch Limit</span><h2>5 / 25</h2></div>
+            <div class="stat-card"><span>Active Modules</span><h2>12 / 18</h2></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading"><h3>Subscription History</h3></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Invoice ID</th><th>Plan</th><th>Billing Period</th><th>Amount</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>INV-2026-001</td><td>Enterprise</td><td>Dec 2026</td><td>₹25,000</td><td><span class="status active-status">Paid</span></td></tr>
+                        <tr><td>INV-2026-002</td><td>Enterprise</td><td>Jan 2027</td><td>₹25,000</td><td><span class="status pending-status">Upcoming</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
