@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Branch Admin | OrminOne</title>
+
+    <link rel="stylesheet" href="branch.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Bengaluru Branch</p>
+    </div>
+    <div class="tenant-info">
+        <strong>ABC Technologies</strong>
+        <small>Information Technology</small>
+    </div>
+
+    <div class="menu">
+       
+        <div class="menu-item active">
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('setupMenu', this)">
+            <span>Department management</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="setupMenu" class="submenu">
+            <a href="department_management.html">Department Management</a>
+            <a href="#">Users</a>
+            <a href="#">Roles & Permissions</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('hrMenu', this)">
+            <span>HRMS Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="hrMenu" class="submenu">
+            <a href="#">Employee Management</a>
+            <a href="#">Attendance</a>
+            <a href="#">Leave</a>
+            <a href="#">Payroll</a>
+            <a href="#">Recruitment</a>
+            <a href="#">Performance</a>
+            <a href="#">Training Management</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('erpMenu', this)">
+            <span>ERP Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="erpMenu" class="submenu">
+            <a href="#">Inventory</a>
+            <a href="#">Assets</a>
+            <a href="#">Expenses</a>
+            <a href="#">Finance</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('opsMenu', this)">
+            <span>Operations</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="opsMenu" class="submenu">
+            <a href="#">Task Management</a>
+            <a href="#">Live Tracking</a>
+            <a href="meetings.html">Meeting Management</a>
+            <a href="#">Documents</a>
+            <a href="#">Helpdesk</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Approvals</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Reports & Analytics</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Notifications</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Audit History</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search employee / branch">
+            <button class="search-btn">Search</button>
+        </div>
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+                <span class="profile-logo">B</span>
+                Branch Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="#">My Profile</a>
+                <a href="modules/configurations.html">Settings</a>
+                <a href="index.html">Logout</a>
+            </div>
+
+        </div>
+
+    </header>
+
+        <main class="main-content">
+        <div class="page-content">
+
+            <!-- WELCOME -->
+
+        <div class="page-header">
+        <div>
+            <h1>Welcome Back, Branch Admin</h1>
+            <p>Manage your branch employees, HRMS, ERP and daily operations.</p>
+        </div>
+
+        </div>
+
+            <!-- BRANCH INFORMATION -->
+
+            <section class="branch-info-banner">
+
+                <div>
+                    <span>Current Organization</span>
+                    <h3>ABC Technologies</h3>
+                </div>
+
+                <div>
+                    <span>Assigned Branch</span>
+                    <h3>Bengaluru Branch</h3>
+                </div>
+
+                <div>
+                    <span>Branch Location</span>
+                    <h3>Whitefield, Bengaluru</h3>
+                </div>
+
+                <div>
+                    <span>Branch Code</span>
+                    <h3>BR-003</h3>
+                </div>
+
+            </section>
+
+            <!-- DASHBOARD CARDS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Employees</span>
+                    <h2 id="totalEmployees">85</h2>
+                    <small>Employees in this branch</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Present Today</span>
+                    <h2>78</h2>
+                    <small>Attendance recorded</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>On Leave</span>
+                    <h2>04</h2>
+                    <small>Approved leave</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending Approvals</span>
+                    <h2>12</h2>
+                    <small>Require your attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Active Tasks</span>
+                    <h2>24</h2>
+                    <small>Branch assignments</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Open Complaints</span>
+                    <h2>06</h2>
+                    <small>Helpdesk requests</small>
+                </div>
+
+            </section>
+
+            <!-- MODULE SHORTCUTS -->
+
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Branch Management Modules</h3>
+                        <p class="muted-text">
+                            Open a module to manage branch-level activities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="branch-module-grid">
+
+                    <a href="employees.html" class="module-card">
+                        <span class="module-icon">👥</span>
+                        <strong>Employees</strong>
+                        <small>Employee records and reporting</small>
+                    </a>
+
+                    <a href="attendance.html" class="module-card">
+                        <span class="module-icon">🕒</span>
+                        <strong>Attendance</strong>
+                        <small>Daily attendance and shifts</small>
+                    </a>
+
+                    <a href="leave.html" class="module-card">
+                        <span class="module-icon">📅</span>
+                        <strong>Leave</strong>
+                        <small>Leave requests and approvals</small>
+                    </a>
+
+                    <a href="payroll.html" class="module-card">
+                        <span class="module-icon">💰</span>
+                        <strong>Payroll</strong>
+                        <small>Branch payroll status</small>
+                    </a>
+
+                    <a href="inventory.html" class="module-card">
+                        <span class="module-icon">📦</span>
+                        <strong>Inventory</strong>
+                        <small>Branch stock management</small>
+                    </a>
+
+                    <a href="assets.html" class="module-card">
+                        <span class="module-icon">💻</span>
+                        <strong>Assets</strong>
+                        <small>Branch asset allocation</small>
+                    </a>
+
+                    <a href="tasks.html" class="module-card">
+                        <span class="module-icon">✓</span>
+                        <strong>Tasks</strong>
+                        <small>Assignments and progress</small>
+                    </a>
+
+                    <a href="projects.html" class="module-card">
+                        <span class="module-icon">📁</span>
+                        <strong>Projects</strong>
+                        <small>Branch projects and milestones</small>
+                    </a>
+
+                    <a href="approvals.html" class="module-card">
+                        <span class="module-icon">✔</span>
+                        <strong>Approvals</strong>
+                        <small>Pending branch approvals</small>
+                    </a>
+
+                    <a href="reports.html" class="module-card">
+                        <span class="module-icon">📊</span>
+                        <strong>Reports</strong>
+                        <small>Branch analytics and reports</small>
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- BRANCH WORKFLOW -->
+
+            <section class="dashboard-two-column">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h3>Branch Operations Workflow</h3>
+                    </div>
+
+                    <div class="workflow-list">
+
+                        <div class="workflow-item">
+                            <span class="step-number">01</span>
+                            <div>
+                                <strong>Employee Management</strong>
+                                <small>Maintain branch employee records.</small>
+                            </div>
+                            <span class="step-status completed">Active</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="step-number">02</span>
+                            <div>
+                                <strong>Attendance & Leave</strong>
+                                <small>Monitor attendance and leave requests.</small>
+                            </div>
+                            <span class="step-status completed">Active</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="step-number">03</span>
+                            <div>
+                                <strong>ERP Operations</strong>
+                                <small>Manage branch stock and assets.</small>
+                            </div>
+                            <span class="step-status completed">Active</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="step-number">04</span>
+                            <div>
+                                <strong>Task & Project Management</strong>
+                                <small>Assign and monitor team activities.</small>
+                            </div>
+                            <span class="step-status completed">Active</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="step-number">05</span>
+                            <div>
+                                <strong>Review & Approvals</strong>
+                                <small>Review requests and approve permitted items.</small>
+                            </div>
+                            <span class="step-status pending">Pending</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="step-number">06</span>
+                            <div>
+                                <strong>Branch Reports</strong>
+                                <small>Review branch performance and operations.</small>
+                            </div>
+                            <span class="step-status completed">Available</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- APPROVALS -->
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h3>Pending Approvals</h3>
+                        <a href="approvals.html">View All</a>
+                    </div>
+
+                    <div class="approval-item">
+                        <div>
+                            <strong>Leave Request</strong>
+                            <small>EMP-012 · Rahul Kumar</small>
+                        </div>
+                        <span class="step-status pending">Pending</span>
+                    </div>
+
+                    <div class="approval-item">
+                        <div>
+                            <strong>Attendance Regularization</strong>
+                            <small>EMP-025 · Priya</small>
+                        </div>
+                        <span class="step-status pending">Pending</span>
+                    </div>
+
+                    <div class="approval-item">
+                        <div>
+                            <strong>Purchase Request</strong>
+                            <small>PR-2026-014 · IT Department</small>
+                        </div>
+                        <span class="step-status pending">Pending</span>
+                    </div>
+
+                    <div class="approval-item">
+                        <div>
+                            <strong>Expense Request</strong>
+                            <small>EXP-2026-032 · Operations</small>
+                        </div>
+                        <span class="step-status pending">Pending</span>
+                    </div>
+
+                    <a href="approvals.html" class="btn btn-primary full-button">
+                        Open Approval Center
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- ATTENDANCE SUMMARY -->
+
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Today's Employee Attendance</h3>
+                        <p class="muted-text">
+                            Attendance summary for Bengaluru Branch.
+                        </p>
+                    </div>
+
+                    <a href="attendance.html">View Attendance</a>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Employee Name</th>
+                                <th>Department</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>EMP-101</td>
+                                <td>Ravi Kumar</td>
+                                <td>IT</td>
+                                <td>09:05 AM</td>
+                                <td>06:10 PM</td>
+                                <td><span class="step-status completed">Present</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>EMP-102</td>
+                                <td>Anitha</td>
+                                <td>HR</td>
+                                <td>09:15 AM</td>
+                                <td>--</td>
+                                <td><span class="step-status completed">Present</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>EMP-103</td>
+                                <td>Rahul</td>
+                                <td>Finance</td>
+                                <td>--</td>
+                                <td>--</td>
+                                <td><span class="step-status pending">On Leave</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- RECENT TASKS -->
+
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <h3>Recent Branch Tasks</h3>
+                    <a href="tasks.html">View All Tasks</a>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task ID</th>
+                                <th>Task Name</th>
+                                <th>Assigned To</th>
+                                <th>Priority</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>TSK-001</td>
+                                <td>Update Employee Records</td>
+                                <td>HR Team</td>
+                                <td>High</td>
+                                <td>24-Dec-2026</td>
+                                <td><span class="step-status pending">In Progress</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>TSK-002</td>
+                                <td>Inventory Verification</td>
+                                <td>Store Manager</td>
+                                <td>Medium</td>
+                                <td>25-Dec-2026</td>
+                                <td><span class="step-status pending">Pending Review</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>TSK-003</td>
+                                <td>Branch Network Maintenance</td>
+                                <td>IT Team</td>
+                                <td>High</td>
+                                <td>26-Dec-2026</td>
+                                <td><span class="step-status completed">Assigned</span></td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<script src="branch.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Branch Admin | OrminOne</title>
+
+    <link rel="stylesheet" href="branch.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Bengaluru Branch</p>
+    </div>
+    <div class="tenant-info">
+        <strong>ABC Technologies</strong>
+        <small>Information Technology</small>
+    </div>
+
+    <div class="menu">
+       
+        <div class="menu-item">
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item active"
+             onclick="toggleMenu('setupMenu', this)">
+            <span>Department management</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="setupMenu" class="submenu">
+            <a href="#">Department Management</a>
+            <a href="#">Users</a>
+            <a href="#">Roles & Permissions</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('hrMenu', this)">
+            <span>HRMS Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="hrMenu" class="submenu">
+            <a href="#">Employee Management</a>
+            <a href="#">Attendance</a>
+            <a href="#">Leave</a>
+            <a href="#">Payroll</a>
+            <a href="#">Recruitment</a>
+            <a href="#">Performance</a>
+            <a href="#">Training Management</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('erpMenu', this)">
+            <span>ERP Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="erpMenu" class="submenu">
+            <a href="#">Inventory</a>
+            <a href="#">Assets</a>
+            <a href="#">Expenses</a>
+            <a href="#">Finance</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('opsMenu', this)">
+            <span>Operations</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="opsMenu" class="submenu">
+            <a href="#">Task Management</a>
+            <a href="#">Live Tracking</a>
+            <a href="meetings.html">Meeting Management</a>
+            <a href="#">Documents</a>
+            <a href="#">Helpdesk</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Approvals</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Reports & Analytics</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Notifications</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Audit History</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search employee / branch">
+            <button class="search-btn">Search</button>
+        </div>
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+                <span class="profile-logo">B</span>
+                Branch Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="#">My Profile</a>
+                <a href="modules/configurations.html">Settings</a>
+                <a href="index.html">Logout</a>
+            </div>
+
+        </div>
+
+    </header>
+
+        <main class="main-content">
+        <div class="page-content">
+
+            <!-- WELCOME -->
+
+        <div class="page-header">
+        <div>
+            <h2>Department Management</h2>
+            <p>Configure departments under each organization and branch.</p>
+        </div>
+
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading"><h3>Create Department</h3></div>
+            <form id="departmentForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Organization *</label>
+                        <select id="departmentOrg" required>
+                            <option value="">Select Organization</option>
+                            <option>ABC Technologies</option>
+                            <option>ABC Retail</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Branch *</label>
+                        <select id="departmentBranch" required>
+                            <option value="">Select Branch</option>
+                            <option>Hyderabad Head Office</option>
+                            <option>Vijayawada Branch</option>
+                            <option>Bengaluru Branch</option>
+                            <option>Vijayawada Store</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Department Name *</label>
+                        <input id="departmentName" required placeholder="Example: Human Resources">
+                    </div>
+                    <div class="form-group">
+                        <label>Department Code *</label>
+                        <input id="departmentCode" required placeholder="Example: HR">
+                    </div>
+                    <div class="form-group">
+                        <label>Department Manager</label>
+                        <input id="departmentManager" placeholder="Manager name">
+                    </div>
+                    <div class="form-group">
+                        <label>Department Email</label>
+                        <input id="departmentEmail" type="email" placeholder="hr@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="departmentStatus"><option>Active</option><option>Inactive</option></select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Department</button>
+                    <button type="reset" class="btn btn-light">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Department List</h3>
+                <input class="search-input" id="departmentSearch" placeholder="Search department...">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Department ID</th><th>Organization</th><th>Branch</th>
+                            <th>Department</th><th>Code</th><th>Manager</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="departmentTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+
+            
+</div>
+
+<script src="branch.js"></script>
+
+</body>
+</html>
