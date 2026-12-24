@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Branch Admin | OrminOne</title>
+
+    <link rel="stylesheet" href="branch.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>OrminOne</h2>
+        <p>Bengaluru Branch</p>
+    </div>
+    <div class="tenant-info">
+        <strong>ABC Technologies</strong>
+        <small>Information Technology</small>
+    </div>
+
+    <div class="menu">
+       
+        <div class="menu-item">
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <div class="menu-item active"
+             onclick="toggleMenu('setupMenu', this)">
+            <span>Department management</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="setupMenu" class="submenu">
+            <a href="department_management.html">Department Management</a>
+            <a href="users.html">Users</a>
+            <a href="#">Roles & Permissions</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('hrMenu', this)">
+            <span>HRMS Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="hrMenu" class="submenu">
+            <a href="#">Employee Management</a>
+            <a href="#">Attendance</a>
+            <a href="#">Leave</a>
+            <a href="#">Payroll</a>
+            <a href="#">Recruitment</a>
+            <a href="#">Performance</a>
+            <a href="#">Training Management</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('erpMenu', this)">
+            <span>ERP Modules</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="erpMenu" class="submenu">
+            <a href="#">Inventory</a>
+            <a href="#">Assets</a>
+            <a href="#">Expenses</a>
+            <a href="#">Finance</a>
+        </div>
+
+        <div class="menu-item"
+             onclick="toggleMenu('opsMenu', this)">
+            <span>Operations</span>
+            <span class="menu-arrow">▼</span>
+        </div>
+
+        <div id="opsMenu" class="submenu">
+            <a href="#">Task Management</a>
+            <a href="#">Live Tracking</a>
+            <a href="meetings.html">Meeting Management</a>
+            <a href="#">Documents</a>
+            <a href="#">Helpdesk</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Approvals</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Reports & Analytics</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Notifications</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="#">Audit History</a>
+        </div>
+
+        <div class="menu-item">
+            <a href="index.html">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search employee / branch">
+            <button class="search-btn">Search</button>
+        </div>
+
+        <div class="profile-menu">
+
+            <button class="profile-btn" id="profileBtn">
+                <span class="profile-logo">B</span>
+                Branch Admin
+            </button>
+
+            <div class="dropdown" id="dropdown">
+                <a href="#">My Profile</a>
+                <a href="modules/configurations.html">Settings</a>
+                <a href="index.html">Logout</a>
+            </div>
+
+        </div>
+
+    </header>
+<!-- MAIN CONTENT -->
+
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+            <div>
+                <h1>Branch Employees</h1>
+                    <p>
+                        ABC Technologies / Vijayawada Head Office / Users
+                    </p>
+            </div>     
+
+            <button class="btn btn-primary"
+                        onclick="toggleUserForm()">
+                    + Create New User
+            </button>
+        </header>
+
+
+            <!-- BRANCH INFORMATION -->
+
+            <section class="branch-summary">
+
+                <div>
+                    <small>Organization</small>
+                    <strong>ABC Technologies</strong>
+                </div>
+
+                <div>
+                    <small>Assigned Branch</small>
+                    <strong>Vijayawada Head Office</strong>
+                </div>
+
+                <div>
+                    <small>Branch Location</small>
+                    <strong>Benz Circle, Vijayawada</strong>
+                </div>
+
+                <div>
+                    <small>Branch Code</small>
+                    <strong>BR-001</strong>
+                </div>
+
+            </section>
+
+            <!-- EMPLOYEE COUNTS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <span>All Employees</span>
+                    <h2 id="allCount">8</h2>
+                    <small>Branch employee records</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Active</span>
+                    <h2 id="activeCount">6</h2>
+                    <small>Currently working</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>On Leave</span>
+                    <h2 id="leaveCount">1</h2>
+                    <small>Approved leave</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>On Field</span>
+                    <h2 id="fieldCount">1</h2>
+                    <small>Field assignments</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Departments</span>
+                    <h2 id="departmentCount">4</h2>
+                    <small>Active departments</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Exited</span>
+                    <h2 id="exitedCount">0</h2>
+                    <small>Former employees</small>
+                </div>
+
+            </section>
+
+            <!-- FILTER TABS -->
+
+            <section class="employee-tabs">
+
+                <button class="filter-tab active" data-filter="all">
+                    All Employees <span>8</span>
+                </button>
+
+                <button class="filter-tab" data-filter="Active">
+                    Active <span>6</span>
+                </button>
+
+                <button class="filter-tab" data-filter="On Leave">
+                    On Leave <span>1</span>
+                </button>
+
+                <button class="filter-tab" data-filter="On Field">
+                    On Field <span>1</span>
+                </button>
+
+                <button class="filter-tab" data-filter="Exited">
+                    Exited <span>0</span>
+                </button>
+
+            </section>
+
+            <!-- EMPLOYEE TABLE -->
+
+            <section class="panel employee-table-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3 id="tableHeading">All Branch Employees</h3>
+                        <p class="muted-text">
+                            Employee records with employment and reporting details.
+                        </p>
+                    </div>
+
+                    <span id="recordCount">8 records</span>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table id="employeeTable">
+
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Employee ID</th>
+                                <th>Department</th>
+                                <th>Role / Designation</th>
+                                <th>Branch</th>
+                                <th>Manager</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Annual Salary</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeTableBody">
+
+                            <!-- JavaScript loads branch employee records -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span>Showing branch employee records only.</span>
+                    <span id="visibleRecords">8 employees</span>
+                </div>
+
+            </section>
+
+            <!-- ACCESS INFORMATION -->
+
+            <section class="panel access-note">
+
+                <h3>Branch Data Access</h3>
+
+                <p>
+                    This page displays employees assigned to
+                    Vijayawada Head Office only.
+                </p>
+
+                <ul>
+                    <li>Employees of other branches are not displayed.</li>
+                    <li>Employee profile details are available through View.</li>
+                    <li>Salary and statutory information are visible only to authorized roles.</li>
+                    <li>Create, Edit and other actions depend on assigned permissions.</li>
+                </ul>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="branch.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | OrminOne</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-role="employee">
+
+<div class="app-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="employeeSidebar">
+
+        <div class="brand">
+            <h2>OrminOne</h2>
+            <small>HRMS · ERP · Ops</small>
+        </div>
+
+        <div class="employee-sidebar-profile">
+
+            <div class="employee-avatar">AR</div>
+
+            <div>
+                <strong>Ananya Rao</strong>
+                <small>EMP-001</small>
+                <small>Product Designer</small>
+            </div>
+
+        </div>
+
+        <div class="employee-sidebar-org">
+            <strong>ABC Technologies</strong>
+            <small>Vijayawada Head Office</small>
+        </div>
+
+        <nav class="nav-menu employee-navigation">
+
+            <p class="nav-heading">MY WORKSPACE</p>
+
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#profile" class="nav-link" data-page="profile">
+                <span>◉</span> My Profile
+            </a>
+
+            <a href="#attendance" class="nav-link" data-page="attendance">
+                <span>◷</span> My Attendance
+            </a>
+
+            <a href="#leave" class="nav-link" data-page="leave">
+                <span>▤</span> My Leave
+            </a>
+
+            <a href="#expenses" class="nav-link" data-page="expenses">
+                <span>₹</span> My Expenses
+            </a>
+
+            <a href="#payroll" class="nav-link" data-page="payroll">
+                <span>▣</span> My Payroll
+            </a>
+
+            <a href="#tasks" class="nav-link" data-page="tasks">
+                <span>✓</span> My Tasks
+            </a>
+
+            <a href="#performance" class="nav-link" data-page="performance">
+                <span>★</span> My Performance
+            </a>
+
+            <p class="nav-heading">MY RESOURCES</p>
+
+            <a href="#documents" class="nav-link" data-page="documents">
+                <span>▧</span> My Documents
+            </a>
+
+            <a href="#training" class="nav-link" data-page="training">
+                <span>▤</span> My Training
+            </a>
+
+            <a href="#meetings" class="nav-link" data-page="meetings">
+                <span>▦</span> My Meetings
+            </a>
+
+            <a href="#tracking" class="nav-link" data-page="tracking">
+                <span>⌖</span> Live Tracking
+            </a>
+
+            <p class="nav-heading">MY SUPPORT</p>
+
+            <a href="#notifications" class="nav-link" data-page="notifications">
+                <span>♧</span> Notifications
+                <span class="nav-count">3</span>
+            </a>
+
+            <a href="#helpdesk" class="nav-link" data-page="helpdesk">
+                <span>☏</span> Helpdesk
+            </a>
+
+            <a href="#approvals" class="nav-link" data-page="approvals">
+                <span>☑</span> My Approvals
+            </a>
+
+            <a href="#settings" class="nav-link" data-page="settings">
+                <span>⚙</span> Settings
+            </a>
+
+            <a href="#" class="nav-link logout-link" data-action="logout">
+                <span>⇥</span> Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu-btn"
+                        id="mobileMenuButton">
+                    ☰
+                </button>
+
+                <div>
+                    <h2 id="pageTitle">Employee Dashboard</h2>
+                    <p id="pageSubtitle">Welcome to your personal workspace.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="topbar-date" id="currentDate"></div>
+
+                <button class="icon-button"
+                        type="button"
+                        data-page="notifications">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="topbar-user">
+                    <div class="avatar">AR</div>
+
+                    <div>
+                        <strong>Ananya Rao</strong>
+                        <small>Employee</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            <!-- =====================================
+                 DASHBOARD
+            ====================================== -->
+
+            <section class="employee-page active" id="page-dashboard">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <h1>Good Morning, Ananya!</h1>
+
+                        <p>
+                            Here is your personal work summary
+                            for today.
+                        </p>
+                    </div>
+
+                    <div class="welcome-date">
+                        Employee ID: EMP-001
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD CARDS -->
+
+                <div class="employee-stats-grid">
+
+                    <div class="employee-stat-card">
+                        <div class="stat-icon">◷</div>
+
+                        <span>My Attendance</span>
+
+                        <h2>22 Days</h2>
+
+                        <small>Current month sample</small>
+
+                        <a href="#attendance" data-page="attendance">
+                            View Attendance →
+                        </a>
+                    </div>
+
+
+                    <div class="employee-stat-card">
+                        <div class="stat-icon">▤</div>
+
+                        <span>Leave Balance</span>
+
+                        <h2>12 Days</h2>
+
+                        <small>Available leave sample</small>
+
+                        <a href="#leave" data-page="leave">
+                            View Leave →
+                        </a>
+                    </div>
+
+
+                    <div class="employee-stat-card">
+                        <div class="stat-icon">✓</div>
+
+                        <span>My Tasks</span>
+
+                        <h2>5</h2>
+
+                        <small>Assigned tasks sample</small>
+
+                        <a href="#tasks" data-page="tasks">
+                            View Tasks →
+                        </a>
+                    </div>
+
+
+                    <div class="employee-stat-card">
+                        <div class="stat-icon">₹</div>
+
+                        <span>My Expenses</span>
+
+                        <h2>2</h2>
+
+                        <small>Pending claims sample</small>
+
+                        <a href="#expenses" data-page="expenses">
+                            View Claims →
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- ATTENDANCE QUICK ACTION -->
+
+                <div class="dashboard-grid">
+
+                    <section class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Today's Attendance</h3>
+                                <p>Your personal attendance activity.</p>
+                            </div>
+
+                            <span class="status-badge status-success">
+                                Active
+                            </span>
+                        </div>
+
+                        <div class="attendance-clock">
+
+                            <div>
+                                <small>Check-in</small>
+                                <strong>09:05 AM</strong>
+                            </div>
+
+                            <div>
+                                <small>Check-out</small>
+                                <strong id="todayCheckout">--:--</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="attendance-actions">
+
+                            <button class="btn btn-primary"
+                                    id="checkInButton"
+                                    data-action="checkin">
+                                Check In
+                            </button>
+
+                            <button class="btn btn-secondary"
+                                    id="checkOutButton"
+                                    data-action="checkout">
+                                Check Out
+                            </button>
+
+                        </div>
+
+                        <p class="helper-text">
+                            Attendance actions are available
+                            according to your assigned shift and policy.
+                        </p>
+
+                    </section>
+
+
+                    <!-- UPCOMING MEETING -->
+
+                    <section class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Upcoming Meetings</h3>
+                                <p>Your assigned meetings.</p>
+                            </div>
+
+                            <a href="#meetings" data-page="meetings">
+                                View All
+                            </a>
+                        </div>
+
+                        <div class="meeting-item">
+
+                            <div class="meeting-date">
+                                <strong>26</strong>
+                                <small>DEC</small>
+                            </div>
+
+                            <div>
+                                <strong>Product Design Review</strong>
+                                <p>10:30 AM · Conference Room A</p>
+                            </div>
+
+                        </div>
+
+                        <div class="meeting-item">
+
+                            <div class="meeting-date">
+                                <strong>27</strong>
+                                <small>DEC</small>
+                            </div>
+
+                            <div>
+                                <strong>Weekly Team Meeting</strong>
+                                <p>11:00 AM · Online</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- TASKS AND NOTIFICATIONS -->
+
+                <div class="dashboard-grid">
+
+                    <section class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>My Assigned Tasks</h3>
+                                <p>Tasks assigned to you.</p>
+                            </div>
+
+                            <a href="#tasks" data-page="tasks">
+                                View All
+                            </a>
+                        </div>
+
+                        <div id="dashboardTaskList"></div>
+
+                    </section>
+
+
+                    <section class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent Notifications</h3>
+                                <p>Your latest updates.</p>
+                            </div>
+
+                            <a href="#notifications"
+                               data-page="notifications">
+                                View All
+                            </a>
+                        </div>
+
+                        <div id="dashboardNotifications"></div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- EMPLOYEE PROFILE SUMMARY -->
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>My Employment Information</h3>
+                            <p>Your organization and employment details.</p>
+                        </div>
+
+                        <a href="#profile" data-page="profile">
+                            View Profile
+                        </a>
+                    </div>
+
+                    <div class="employee-info-grid">
+
+                        <div>
+                            <small>Employee Name</small>
+                            <strong>Ananya Rao</strong>
+                        </div>
+
+                        <div>
+                            <small>Employee ID</small>
+                            <strong>EMP-001</strong>
+                        </div>
+
+                        <div>
+                            <small>Department</small>
+                            <strong>Engineering</strong>
+                        </div>
+
+                        <div>
+                            <small>Designation</small>
+                            <strong>Product Designer</strong>
+                        </div>
+
+                        <div>
+                            <small>Branch</small>
+                            <strong>Vijayawada Head Office</strong>
+                        </div>
+
+                        <div>
+                            <small>Reporting Manager</small>
+                            <strong>Arjun Reddy</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 PROFILE
+            ====================================== -->
+
+            <section class="employee-page" id="page-profile">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Profile</h1>
+                        <p>View and update permitted personal information.</p>
+                    </div>
+
+                    <button class="btn btn-primary"
+                            data-action="edit-profile">
+                        Edit Permitted Details
+                    </button>
+                </div>
+
+                <section class="panel profile-banner">
+
+                    <div class="employee-avatar profile-large-avatar">
+                        AR
+                    </div>
+
+                    <div>
+                        <h2>Ananya Rao</h2>
+                        <p>EMP-001 · Product Designer</p>
+                        <span class="status-badge status-success">
+                            Active Employee
+                        </span>
+                    </div>
+
+                </section>
+
+
+                <section class="panel">
+
+                    <h3>Personal Information</h3>
+
+                    <div class="employee-info-grid">
+
+                        <div>
+                            <small>Full Name</small>
+                            <strong>Ananya Rao</strong>
+                        </div>
+
+                        <div>
+                            <small>Date of Birth</small>
+                            <strong>14 February 1996</strong>
+                        </div>
+
+                        <div>
+                            <small>Gender</small>
+                            <strong>Female</strong>
+                        </div>
+
+                        <div>
+                            <small>Personal Email</small>
+                            <strong>ananya.rao@acmetechnologies.in</strong>
+                        </div>
+
+                        <div>
+                            <small>Mobile</small>
+                            <strong>+91 98765 41001</strong>
+                        </div>
+
+                        <div>
+                            <small>Emergency Contact</small>
+                            <strong>Ravi Rao · +91 98765 41009</strong>
+                        </div>
+
+                        <div class="wide-info">
+                            <small>Residential Address</small>
+                            <strong>
+                                Benz Circle, Vijayawada,
+                                Andhra Pradesh
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section class="panel">
+
+                    <h3>Employment Information</h3>
+
+                    <div class="employee-info-grid">
+
+                        <div>
+                            <small>Organization</small>
+                            <strong>ABC Technologies</strong>
+                        </div>
+
+                        <div>
+                            <small>Branch</small>
+                            <strong>Vijayawada Head Office</strong>
+                        </div>
+
+                        <div>
+                            <small>Department</small>
+                            <strong>Engineering</strong>
+                        </div>
+
+                        <div>
+                            <small>Designation</small>
+                            <strong>Product Designer</strong>
+                        </div>
+
+                        <div>
+                            <small>Date of Joining</small>
+                            <strong>12 April 2022</strong>
+                        </div>
+
+                        <div>
+                            <small>Reporting Manager</small>
+                            <strong>Arjun Reddy</strong>
+                        </div>
+
+                        <div>
+                            <small>Official Email</small>
+                            <strong>ananya.rao@acme.in</strong>
+                        </div>
+
+                        <div>
+                            <small>Assigned Shift</small>
+                            <strong>General · 09:00 AM – 06:00 PM</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="panel">
+
+                    <h3>Compensation Information</h3>
+
+                    <div class="employee-info-grid">
+
+                        <div>
+                            <small>Annual CTC</small>
+                            <strong>₹8,40,000</strong>
+                        </div>
+
+                        <div>
+                            <small>Salary Frequency</small>
+                            <strong>Monthly</strong>
+                        </div>
+
+                        <div>
+                            <small>Payment Mode</small>
+                            <strong>Bank Transfer</strong>
+                        </div>
+
+                        <div>
+                            <small>Bank Account</small>
+                            <strong>HDFC Bank · •••• 4821</strong>
+                        </div>
+
+                    </div>
+
+                    <p class="helper-text">
+                        Confidential details are displayed only
+                        if your employee account has the required access.
+                    </p>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 ATTENDANCE
+            ====================================== -->
+
+            <section class="employee-page" id="page-attendance">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Attendance</h1>
+                        <p>View your personal attendance records.</p>
+                    </div>
+
+                    <button class="btn btn-primary"
+                            data-action="regularization">
+                        Request Regularization
+                    </button>
+                </div>
+
+                <div class="employee-stats-grid">
+
+                    <div class="employee-stat-card">
+                        <span>Present Days</span>
+                        <h2>22</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Absent Days</span>
+                        <h2>1</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Late Arrivals</span>
+                        <h2>2</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Working Hours</span>
+                        <h2>176 Hrs</h2>
+                    </div>
+
+                </div>
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <h3>Monthly Attendance</h3>
+
+                        <select id="attendanceMonth">
+                            <option value="December 2026">
+                                December 2026
+                            </option>
+
+                            <option value="November 2026">
+                                November 2026
+                            </option>
+
+                            <option value="October 2026">
+                                October 2026
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Working Hours</th>
+                                    <th>Shift</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="attendanceTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <section class="panel">
+
+                    <h3>My Regularization Requests</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Date</th>
+                                    <th>Reason</th>
+                                    <th>Requested Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="regularizationTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 LEAVE
+            ====================================== -->
+
+            <section class="employee-page" id="page-leave">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Leave</h1>
+                        <p>Apply and track your own leave requests.</p>
+                    </div>
+
+                    <button class="btn btn-primary"
+                            data-action="apply-leave">
+                        + Apply Leave
+                    </button>
+                </div>
+
+                <div class="employee-stats-grid">
+
+                    <div class="employee-stat-card">
+                        <span>Available Leave</span>
+                        <h2>12 Days</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Casual Leave</span>
+                        <h2>5 Days</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Sick Leave</span>
+                        <h2>4 Days</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Earned Leave</span>
+                        <h2>3 Days</h2>
+                    </div>
+
+                </div>
+
+                <section class="panel">
+
+                    <h3>My Leave Requests</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Leave Type</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Days</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="leaveTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 EXPENSES
+            ====================================== -->
+
+            <section class="employee-page" id="page-expenses">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Expenses</h1>
+                        <p>Submit and track your own expense claims.</p>
+                    </div>
+
+                    <button class="btn btn-primary"
+                            data-action="add-expense">
+                        + Submit Expense
+                    </button>
+                </div>
+
+                <div class="employee-stats-grid">
+
+                    <div class="employee-stat-card">
+                        <span>Total Claims</span>
+                        <h2 id="expenseCount">3</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Pending</span>
+                        <h2>2</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Approved</span>
+                        <h2>1</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Total Amount</span>
+                        <h2>₹8,500</h2>
+                    </div>
+
+                </div>
+
+                <section class="panel">
+
+                    <h3>My Expense Claims</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Claim ID</th>
+                                    <th>Date</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Receipt</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="expenseTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 PAYROLL
+            ====================================== -->
+
+            <section class="employee-page" id="page-payroll">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Payroll</h1>
+                        <p>View your own salary and payslips.</p>
+                    </div>
+                </div>
+
+                <div class="employee-stats-grid">
+
+                    <div class="employee-stat-card">
+                        <span>Annual CTC</span>
+                        <h2>₹8,40,000</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Monthly CTC</span>
+                        <h2>₹70,000</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Salary Frequency</span>
+                        <h2>Monthly</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Payment Mode</span>
+                        <h2>Bank Transfer</h2>
+                    </div>
+
+                </div>
+
+                <section class="panel">
+
+                    <h3>My Payslips</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Gross Salary</th>
+                                    <th>Deductions</th>
+                                    <th>Net Pay</th>
+                                    <th>Payment Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>November 2026</td>
+                                    <td>₹70,000</td>
+                                    <td>₹5,000</td>
+                                    <td>₹65,000</td>
+                                    <td>30 Nov 2026</td>
+                                    <td>
+                                        <button class="btn btn-small"
+                                                data-action="payslip">
+                                            View Payslip
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>October 2026</td>
+                                    <td>₹70,000</td>
+                                    <td>₹5,000</td>
+                                    <td>₹65,000</td>
+                                    <td>31 Oct 2026</td>
+                                    <td>
+                                        <button class="btn btn-small"
+                                                data-action="payslip">
+                                            View Payslip
+                                        </button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 TASKS
+            ====================================== -->
+
+            <section class="employee-page" id="page-tasks">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Tasks</h1>
+                        <p>View assigned tasks and update progress.</p>
+                    </div>
+                </div>
+
+                <div class="employee-stats-grid">
+
+                    <div class="employee-stat-card">
+                        <span>Total Tasks</span>
+                        <h2>5</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>In Progress</span>
+                        <h2>2</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Pending Review</span>
+                        <h2>1</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Completed</span>
+                        <h2>2</h2>
+                    </div>
+
+                </div>
+
+                <section class="panel">
+
+                    <h3>Assigned Tasks</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Task ID</th>
+                                    <th>Task Name</th>
+                                    <th>Assigned By</th>
+                                    <th>Due Date</th>
+                                    <th>Priority</th>
+                                    <th>Progress</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="taskTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 PERFORMANCE
+            ====================================== -->
+
+            <section class="employee-page" id="page-performance">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Performance</h1>
+                        <p>View your own appraisal and review details.</p>
+                    </div>
+                </div>
+
+                <div class="employee-stats-grid">
+
+                    <div class="employee-stat-card">
+                        <span>Current Review Cycle</span>
+                        <h2>2026</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Overall Rating</span>
+                        <h2>4.2 / 5</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Goals Assigned</span>
+                        <h2>5</h2>
+                    </div>
+
+                    <div class="employee-stat-card">
+                        <span>Goals Completed</span>
+                        <h2>3</h2>
+                    </div>
+
+                </div>
+
+                <section class="panel">
+
+                    <h3>My Appraisal History</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Review Cycle</th>
+                                    <th>Reviewer</th>
+                                    <th>Review Date</th>
+                                    <th>Rating</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>2026 Annual Review</td>
+                                    <td>Arjun Reddy</td>
+                                    <td>Pending</td>
+                                    <td>--</td>
+                                    <td><span class="status-badge status-warning">In Progress</span></td>
+                                    <td>
+                                        <button class="btn btn-small"
+                                                data-action="self-assessment">
+                                            Self Assessment
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>2025 Annual Review</td>
+                                    <td>Arjun Reddy</td>
+                                    <td>20 Dec 2025</td>
+                                    <td>4.2 / 5</td>
+                                    <td><span class="status-badge status-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-small"
+                                                data-action="view-review">
+                                            View
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 DOCUMENTS
+            ====================================== -->
+
+            <section class="employee-page" id="page-documents">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Documents</h1>
+                        <p>View and upload your permitted personal documents.</p>
+                    </div>
+
+                    <button class="btn btn-primary"
+                            data-action="upload-document">
+                        + Upload Document
+                    </button>
+                </div>
+
+                <section class="panel">
+
+                    <h3>My Document Records</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Document Name</th>
+                                    <th>Category</th>
+                                    <th>Uploaded Date</th>
+                                    <th>Verification</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="documentTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 TRAINING
+            ====================================== -->
+
+            <section class="employee-page" id="page-training">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Training</h1>
+                        <p>View your assigned training and assessments.</p>
+                    </div>
+                </div>
+
+                <section class="panel">
+
+                    <h3>Assigned Training Programs</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Training</th>
+                                    <th>Trainer</th>
+                                    <th>Due Date</th>
+                                    <th>Progress</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Workplace Security</td>
+                                    <td>HR Learning Team</td>
+                                    <td>30 Dec 2026</td>
+                                    <td>60%</td>
+                                    <td><span class="status-badge status-warning">In Progress</span></td>
+                                    <td>
+                                        <button class="btn btn-small"
+                                                data-action="training">
+                                            Continue
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>UI/UX Design Skills</td>
+                                    <td>Design Team</td>
+                                    <td>15 Jan 2027</td>
+                                    <td>0%</td>
+                                    <td><span class="status-badge status-info">Assigned</span></td>
+                                    <td>
+                                        <button class="btn btn-small"
+                                                data-action="training">
+                                            Start
+                                        </button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 MEETINGS
+            ====================================== -->
+
+            <section class="employee-page" id="page-meetings">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Meetings</h1>
+                        <p>Meetings assigned to you.</p>
+                    </div>
+                </div>
+
+                <section class="panel">
+
+                    <h3>Meeting Schedule</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Meeting</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Organizer</th>
+                                    <th>Location</th>
+                                    <th>RSVP</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="meetingTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 LIVE TRACKING
+            ====================================== -->
+
+            <section class="employee-page" id="page-tracking">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>Live Tracking</h1>
+                        <p>Field duty check-in and check-out.</p>
+                    </div>
+                </div>
+
+                <section class="panel">
+
+                    <h3>My Field Duty</h3>
+
+                    <div class="tracking-information">
+
+                        <div>
+                            <small>Assigned Duty</small>
+                            <strong>Customer Site Visit</strong>
+                        </div>
+
+                        <div>
+                            <small>Duty Date</small>
+                            <strong>24 December 2026</strong>
+                        </div>
+
+                        <div>
+                            <small>Assigned By</small>
+                            <strong>Arjun Reddy</strong>
+                        </div>
+
+                        <div>
+                            <small>Duty Status</small>
+                            <strong id="fieldDutyStatus">Not Started</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="attendance-actions">
+
+                        <button class="btn btn-primary"
+                                data-action="field-checkin">
+                            Field Check In
+                        </button>
+
+                        <button class="btn btn-secondary"
+                                data-action="field-checkout">
+                            Field Check Out
+                        </button>
+
+                    </div>
+
+                    <p class="helper-text">
+                        Location capture requires browser permission
+                        and an authorized field assignment.
+                    </p>
+
+                </section>
+
+                <section class="panel">
+
+                    <h3>My Field Visit History</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Location</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="trackingTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 NOTIFICATIONS
+            ====================================== -->
+
+            <section class="employee-page" id="page-notifications">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Notifications</h1>
+                        <p>Personal updates and reminders.</p>
+                    </div>
+
+                    <button class="btn btn-secondary"
+                            data-action="mark-all-read">
+                        Mark All as Read
+                    </button>
+                </div>
+
+                <section class="panel">
+
+                    <div id="notificationList"></div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 HELPDESK
+            ====================================== -->
+
+            <section class="employee-page" id="page-helpdesk">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Helpdesk</h1>
+                        <p>Create and track your own support tickets.</p>
+                    </div>
+
+                    <button class="btn btn-primary"
+                            data-action="create-ticket">
+                        + Create Ticket
+                    </button>
+                </div>
+
+                <section class="panel">
+
+                    <h3>My Support Tickets</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Subject</th>
+                                    <th>Category</th>
+                                    <th>Created Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ticketTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 MY APPROVALS
+            ====================================== -->
+
+            <section class="employee-page" id="page-approvals">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Approvals</h1>
+                        <p>Track your submitted requests and their status.</p>
+                    </div>
+                </div>
+
+                <section class="panel">
+
+                    <h3>My Submitted Requests</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Request Type</th>
+                                    <th>Submitted Date</th>
+                                    <th>Approver</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="approvalTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 SETTINGS
+            ====================================== -->
+
+            <section class="employee-page" id="page-settings">
+
+                <div class="section-heading">
+                    <div>
+                        <h1>My Settings</h1>
+                        <p>Manage your own account preferences.</p>
+                    </div>
+                </div>
+
+                <section class="panel">
+
+                    <h3>Change Password</h3>
+
+                    <form id="passwordForm" class="employee-form">
+
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password"
+                                   name="currentPassword"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password"
+                                   name="newPassword"
+                                   minlength="8"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password"
+                                   name="confirmPassword"
+                                   minlength="8"
+                                   required>
+                        </div>
+
+                        <button class="btn btn-primary" type="submit">
+                            Update Password
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <section class="panel">
+
+                    <h3>Personal Preferences</h3>
+
+                    <form id="preferencesForm" class="employee-form">
+
+                        <div class="form-group">
+                            <label>Language</label>
+
+                            <select name="language">
+                                <option>English</option>
+                                <option>Telugu</option>
+                                <option>Hindi</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date Format</label>
+
+                            <select name="dateFormat">
+                                <option>DD-MM-YYYY</option>
+                                <option>MM-DD-YYYY</option>
+                                <option>YYYY-MM-DD</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Notifications</label>
+
+                            <select name="notifications">
+                                <option>Enabled</option>
+                                <option>Disabled</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary" type="submit">
+                            Save Preferences
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     COMMON MODAL
+====================================== -->
+
+<div class="modal-overlay" id="employeeModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">Request</h2>
+
+            <button type="button"
+                    class="modal-close"
+                    data-action="close-modal">
+                ×
+            </button>
+
+        </div>
+
+        <form id="employeeActionForm">
+
+            <div class="modal-body" id="modalBody"></div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-action="close-modal">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        id="modalSubmitButton">
+                    Submit
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div id="toastMessage" class="toast-message"></div>
+
+
+<script src="employee.js"></script>
+
+</body>
+</html>
